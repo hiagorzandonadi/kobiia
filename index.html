@@ -950,9 +950,9 @@
     (function frame(now) {
       const dt = Math.min(50, now - t0); t0 = now;
       let tx, ty;
-      if (!out || !fine || calm) chill(false);
+      if (!out || !fine) chill(false);
       if (!out) { [tx, ty] = home(); }
-      else if (fine && !calm) {
+      else if (fine) {
         tx = mx + 26; ty = my + 18;
         // mouse dentro do quadro da demonstração: ele vai pro canto de fora, tira a cadeira de praia e descansa
         const d = desk && desk.getBoundingClientRect();
@@ -966,7 +966,7 @@
       }
       else { tx = 14; ty = innerHeight - 74; }
       tx = Math.max(6, Math.min(innerWidth - 56, tx)); ty = Math.max(6, Math.min(innerHeight - 56, ty));
-      const k = calm ? 1 : 1 - Math.pow(0.88, dt / 16);
+      const k = 1 - Math.pow(0.88, dt / 16);
       const dx = (tx - x) * k; x += dx; y += (ty - y) * k;
       if (Math.abs(dx) > 0.6) face = dx > 0 ? 1 : -1;
       tilt += (Math.max(-18, Math.min(18, dx * 2)) - tilt) * 0.2;
