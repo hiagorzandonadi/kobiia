@@ -105,16 +105,6 @@
   #bump .packs { margin-top: 10px; gap: 8px; } #bump .pack { padding: 9px 6px; } #bump .pack b { font-size: 16px; margin: 1px 0 0; }
   #bump .pack .dur { margin-top: 5px; padding-top: 5px; font-size: 11.5px; } #bump .fine { margin-top: 8px; font-size: 12px; }
 </style>
-<!-- Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1452142659698367');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1452142659698367&ev=PageView&noscript=1"/></noscript>
-<!-- /Meta Pixel -->
 </head>
 <body>
 <div class="top"><div class="in">
@@ -262,7 +252,7 @@ fbq('track', 'PageView');
   $('bump2Head').addEventListener('click', toggle2);
   $('bump2Head').addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle2(); } });
   $('go').addEventListener('click', function () {
-    try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: KOBI + (on ? PACKS[pk].p : 0) + (ant ? ANT : 0), currency: 'BRL' }); } catch (e) {} try { localStorage.setItem('kobiValor', String(KOBI + (on ? PACKS[pk].p : 0) + (ant ? ANT : 0))); } catch (e) {}
+    try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: KOBI + (on ? PACKS[pk].p : 0) + (ant ? ANT : 0), currency: 'BRL' }); } catch (e) {}
     var nome = $('fNome').value.trim(), email = $('fEmail').value.trim(), cel = $('fCel').value.replace(/\D/g, '');
     if (nome.length < 2 || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { passo(1); return; }
     var b = $('go'); b.disabled = true; b.textContent = 'Abrindo o pagamento…';
