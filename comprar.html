@@ -101,6 +101,16 @@
     .data .why { margin-bottom: 0; }
   }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1452142659698367');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1452142659698367&ev=PageView&noscript=1"/></noscript>
+<!-- /Meta Pixel -->
 </head>
 <body>
 <div class="top"><div class="in">
@@ -253,7 +263,7 @@
     if (nome.length < 2) return erro('Digite seu nome.', $('fNome'));
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return erro('Confira o seu e-mail: é com ele que você ativa o Kobi.', $('fEmail'));
     var b = $('go'); b.disabled = true; b.textContent = 'Abrindo o Mercado Pago…'; $('err').textContent = '';
-    try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: KOBI + (on ? PACKS[pk].p : 0), currency: 'BRL' }); } catch (e) {}
+    try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: KOBI + (on ? PACKS[pk].p : 0), currency: 'BRL' }); } catch (e) {} try { localStorage.setItem('kobiValor', String(KOBI + (on ? PACKS[pk].p : 0))); } catch (e) {}
     fetch(API + '/kobi/comprar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nome: nome, email: email, celular: cel, pacote: on ? IDS[pk] : '', cupom: CUPOM }) })
       .then(function (r) { return r.json(); }).then(function (j) {
         if (j && j.link) { location.href = j.link; return; }
