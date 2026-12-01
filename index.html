@@ -325,6 +325,24 @@
 .promo-old{text-decoration:line-through;font-weight:600;margin-right:5px}
 [data-buy].bf-btn .promo-new{color:#111;font-weight:900}
 @media(max-width:700px){header [data-buy].bf-btn::after{display:none}#promo12 .in{gap:10px;padding:10px 12px}#promo12 .bf{font-size:21px}#promo12 .pct{font-size:18px}#promo12 .preco{text-align:center}#promo12 .off{flex-direction:column;gap:6px}#promo12 .cd span{min-width:30px;padding:2px 5px}}
+
+/* banner menor e mais discreto (01/12) */
+#promo12{box-shadow:none;border-bottom:1px solid #f5c54233}
+#promo12::after{display:none}
+#promo12 .in{padding:5px 14px;gap:12px}
+#promo12 .bf{font-size:14px;letter-spacing:.04em;text-shadow:none}
+#promo12 .bf small{display:none}
+#promo12 .off{gap:7px}
+#promo12 .pct{font-size:12px;padding:2px 6px;border-radius:6px;transform:none;box-shadow:none}
+#promo12 .preco{font-size:12.5px}
+#promo12 .preco br{display:none}
+#promo12 .preco b{font-size:13px}
+#promo12 .ate{flex-direction:row;gap:7px;font-size:12px}
+#promo12 .ate .quando{padding:1px 8px;border:0;background:none}
+#promo12 .cd{gap:3px}
+#promo12 .cd span{min-width:26px;padding:0 4px;font-size:12px;border-radius:5px}
+#promo12 a.go{padding:4px 12px;font-size:12.5px;animation:none;box-shadow:none}
+@media(max-width:700px){#promo12 .in{gap:6px 10px;padding:5px 10px}#promo12 .bf{font-size:13px}#promo12 .pct{font-size:11px}#promo12 .off{flex-direction:row;gap:6px}#promo12 .preco{display:none}#promo12 .ate .quando{display:none}#promo12 a.go{padding:3px 10px;font-size:12px}}
 </style>
 <div id="promo12" hidden><div class="in">
  <div class="bf">BLACK FRIDAY<small id="bfSub">OFERTA RELÂMPAGO</small></div>
@@ -334,7 +352,7 @@
 </div></div>
 <script>
 (function(){
-  var FASES = [{ate:'2026-12-01T00:00:00-03:00',mostra:'2026-12-01T00:00:00-03:00',cupom:'BLACK30',pct:30,preco:'62,90',sub:'SÓ ATÉ 30/11'}];
+  var FASES = [{ate:'2026-12-01T10:00:00-03:00',mostra:'2026-12-01T10:00:00-03:00',cupom:'BLACK30',pct:30,preco:'62,90',sub:'SÓ ATÉ 30/11'}];
   var CQ = (new URLSearchParams(location.search).get('cupom') || '').trim().toUpperCase();
   if (/^SEGUIU(35)?$/.test(CQ)) FASES = [{ate:'2026-11-27T15:00:00-03:00',mostra:'2026-11-27T15:00:00-03:00',cupom:CQ,pct:44,preco:'50,00',sub:'PREÇO DE SEGUIDOR 🖤',tag:'SEGUIDOR',go:'🖤 Garantir meu preço de seguidor'}];
   var el = document.getElementById('promo12');
