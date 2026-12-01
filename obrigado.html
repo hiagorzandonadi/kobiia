@@ -99,8 +99,9 @@ fbq('track', 'PageView');
       if (j && j.pago) {
         try { var pk = 'kobiPx_' + ref, feito = false; try { feito = !!localStorage.getItem(pk); } catch (e) {}
           if (!feito && window.fbq) {
-            var v = 0; try { v = parseFloat(localStorage.getItem('kobiValor')) || 0; } catch (e) {}
-            if (!v) v = Date.now() < Date.parse('2026-12-01T10:00:00-03:00') ? 62.90 : 89.90;
+            var v = 0, em = ''; try { v = parseFloat(localStorage.getItem('kobiValor')) || 0; em = localStorage.getItem('kobiEm') || ''; } catch (e) {}
+            if (!v) v = 89.90;
+            if (em) fbq('init', '1452142659698367', { em: em });
             fbq('track', 'Purchase', { value: v, currency: 'BRL', content_name: 'Kobi' }, { eventID: ref });
             try { localStorage.setItem(pk, '1'); } catch (e) {}
           } } catch (e) {}

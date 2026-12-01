@@ -1,6 +1,30 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1452142659698367');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1452142659698367&ev=PageView&noscript=1"/></noscript>
+<!-- /Meta Pixel -->
+<!-- Origem da visita -->
+<script>
+(function(){try{
+  var q=new URLSearchParams(location.search),g=function(k){return (q.get(k)||'').slice(0,60)};
+  var o={src:g('utm_source'),med:g('utm_medium'),camp:g('utm_campaign'),cont:g('utm_content'),fb:q.has('fbclid')?1:0,ref:'',pag:location.pathname.replace(/^\/+|\.html$/g,'').replace(/^kobi\//,'').slice(0,40),at:Date.now()};
+  try{var r=document.referrer&&new URL(document.referrer).hostname;if(r&&r!==location.hostname)o.ref=r.slice(0,60)}catch(e){}
+  var s=null;try{s=JSON.parse(localStorage.getItem('kobiOrig')||'null')}catch(e){}
+  if(o.src||o.fb||o.ref||!s){try{localStorage.setItem('kobiOrig',JSON.stringify(o))}catch(e){}}
+  window.kobiOrigem=function(){var x=null;try{x=JSON.parse(localStorage.getItem('kobiOrig')||'null')}catch(e){}x=x||o;
+    var ck=function(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]).slice(0,300):''};
+    x.fbp=ck('_fbp');x.fbc=ck('_fbc');return x};
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D0E1A">
 <title>Kobi</title>
