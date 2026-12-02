@@ -367,19 +367,14 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
 #promo12 a.go{padding:4px 12px;font-size:12.5px;animation:none;box-shadow:none}
 @media(max-width:700px){#promo12 .in{gap:6px 10px;padding:5px 10px}#promo12 .bf{font-size:13px}#promo12 .pct{font-size:11px}#promo12 .off{flex-direction:row;gap:6px}#promo12 .preco{display:none}#promo12 .ate .quando{display:none}#promo12 a.go{padding:3px 10px;font-size:12px}}
 </style>
-<div id="promo12"><div class="in">
- <img src="vikitecc.jpg" alt="@vikitecc" style="width:38px;height:38px;border-radius:50%;border:2px solid #f5c542;object-fit:cover;flex:none"><div class="bf">CUPOM DE SEGUIDOR <span style="color:#fff;-webkit-text-fill-color:#fff">@vikitecc</span></div>
- <div class="off"><span class="pct">-30%</span><div class="preco">Kobi vitalício <br>de <s>R$ 89,90</s> por <b>R$ 62,90</b></div></div>
- <div class="ate"><span class="quando">⏳ Por tempo limitado</span></div>
- <a href="victech-comprar.html" id="promo12go" class="go">🎟️ Usar meu cupom</a>
-</div></div>
+
 <script>
 (function(){
   var go = document.getElementById('promo12go'); if (go) go.href = 'victech-comprar.html' + location.search;
   function botoes(){
     [].forEach.call(document.querySelectorAll('[data-buy]'), function(b){
       if (b.classList.contains('bf-btn')) return;
-      b.classList.add('bf-btn'); b.setAttribute('data-bf', 'CUPOM @VIKITECC');
+      b.classList.add('bf-btn'); b.setAttribute('data-bf', 'CUPOM @vikitecc');
       b.innerHTML = b.innerHTML.replace(/R\$ ?89,90/, '<span class="promo-old">R$ 89,90</span><span class="promo-new">R$ 62,90</span>');
     });
   }
@@ -393,7 +388,25 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
 
 <main id="topo">
   <div class="wrap hero" id="demo">
-    <div class="eyebrow">para Windows, Mac e Linux · versão 4.9.21</div>
+    <style>
+.vk2{display:flex;align-items:center;gap:16px;max-width:620px;margin:0 auto 26px;padding:16px 20px;border-radius:20px;text-align:left;
+ background:linear-gradient(135deg,#1b1606,#0c0c10 60%);border:1px solid #f5c54266;box-shadow:0 18px 40px -22px #f5c54288}
+.vk2 img{width:64px;height:64px;border-radius:50%;border:3px solid #f5c542;object-fit:cover;flex:none}
+.vk2 .t{flex:1;min-width:0}
+.vk2 .k{font:800 12px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.14em;color:#f5c542}
+.vk2 .n{font:800 18px/1.25 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;margin:6px 0 4px}
+.vk2 .p{font:600 14px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#cfd3e6}.vk2 .p s{color:#8a8fa6}.vk2 .p b{color:#ffe08a;font-size:16px}
+.vk2 .chip{display:inline-block;text-transform:none;margin-top:8px;padding:4px 10px;border-radius:99px;border:1px dashed #f5c542;color:#ffe08a;font:800 12px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.02em}
+.vk2 a{flex:none;background:linear-gradient(135deg,#ffe08a,#f5c542 50%,#d99a1c);color:#111;border-radius:99px;padding:11px 18px;font:900 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+@media(max-width:600px){.vk2{flex-wrap:wrap;gap:12px;padding:14px}.vk2 img{width:52px;height:52px}.vk2 .n{font-size:16px}.vk2 a{width:100%;text-align:center}}
+</style>
+<div class="vk2"><img src="vikitecc.jpg" alt="@vikitecc"><div class="t">
+ <div class="k">CUPOM DE SEGUIDOR</div>
+ <div class="n">Você veio pelo @vikitecc e ganhou desconto</div>
+ <div class="p">Kobi vitalício de <s>R$ 89,90</s> por <b>R$ 62,90</b></div>
+ <span class="chip">cupom @vikitecc · ⏳ tempo limitado</span>
+</div><a href="victech-comprar.html">Usar meu cupom →</a></div>
+<div class="eyebrow">para Windows, Mac e Linux · versão 4.9.21</div>
     <h1>Um amigo que mora no <em>topo da sua tela</em>.</h1>
     <p class="lead">O Kobi vive no entalho do seu PC. Diga "Ei, Kobi" e ele toca suas músicas, marca seus lembretes, cuida das tarefas e conversa com você. Já vem com IA gratuita: você paga uma vez só e nunca mais paga nada, nem mensalidade, nem assinatura.</p>
     <div class="ctas"><button class="btn btn-primary" data-buy>Comprar o Kobi · R$ 89,90</button><a class="btn btn-ghost" href="#funcoes">Ver o que ele faz</a></div>
