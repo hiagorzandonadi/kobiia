@@ -115,7 +115,7 @@
 <div class="wrap">
 <div id="bfTop" hidden style="margin:0 0 16px;padding:12px 16px;border-radius:16px;background:#050505;border:1px solid #f5c54266;color:#fff;font-weight:700;text-align:center;box-shadow:0 10px 24px -14px #000">
  <img src="vikitecc.jpg" alt="" style="width:30px;height:30px;border-radius:50%;border:2px solid #f5c542;vertical-align:middle;margin-right:6px"><span style="font-weight:900;letter-spacing:.06em;color:#f5c542">CUPOM DE SEGUIDOR DO @vikitecc</span>
- · <span style="color:#ffe08a">R$ 27 de desconto, já aplicado</span><br><span style="font-size:13px;color:#ddd">⏳ Por tempo limitado</span></div>
+ · <span style="color:#ffe08a">R$ 27 de desconto, já aplicado</span><br><span style="font-size:13px;color:#ddd">⏳ Seu cupom acaba em <b class="vkcd" style="font-variant-numeric:tabular-nums">08:00:00</b></span></div>
 <section id="s1">
   <div class="hero">
     <h1>Falta pouco para o Kobi chegar no seu PC</h1>
@@ -283,5 +283,5 @@
   render();
 })();
 </script>
-</body>
+<script>(function(){var K="vkFim",H=8*3600e3,f=0,n=Date.now();try{f=+localStorage.getItem(K)||0}catch(e){}if(!f||f<=n){f=n+H;try{localStorage.setItem(K,String(f))}catch(e){}}function p(x){return(x<10?"0":"")+x}function t(){var s=Math.floor((f-Date.now())/1e3);if(s<=0){f=Date.now()+H;try{localStorage.setItem(K,String(f))}catch(e){}s=H/1e3}var v=p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);[].forEach.call(document.querySelectorAll(".vkcd"),function(e){e.textContent=v})}t();setInterval(t,1000)})();</script></body>
 </html>
