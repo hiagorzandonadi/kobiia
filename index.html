@@ -320,63 +320,54 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
 
 
 <style id="promo12css">
+/* Promoção de Natal (dez/2026) */
 #promo12{position:relative;z-index:50;overflow:hidden;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;
- background:radial-gradient(600px 160px at 15% 0%,#3a2a00 0%,transparent 70%),radial-gradient(500px 160px at 90% 100%,#2b1d00 0%,transparent 70%),#050505;
- border-bottom:1px solid #f5c54255;box-shadow:0 10px 30px -12px #000c}
-#promo12::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,#ffffff06 22px 23px);pointer-events:none}
-#promo12::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(90deg,transparent,#ffe08a22,transparent);transform:skewX(-20deg);animation:bfShine 4.5s infinite;pointer-events:none}
-@keyframes bfShine{0%{left:-40%}55%,100%{left:130%}}
-#promo12 .in{position:relative;max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center}
-#promo12 .bf{font-weight:900;font-size:26px;letter-spacing:.06em;line-height:1;white-space:nowrap;
- background:linear-gradient(180deg,#fff3c4 0%,#f5c542 45%,#c9901b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 24px #f5c54233}
-#promo12 .bf small{display:block;font-size:10.5px;letter-spacing:.32em;color:#f5c542;-webkit-text-fill-color:#f5c542;margin-top:4px;font-weight:800}
-#promo12 .off{display:flex;align-items:center;gap:10px}
-#promo12 .pct{background:linear-gradient(135deg,#f5c542,#e8a317);color:#111;font-weight:900;font-size:22px;border-radius:12px;padding:6px 11px;box-shadow:0 6px 18px -6px #f5c542aa;transform:rotate(-3deg)}
-#promo12 .preco{font-size:15px;line-height:1.25;text-align:left}
-#promo12 .preco s{color:#9a9a9a}
-#promo12 .preco b{font-size:19px;color:#ffe08a}
-#promo12 .ate{font-size:13.5px;font-weight:700;color:#ffe08a;display:flex;flex-direction:column;gap:5px;align-items:center}
-#promo12 .ate .quando{color:#fff;background:#ffffff10;border:1px solid #f5c54266;border-radius:99px;padding:4px 12px;white-space:nowrap}
-#promo12 .cd{display:inline-flex;gap:5px}
-#promo12 .cd span{background:#111;border:1px solid #f5c54255;color:#ffe08a;border-radius:8px;padding:2px 7px;font-variant-numeric:tabular-nums;font-weight:800;min-width:38px}
-#promo12 a.go{background:linear-gradient(135deg,#ffe08a,#f5c542 50%,#d99a1c);color:#111;border-radius:99px;padding:10px 18px;text-decoration:none;font-weight:900;white-space:nowrap;box-shadow:0 8px 22px -8px #f5c542;animation:bfPulse 2.2s infinite}
-@keyframes bfPulse{50%{box-shadow:0 8px 30px -4px #f5c542cc}}
-/* botões de compra no clima de Black Friday */
-[data-buy].bf-btn{position:relative;overflow:visible;background:linear-gradient(135deg,#ffe9a6 0%,#f5c542 45%,#e0a01e 100%) !important;color:#141414 !important;border:0 !important;box-shadow:0 10px 26px -10px #f5c542cc,inset 0 1px 0 #fff8 !important}
-[data-buy].bf-btn:hover{filter:brightness(1.05)}
-[data-buy].bf-btn::after{content:attr(data-bf);position:absolute;top:-10px;right:-8px;background:#111;color:#ffe08a;border:1px solid #f5c542;font:900 11px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.04em;padding:4px 7px;border-radius:99px;box-shadow:0 4px 10px -4px #000}
-[data-buy].bf-btn .promo-old{color:#5c4a14 !important;opacity:.75}
-.promo-old{text-decoration:line-through;font-weight:600;margin-right:5px}
-[data-buy].bf-btn .promo-new{color:#111;font-weight:900}
-@media(max-width:700px){header [data-buy].bf-btn::after{display:none}#promo12 .in{gap:10px;padding:10px 12px}#promo12 .bf{font-size:21px}#promo12 .pct{font-size:18px}#promo12 .preco{text-align:center}#promo12 .off{flex-direction:column;gap:6px}#promo12 .cd span{min-width:30px;padding:2px 5px}}
-
-/* banner menor e mais discreto (01/12) */
-#promo12{box-shadow:none;border-bottom:1px solid #f5c54233}
-#promo12::after{display:none}
-#promo12 .in{padding:5px 14px;gap:12px}
-#promo12 .bf{font-size:14px;letter-spacing:.04em;text-shadow:none}
+ background:radial-gradient(520px 140px at 12% 0%,#7a0f1c 0%,transparent 70%),radial-gradient(520px 140px at 88% 100%,#0c4a2a 0%,transparent 70%),#12070a;
+ border-bottom:1px solid #f5c54244}
+#promo12 .luzes{position:absolute;left:0;right:0;bottom:0;height:7px;display:flex;justify-content:space-around;pointer-events:none}
+#promo12 .luzes i{width:6px;height:6px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 8px #ff4d5e;animation:xmLuz 1.6s infinite}
+#promo12 .luzes i:nth-child(3n+2){background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation-delay:.5s}
+#promo12 .luzes i:nth-child(3n){background:#ffd75e;box-shadow:0 0 8px #ffd75e;animation-delay:1s}
+@keyframes xmLuz{50%{opacity:.25;box-shadow:none}}
+#promo12 .in{position:relative;max-width:1180px;margin:0 auto;padding:7px 14px 10px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
+#promo12 .bf{font-weight:900;font-size:15px;letter-spacing:.05em;line-height:1;white-space:nowrap;color:#fff}
+#promo12 .bf em{font-style:normal;color:#ffd75e}
 #promo12 .bf small{display:none}
-#promo12 .off{gap:7px}
-#promo12 .pct{font-size:12px;padding:2px 6px;border-radius:6px;transform:none;box-shadow:none}
-#promo12 .preco{font-size:12.5px}
+#promo12 .off{display:flex;align-items:center;gap:7px}
+#promo12 .pct{background:linear-gradient(135deg,#e8283c,#a8101f);color:#fff;font-weight:900;font-size:12.5px;border-radius:6px;padding:2px 7px;border:1px solid #ff8a95}
+#promo12 .preco{font-size:12.5px;line-height:1.25;text-align:left}
 #promo12 .preco br{display:none}
-#promo12 .preco b{font-size:13px}
-#promo12 .ate{flex-direction:row;gap:7px;font-size:12px}
-#promo12 .ate .quando{padding:1px 8px;border:0;background:none}
-#promo12 .cd{gap:3px}
-#promo12 .cd span{min-width:26px;padding:0 4px;font-size:12px;border-radius:5px}
-#promo12 a.go{padding:4px 12px;font-size:12.5px;animation:none;box-shadow:none}
-@media(max-width:700px){#promo12 .in{gap:6px 10px;padding:5px 10px}#promo12 .bf{font-size:13px}#promo12 .pct{font-size:11px}#promo12 .off{flex-direction:row;gap:6px}#promo12 .preco{display:none}#promo12 .ate .quando{display:none}#promo12 a.go{padding:3px 10px;font-size:12px}}
+#promo12 .preco s{color:#b9a7aa}
+#promo12 .preco b{font-size:13.5px;color:#ffd75e}
+#promo12 .ate{font-size:12px;font-weight:700;color:#ffd75e;display:flex;flex-direction:row;gap:7px;align-items:center}
+#promo12 .ate .quando{color:#fff;white-space:nowrap}
+#promo12 .cd{display:inline-flex;gap:3px}
+#promo12 .cd span{background:#0c3b22;border:1px solid #3ddc8455;color:#eafff2;border-radius:5px;padding:0 4px;font-size:12px;font-variant-numeric:tabular-nums;font-weight:800;min-width:26px}
+#promo12 a.go{background:linear-gradient(135deg,#1fa35a,#0f7a3e);color:#fff;border:1px solid #6ee7a0;border-radius:99px;padding:4px 13px;font-size:12.5px;text-decoration:none;font-weight:900;white-space:nowrap}
+#promo12 a.go:hover{filter:brightness(1.1)}
+/* botões de compra no clima de Natal */
+[data-buy].bf-btn{position:relative;overflow:visible;background:linear-gradient(135deg,#ff5a6a 0%,#e3263a 45%,#b3121f 100%) !important;color:#fff !important;border:0 !important;box-shadow:0 10px 26px -10px #e3263acc,inset 0 1px 0 #fff6 !important}
+[data-buy].bf-btn:hover{filter:brightness(1.07)}
+[data-buy].bf-btn::after{content:attr(data-bf);position:absolute;top:-11px;right:-8px;background:#0f7a3e;color:#fff;border:1px solid #6ee7a0;font:900 11px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.04em;padding:4px 7px;border-radius:99px;box-shadow:0 4px 10px -4px #000}
+[data-buy].bf-btn .promo-old{color:#ffd0d5 !important;opacity:.8}
+.promo-old{text-decoration:line-through;font-weight:600;margin-right:5px}
+[data-buy].bf-btn .promo-new{color:#fff;font-weight:900}
+/* neve leve na página */
+#xmNeve{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#xmNeve i{position:absolute;top:-12px;color:#fff;opacity:.75;font-style:normal;animation:xmCai linear infinite;text-shadow:0 0 6px #fff8}
+@keyframes xmCai{to{transform:translate3d(var(--x,20px),105vh,0) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){#xmNeve,#promo12 .luzes i{display:none}}
+@media(max-width:700px){header [data-buy].bf-btn::after{display:none}#promo12 .in{gap:6px 10px;padding:6px 10px 10px}#promo12 .bf{font-size:13px}#promo12 .pct{font-size:11px}#promo12 .preco{display:none}#promo12 .ate .quando{display:none}#promo12 a.go{padding:3px 10px;font-size:12px}}
 </style>
 <div id="promo12" hidden><div class="in">
- <div class="bf">BLACK FRIDAY<small id="bfSub">OFERTA RELÂMPAGO</small></div>
- <div class="off"><span class="pct" id="bfPct">-17%</span><div class="preco">Kobi vitalício <br>de <s>R$ 89,90</s> por <b id="bfPreco">R$ 74,62</b></div></div>
- <div class="ate"><span class="quando" id="bfQuando">⏰ Termina hoje</span><span class="cd" id="promo12cd"></span></div>
- <a href="comprar.html" id="promo12go" class="go">🖤 Garantir na Black Friday</a>
-</div></div>
+ <div class="bf">🎄 PROMOÇÃO DE <em>NATAL</em><small id="bfSub"></small></div>
+ <div class="off"><span class="pct" id="bfPct">-30%</span><div class="preco">Kobi vitalício <br>de <s>R$ 89,90</s> por <b id="bfPreco">R$ 62,90</b></div></div>
+ <div class="ate"><span class="quando" id="bfQuando">⏰ Até o Natal</span><span class="cd" id="promo12cd"></span></div>
+ <a href="comprar.html" id="promo12go" class="go">🎁 Garantir no Natal</a>
+</div><div class="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <script>
 (function(){
-  var FASES = [{ate:'2026-12-01T10:00:00-03:00',mostra:'2026-12-01T10:00:00-03:00',cupom:'BLACK30',pct:30,preco:'62,90',sub:'SÓ ATÉ 01/12 ÀS 10H'}];
+  var FASES = [{ate:'2026-12-25T23:59:00-03:00',mostra:'2026-12-25T23:59:00-03:00',cupom:'NATAL30',pct:30,preco:'62,90',sub:'SÓ ATÉ O NATAL',tag:'NATAL'}];
   var CQ = (new URLSearchParams(location.search).get('cupom') || '').trim().toUpperCase();
   if (/^SEGUIU(35)?$/.test(CQ)) FASES = [{ate:'2026-11-27T15:00:00-03:00',mostra:'2026-11-27T15:00:00-03:00',cupom:CQ,pct:44,preco:'50,00',sub:'PREÇO DE SEGUIDOR 🖤',tag:'SEGUIDOR',go:'🖤 Garantir meu preço de seguidor'}];
   var el = document.getElementById('promo12');
@@ -386,7 +377,7 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   var hoje = new Date(); var dia = new Date(M.getFullYear(), M.getMonth(), M.getDate()), h0 = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
   var dd = Math.round((dia - h0) / 864e5), quando = dd === 0 ? 'hoje' : dd === 1 ? 'amanhã' : 'dia';
-  document.getElementById('bfQuando').textContent = '⏰ Termina ' + quando + ', ' + pad(M.getDate()) + '/' + pad(M.getMonth() + 1) + ', às ' + pad(M.getHours()) + ':' + pad(M.getMinutes());
+  document.getElementById('bfQuando').textContent = '⏰ Termina ' + quando + ' ' + pad(M.getDate()) + '/' + pad(M.getMonth() + 1);
   document.getElementById('bfPct').textContent = '-' + F.pct + '%';
   document.getElementById('bfPreco').textContent = 'R$ ' + F.preco;
   document.getElementById('bfSub').textContent = F.sub;
@@ -403,11 +394,22 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
   function botoes(){
     [].forEach.call(document.querySelectorAll('[data-buy]'), function(b){
       if (b.classList.contains('bf-btn')) return;
-      b.classList.add('bf-btn'); b.setAttribute('data-bf', '-' + F.pct + '% ' + (F.tag || 'BLACK'));
+      b.classList.add('bf-btn'); b.setAttribute('data-bf', '-' + F.pct + '% ' + (F.tag || 'NATAL'));
       b.innerHTML = b.innerHTML.replace(/R\$ ?89,90/, '<span class="promo-old">R$ 89,90</span><span class="promo-new">R$ ' + F.preco + '</span>');
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', botoes); else botoes();
+  function neve(){
+    if (F.tag !== 'NATAL' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var n = document.createElement('div'); n.id = 'xmNeve'; n.setAttribute('aria-hidden', 'true');
+    var q = innerWidth < 700 ? 14 : 26, h = '';
+    for (var i = 0; i < q; i++) {
+      var sz = (8 + Math.random() * 10).toFixed(0), dur = (9 + Math.random() * 10).toFixed(1), del = (-Math.random() * 18).toFixed(1);
+      h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + sz + 'px;animation-duration:' + dur + 's;animation-delay:' + del + 's;--x:' + ((Math.random() * 80) - 40).toFixed(0) + 'px">❄</i>';
+    }
+    n.innerHTML = h; document.body.appendChild(n);
+  }
+  function pronto(){ botoes(); neve(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pronto); else pronto();
 })();
 </script>
 <header class="nav"><link rel="icon" type="image/png" href="kobi-icon.png"><link rel="apple-touch-icon" href="kobi-icon.png"><meta property="og:image" content="https://hiagorzandonadi.github.io/kobi/kobi-icon.png"><div class="wrap">
