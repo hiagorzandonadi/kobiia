@@ -57,7 +57,16 @@
   .listen span { width: 26px; height: 26px; border-radius: 50%; background: var(--sky); color: #fff; display: grid; place-items: center; font-size: 11px; }
   .listen.playing span { animation: pl 1.2s infinite; } @keyframes pl { 50% { box-shadow: 0 0 0 6px #0EA5D833; } }
   .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 0 38px; transition: opacity .2s; }
-  .bump:not(.on) .packs { opacity: .55; }
+  .bump .bbody { display: none; } .bump.on .bbody { display: block; animation: abre .25s ease; }
+  @keyframes abre { from { opacity: 0; transform: translateY(-4px); } }
+  .bump .price { color: var(--sky); font-size: 14px; }
+  .sos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 2px 0 14px; }
+  .so { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; background: #fff; font-weight: 700; font-size: 14px; color: var(--ink); }
+  .so input { position: absolute; opacity: 0; }
+  .so svg { width: 28px; height: 28px; color: var(--mist); }
+  .so:hover { border-color: #b8c3d9; }
+  .so.sel { border-color: var(--green); background: var(--green-bg); box-shadow: 0 0 0 3px #3FB60F22; } .so.sel svg { color: var(--green-d); }
+  .so-lbl { display: block; font-size: 13px; font-weight: 600; color: var(--mist); margin-bottom: 6px; }
   .pack { position: relative; border: 1.5px solid var(--line); border-radius: 13px; padding: 12px 8px; text-align: center; cursor: pointer; background: #fff; }
   .pack input { position: absolute; opacity: 0; }
   .pack small { display: block; font-size: 11.5px; font-weight: 700; color: var(--mist); text-transform: uppercase; letter-spacing: .05em; }
@@ -147,6 +156,12 @@ fbq('track', 'PageView');
       <label class="f">E-mail<input id="fEmail" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" maxlength="120"></label>
       <label class="f">Celular (WhatsApp)<input id="fCel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" maxlength="20"></label>
     </div>
+    <span class="so-lbl">Seu computador</span>
+    <div class="sos" id="sos">
+      <label class="so"><input type="radio" name="so" value="win"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zm8.5-1.2L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg>Windows</label>
+      <label class="so"><input type="radio" name="so" value="mac"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Mac</label>
+      <label class="so"><input type="radio" name="so" value="lin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.3.3 2.2-.4 3.4-.9 1.5-2.6 3.5-2.6 6.2 0 .7.1 1.3.4 1.9-.8.4-1.6 1-1.6 1.9 0 1.2 1.5 1.5 3 2 1.2.4 2 1 3.1 1 .9 0 1.5-.5 2.3-.5s1.4.5 2.3.5c1.1 0 1.9-.6 3.1-1 1.5-.5 3-.8 3-2 0-.9-.8-1.5-1.6-1.9.3-.6.4-1.2.4-1.9 0-2.7-1.7-4.7-2.6-6.2-.7-1.2-.4-2.1-.4-3.4C15.6 3.9 14.2 2 12 2z"/></svg>Linux</label>
+    </div>
     <p class="why">🔑 É com esse e-mail que você ativa o Kobi. O link para baixar aparece logo depois do pagamento.</p>
   </div>
   <button class="go next" type="button" id="next">Próximo →</button>
@@ -191,15 +206,28 @@ fbq('track', 'PageView');
     <div class="opt" id="bumpHead" role="checkbox" aria-checked="false" tabindex="0">
       <span class="chk"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <div><b>Adicionar a voz do J.A.R.V.I.S.</b><span class="tag">extra opcional</span>
-        <p>Voz realista no estilo do assistente dos filmes. Já chega ativada no seu Kobi, com o Protocolo Despertar de bônus.</p></div>
+        <p>Voz realista no estilo do assistente dos filmes.</p></div>
+      <span class="price">a partir de R$ 49,90</span>
     </div>
+    <div class="bbody">
+    <div class="fine" style="font-size:13.5px">Já chega ativada no seu Kobi, com o Protocolo Despertar de bônus. Escolha o pacote:</div>
     <button class="listen" id="listen" type="button"><span>▶</span>Ouvir a voz</button>
     <div class="packs" id="packs">
-      <label class="pack"><input type="radio" name="pk" value="0"><small>Básico</small><b>R$ 49,90</b><span>1.000 respostas</span><i class="dur">⏱ dura 1 mês e 3 dias</i></label>
-      <label class="pack sel"><input type="radio" name="pk" value="1" checked><em class="best">mais escolhido</em><small>Plus</small><b>R$ 89,90</b><span>2.000 respostas</span><i class="dur">⏱ dura 2 meses e 7 dias</i></label>
-      <label class="pack"><input type="radio" name="pk" value="2"><small>Pro</small><b>R$ 169,90</b><span>4.000 respostas</span><i class="dur">⏱ dura 4 meses e 13 dias</i></label>
+      <label class="pack"><input type="radio" name="pk" value="0"><small>Básico</small><b>R$ 49,90</b><span>1.000 respostas</span><i class="dur">⏱ dura aprox. 2 meses e 20 dias</i></label>
+      <label class="pack sel"><input type="radio" name="pk" value="1" checked><em class="best">mais escolhido</em><small>Plus</small><b>R$ 89,90</b><span>2.000 respostas</span><i class="dur">⏱ dura aprox. 5 meses e 10 dias</i></label>
+      <label class="pack"><input type="radio" name="pk" value="2"><small>Pro</small><b>R$ 169,90</b><span>4.000 respostas</span><i class="dur">⏱ dura aprox. 10 meses e 20 dias</i></label>
     </div>
     <div class="fine"><b>Essa contagem de tempo é se você falar com ele todo dia</b>, mas geralmente dura bem mais, porque ninguém usa todos os dias. E se você não usar, o crédito continua lá: não expira e dura para sempre. Sem mensalidade. Se preferir, dá para comprar depois, dentro do app.</div>
+    </div>
+  </div>
+
+  <div class="card bump" id="bump2" hidden>
+    <div class="opt" id="bump2Head" role="checkbox" aria-checked="false" tabindex="0">
+      <span class="chk"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><b>🚀 Funcionalidades antecipadas</b><span class="tag">extra opcional</span>
+        <p>Receba as funções novas antes de todo mundo, assim que cada uma fica pronta para teste.</p></div>
+      <span class="price" id="pAnt">+ R$ 32,90</span>
+    </div>
   </div>
 
   <div class="bar">
@@ -214,15 +242,29 @@ fbq('track', 'PageView');
 <script>
 (function () {
   var KOBI = 89.90, PACKS = [{ n: 'Básico', p: 49.90 }, { n: 'Plus', p: 89.90 }, { n: 'Pro', p: 169.90 }];
-  var on = false, pk = 1;
+  var on = false, pk = 1, ANT = 0, ant = false, SO = '';
   var $ = function (id) { return document.getElementById(id); };
   function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+  function total() { return KOBI + (on ? PACKS[pk].p : 0) + (ant && ANT ? ANT : 0); }
   function render() {
     $('bump').classList.toggle('on', on); $('bumpHead').setAttribute('aria-checked', on);
-    $('tot').textContent = brl(KOBI + (on ? PACKS[pk].p : 0));
-    $('valLbl').textContent = on ? 'Kobi + voz do J.A.R.V.I.S. (' + PACKS[pk].n + ')' : 'Kobi';
+    $('bump2').classList.toggle('on', ant); $('bump2Head').setAttribute('aria-checked', ant);
+    $('tot').textContent = brl(total());
+    $('valLbl').textContent = 'Kobi' + (on ? ' + voz do J.A.R.V.I.S. (' + PACKS[pk].n + ')' : '') + (ant && ANT ? ' + Antecipadas' : '');
   }
   function toggle() { on = !on; render(); }
+  function toggle2() { ant = !ant; render(); }
+  $('bump2Head').addEventListener('click', toggle2);
+  $('bump2Head').addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle2(); } });
+  // sistema do computador: já vem marcado pelo que o navegador diz, e a pessoa pode trocar
+  (function () {
+    var u = navigator.userAgent || '', p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    var guess = /Mac/i.test(p + u) && !/iPhone|iPad/i.test(u) ? 'mac' : /Linux|X11/i.test(p + u) && !/Android/i.test(u) ? 'lin' : /Win/i.test(p + u) ? 'win' : '';
+    try { guess = localStorage.getItem('kobiSO') || guess; } catch (e) {}
+    function pick(v) { SO = v; [].forEach.call(document.querySelectorAll('.so'), function (l) { var i = l.querySelector('input'); i.checked = i.value === v; l.classList.toggle('sel', i.value === v); }); try { localStorage.setItem('kobiSO', v); } catch (e) {} }
+    [].forEach.call(document.querySelectorAll('.so input'), function (i) { i.addEventListener('change', function () { pick(i.value); $('err1').textContent = ''; }); });
+    if (guess) pick(guess);
+  })();
   $('more').addEventListener('click', function () {
     var open = $('feats').hidden; $('feats').hidden = !open; this.setAttribute('aria-expanded', open);
     this.firstChild.textContent = open ? 'Ver menos ' : 'Ver mais funcionalidades ';
@@ -250,6 +292,7 @@ fbq('track', 'PageView');
   fetch(API + '/kobi/precos' + (CUPOM ? '?cupom=' + encodeURIComponent(CUPOM) : ''), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j || !j.ok) return;
     KOBI = j.kobi;
+    if (j.antecipado > 0) { ANT = j.antecipado; $('pAnt').textContent = '+ ' + brl(ANT); $('bump2').hidden = false; } // só aparece quando o servidor vende
     $('pKobi').innerHTML = j.cupom ? '<s style="color:var(--mist);font-weight:600">' + brl(j.cheio) + '</s> ' + brl(j.kobi) : brl(j.kobi);
     if (j.cupom) { var c = document.createElement('div'); c.className = 'cupom-ok'; c.textContent = '🎉 Cupom ' + j.cupom.code + ' aplicado: ' + Math.round(j.cupom.pct) + '% de desconto no Kobi'; $('pKobi').closest('.card').appendChild(c); }
     render();
@@ -266,6 +309,7 @@ fbq('track', 'PageView');
     var nome = $('fNome').value.trim(), email = $('fEmail').value.trim();
     if (nome.length < 2) return erro1('Digite seu nome completo.', $('fNome'));
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return erro1('Confira o seu e-mail: é com ele que você ativa o Kobi.', $('fEmail'));
+    if (!SO) return erro1('Escolha o seu computador: Windows, Mac ou Linux.');
     $('err1').textContent = '';
     $('who').innerHTML = 'Para <b>' + esc(nome) + '</b> · ' + esc(email) + ($('fCel').value.trim() ? ' · ' + esc($('fCel').value.trim()) : '');
     passo(2);
@@ -279,9 +323,9 @@ fbq('track', 'PageView');
     if (nome.length < 2) return erro('Digite seu nome.', $('fNome'));
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return erro('Confira o seu e-mail: é com ele que você ativa o Kobi.', $('fEmail'));
     var b = $('go'); b.disabled = true; b.textContent = 'Abrindo o Mercado Pago…'; $('err').textContent = '';
-    try { var vTot = KOBI + (on ? PACKS[pk].p : 0); try { localStorage.setItem('kobiValor', String(vTot)); localStorage.setItem('kobiEm', email.toLowerCase()); } catch (e) {}
+    try { var vTot = total(); try { localStorage.setItem('kobiValor', String(vTot)); localStorage.setItem('kobiEm', email.toLowerCase()); } catch (e) {}
       if (window.fbq) { var ph = cel.replace(/\D/g, ''); if (ph && ph.length <= 11) ph = '55' + ph; fbq('init', '1452142659698367', { em: email.toLowerCase(), ph: ph || undefined, fn: nome.split(' ')[0].toLowerCase() }); fbq('track', 'InitiateCheckout', { value: vTot, currency: 'BRL' }); } } catch (e) {}
-    fetch(API + '/kobi/comprar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nome: nome, email: email, celular: cel, pacote: on ? IDS[pk] : '', cupom: CUPOM, origem: (window.kobiOrigem ? window.kobiOrigem() : null) }) })
+    fetch(API + '/kobi/comprar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nome: nome, email: email, celular: cel, pacote: on ? IDS[pk] : '', antecipado: !!(ant && ANT), so: SO, cupom: CUPOM, origem: (window.kobiOrigem ? window.kobiOrigem() : null) }) })
       .then(function (r) { return r.json(); }).then(function (j) {
         if (j && j.link) { setTimeout(function () { location.href = j.link; }, 600); return; }
         b.disabled = false; b.textContent = 'Ir para o pagamento →';

@@ -105,7 +105,9 @@ fbq('track', 'PageView');
             fbq('track', 'Purchase', { value: v, currency: 'BRL', content_name: 'Kobi' }, { eventID: ref });
             try { localStorage.setItem(pk, '1'); } catch (e) {}
           } } catch (e) {}
-        $('dl').href = j.baixar; $('paidTxt').textContent = 'Agora é só baixar e ativar com o e-mail da compra (' + j.email + ').';
+        var so = (new URLSearchParams(location.search).get('so') || '').replace(/[^a-z]/g, '');
+        if (!so) { try { so = localStorage.getItem('kobiSO') || ''; } catch (e) {} }
+        $('dl').href = j.baixar + (so ? (j.baixar.indexOf('?') < 0 ? '?' : '&') + 'so=' + so : '');$('paidTxt').textContent = 'Agora é só baixar e ativar com o e-mail da compra (' + j.email + ').';
         if (j.voz) $('vozStep').classList.remove('hide');
         return show('paid');
       }

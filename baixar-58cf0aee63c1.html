@@ -40,6 +40,7 @@ h2{font-size:16px;margin:0 0 6px}.tag{display:inline-block;font-size:11px;font-w
 <script>
 (function(){var u=navigator.userAgent||'',p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
 var os=/Mac|iPhone|iPad/i.test(p+u)?'mac':/Linux|X11/i.test(p+u)&&!/Android/i.test(u)?'lin':'win';
+var esc=(new URLSearchParams(location.search).get('so')||'');try{esc=esc||localStorage.getItem('kobiSO')||''}catch(e){}if(/^(win|mac|lin)$/.test(esc))os=esc; // o sistema que a pessoa marcou na compra
 function pick(o){if(!document.getElementById('p-'+o))o='win';document.querySelectorAll('.os button').forEach(function(b){b.classList.toggle('on',b.dataset.os===o)});document.querySelectorAll('.pane').forEach(function(x){x.classList.toggle('on',x.id==='p-'+o)})}
 document.querySelectorAll('.os button').forEach(function(b){b.onclick=function(){pick(b.dataset.os)}});pick(os);})();
 </script>

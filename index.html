@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <meta charset="utf-8">
 <!-- Meta Pixel -->
 <script>
@@ -27,7 +28,7 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D0E1A">
-<title>Kobi</title>
+<title>Kobi · o assistente no topo da sua tela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Kobi: o assistente que mora no topo da tela do seu PC. Fala com você, toca suas músicas e cuida do seu dia. Pagamento único de R$ 89,90, sem mensalidade e com IA grátis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,7 +320,165 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
 </style>
 
 
-<style id="promo12css">
+<style>
+#robo-camera .rc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center;background:radial-gradient(70% 90% at 25% 50%,#ffffff12,transparent 70%),linear-gradient(135deg,#161829,#10121f);border:1px solid #ffffff14;border-radius:32px;padding:clamp(22px,4vw,48px);overflow:hidden}
+#robo-camera .rc-foto{position:relative}
+#robo-camera .rc-foto::before{content:"";position:absolute;inset:12%;background:radial-gradient(closest-side,#9BF35A40,transparent 75%)}
+#robo-camera .rc-foto img{position:relative;width:100%;max-width:420px;margin:0 auto;display:block;filter:drop-shadow(0 30px 40px #000c);animation:rcSim 6s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes rcSim{0%,55%,100%{transform:none}60%{transform:translateY(6px)}66%{transform:translateY(-3px)}72%{transform:translateY(6px)}78%{transform:none}15%,25%{transform:rotate(-4deg)}35%,45%{transform:rotate(4deg)}}
+#robo-camera .rc-tag{display:inline-block;background:#FFB340;color:#241500;font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 12px}
+#robo-camera h2{margin:14px 0 10px}
+#robo-camera p{color:var(--mist,#A6ACCB);font-size:17px;margin:0 0 18px;max-width:520px}
+#robo-camera .rc-preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+#robo-camera .rc-preco b{font-size:34px;font-weight:800}
+#robo-camera .rc-preco span{color:var(--mist,#A6ACCB);font-size:14.5px}
+#robo-camera small{display:block;margin-top:12px;color:var(--mist,#A6ACCB);font-size:13px}
+@media(max-width:800px){#robo-camera .rc{grid-template-columns:minmax(0,1fr);text-align:center}#robo-camera p{margin-inline:auto}#robo-camera .rc-preco{justify-content:center}#robo-camera .rc-foto img{max-width:280px}}
+@media(prefers-reduced-motion:reduce){#robo-camera .rc-foto img{animation:none}}
+</style><style id="nxcss">
+section.nx-tight{padding-block:56px}
+.nx-head{text-align:center;max-width:640px;margin:0 auto}
+.nx-head h2,.nx-jv-tx h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800}
+.nx-head h2 em,.nx-jv-tx h2 em{font-style:normal;color:var(--glow)}
+.nx-head p{margin-top:10px;color:var(--mist);font-size:17px}
+.hero .lead{font-size:clamp(19px,2.2vw,23px)!important}
+.hero .lead b{color:var(--ink)}
+.nx-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.nx-badges span{font-size:13.5px;font-weight:600;color:var(--ink);background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+.nx-tiles{margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nx-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px 14px 26px;border-radius:24px;background:linear-gradient(160deg,#1b1e33,#121424);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.nx-tile::before{content:"";position:absolute;inset:-40% -40% auto;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 22%,transparent),transparent);pointer-events:none}
+.nx-tile:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.nx-tile i{position:relative;font-style:normal;font-size:30px;width:66px;height:66px;display:grid;place-items:center;border-radius:20px;background:color-mix(in srgb,var(--c) 16%,#0d0e1a);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 10px 30px color-mix(in srgb,var(--c) 18%,transparent)}
+.nx-tile b{position:relative;font-size:16.5px;font-weight:700;line-height:1.2}
+#moods.moods{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:26px;scrollbar-width:thin;justify-content:safe center}
+#moods .mood{flex:0 0 104px;scroll-snap-align:start}
+.nx-jv{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:34px;align-items:center;background:radial-gradient(60% 80% at 80% 30%,#5ad8ff14,transparent 70%),linear-gradient(135deg,#161829,#10121f);border:1px solid var(--line);border-radius:32px;padding:clamp(18px,3vw,34px)}
+.nx-jv .jv-video{margin:0}
+.nx-jv .jv-video video{width:100%;height:auto;border-radius:18px;display:block}
+.nx-pill{display:inline-block;font:600 12px var(--font-mono);color:var(--sky);border:1px solid #5ad8ff55;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.nx-jv-tx .jv-player{margin-top:18px;align-items:flex-start;text-align:left}
+.nx-fine{margin-top:14px;color:var(--mist);font-size:15px}
+.nx-fine b{color:var(--ink)}
+.nx-price{display:flex;justify-content:center}
+.nx-price .ticket{width:100%;max-width:460px;text-align:center}
+.nx-price .ticket ul{justify-items:center}
+.faq{max-width:720px;margin:26px auto 0}
+.final h2{max-width:none}
+@media(max-width:900px){.nx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-jv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.nx-tile{padding:22px 10px 18px;border-radius:20px}.nx-tile i{width:56px;height:56px;font-size:26px}.nx-tile b{font-size:15px}section.nx-tight{padding-block:44px}}
+.nx-cam i{font-style:normal;font-size:10.5px;font-weight:800;background:#FFB340;color:#241500;border-radius:99px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+/* versão maior (09/12) */
+body{font-size:17.5px}
+.wrap{max-width:1240px}
+.nav nav{font-size:15.5px;gap:26px}
+.nav .btn{font-size:15px;padding:11px 18px}
+.btn{font-size:16.5px;padding:15px 24px}
+.hero{padding-block:76px 40px}
+.hero h1{font-size:clamp(46px,8vw,100px)}
+.desk{max-width:1140px}
+section.nx-tight{padding-block:80px}
+.nx-head{max-width:760px}
+.nx-head h2,.nx-jv-tx h2{font-size:clamp(36px,5.2vw,60px)}
+.nx-head p{font-size:19px}
+.nx-badges span{font-size:15px;padding:8px 16px}
+.nx-tiles{gap:18px}
+.nx-tile{padding:38px 18px 32px;gap:16px}
+.nx-tile i{width:78px;height:78px;font-size:36px;border-radius:24px}
+.nx-tile b{font-size:18.5px}
+.nx-tile small{position:relative;color:var(--mist);font-size:14.5px;line-height:1.35}
+#moods .mood{flex:0 0 122px}
+.nx-price .ticket{max-width:540px;padding:42px}
+.ticket li{font-size:17px}
+.faq{max-width:860px}
+summary{font-size:19px;padding:18px 0}
+details p{font-size:16.5px}
+.final h2{font-size:clamp(40px,6.4vw,76px)}
+footer{font-size:14.5px}
+.nx-int{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.nx-ic{display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:22px;background:linear-gradient(160deg,#1b1e33,#121424);border:1px solid var(--line)}
+.nx-ic i{font-style:normal;flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 16%,#0d0e1a);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.nx-ic b{display:block;font-size:17.5px}
+.nx-ic span{display:block;margin-top:4px;color:var(--mist);font-size:15px;line-height:1.4}
+.nx-new{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.nx-nw{padding:28px;border-radius:24px;background:radial-gradient(80% 90% at 0% 0%,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%),#141627;border:1px solid var(--line)}
+.nx-nw i{font-style:normal;font-size:34px}
+.nx-nw b{display:block;margin-top:10px;font:800 23px var(--font-display);letter-spacing:-.02em}
+.nx-nw p{margin-top:8px;color:var(--mist);font-size:16px}
+.nx-say{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.nx-say span{font:500 15px var(--font-mono);background:var(--dusk);border:1px solid var(--line);padding:10px 16px;border-radius:999px}
+.nx-say span::before{content:"\201C";color:var(--glow)}.nx-say span::after{content:"\201D";color:var(--glow)}
+.nx-steps{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:p}
+.nx-st{counter-increment:p;padding:28px;border-radius:24px;background:var(--dusk);border:1px solid var(--line)}
+.nx-st::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(155,243,90,.15);color:var(--glow);font:800 20px var(--font-display)}
+.nx-st b{display:block;margin-top:14px;font-size:19px}
+.nx-st span{display:block;margin-top:6px;color:var(--mist);font-size:16px}
+.nx-ic .lg{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 22px -10px color-mix(in srgb,var(--c) 80%,transparent)}
+.nx-ic .lg img{width:32px;height:32px;display:block}
+.nx-ic .lg.duo{grid-template-columns:auto auto;gap:3px;padding:0 6px}.nx-ic .lg.duo img{width:22px;height:22px}
+.nx-ic .lg em{font-style:normal;font-size:26px}
+.nx-ic{transition:transform .2s,border-color .2s}.nx-ic:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.nx-int-g{margin-top:34px}.nx-int-g h3{font:700 15px var(--font-mono);color:var(--glow);letter-spacing:.06em;text-transform:uppercase}
+.nx-int-g .nx-int{margin-top:14px}
+@media(max-width:980px){.nx-int{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* personalizar o entalhe na demonstração */
+.estilos{margin-top:auto;padding:10px 6px 2px;border-top:1px solid rgba(255,255,255,.08)}
+.estilos small{display:block;font:700 10.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mist);margin:0 3px 7px}
+.estilos .eg{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.estilos button{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--mist);background:rgba(255,255,255,.05);border:1px solid transparent}
+.estilos button i{width:12px;height:12px;border-radius:4px;flex:none;border:1px solid rgba(255,255,255,.3)}
+.estilos button.on{color:var(--ink);border-color:var(--glow);background:rgba(155,243,90,.1)}
+.notch.st-branco{background:#F4F5FA;color:#14162a}
+.notch.st-branco .panel,.notch.st-branco .main h4{color:#14162a}
+.notch.st-branco .convo,.notch.st-branco .ask,.notch.st-branco .row,.notch.st-branco .mini{background:#fff;border-color:#dfe2ec;color:#14162a}
+.notch.st-branco .m.k{background:#eef0f6}.notch.st-branco .chip,.notch.st-branco .estilos button{background:#e9ecf4;color:#3b4060}
+.notch.st-branco .nv{color:#5b6080}.notch.st-branco .nv.on{color:#2f7d0a;background:#9BF35A40}.notch.st-branco .me b{color:#14162a}
+.notch.st-branco .live .nm,.notch.st-branco .sub{color:#5b6080}
+.notch.st-ilha{top:12px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.notch.st-ilha.open{border-radius:30px}
+.notch.st-jarvis{background:radial-gradient(120% 90% at 50% 0%,#0b2a44,#030a14 70%);box-shadow:0 0 0 1px #5ad8ff66,0 0 34px #5ad8ff55,0 10px 40px rgba(0,0,0,.6)}
+.notch.st-jarvis .dot{background:var(--sky);box-shadow:0 0 10px var(--sky)}.notch.st-jarvis .live,.notch.st-jarvis .nv.on{color:var(--sky)}
+.notch.st-jarvis .nv.on{background:#5ad8ff1f}.notch.st-jarvis .convo,.notch.st-jarvis .ask,.notch.st-jarvis .row,.notch.st-jarvis .mini{background:#06182acc;border-color:#5ad8ff33}
+.notch.st-jarvis .mic{background:var(--sky)}.notch.st-jarvis .m.u{background:#5ad8ff33}
+@media(max-width:820px){.estilos{display:none}}
+/* faixa J.A.R.V.I.S. */
+.jvx{position:relative;overflow:hidden;padding-block:100px;background:radial-gradient(1000px 460px at 50% -6%,#5ad8ff38,transparent 70%),radial-gradient(700px 400px at 90% 100%,#2a6cff22,transparent 70%),linear-gradient(180deg,#04101c 0%,#071a2d 55%,#04101c 100%);border-block:1px solid #5ad8ff40}
+.jvx::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#5ad8ff12 1px,transparent 1px),linear-gradient(90deg,#5ad8ff12 1px,transparent 1px);background-size:46px 46px;-webkit-mask:radial-gradient(ellipse 75% 65% at 50% 35%,#000,transparent);mask:radial-gradient(ellipse 75% 65% at 50% 35%,#000,transparent);pointer-events:none}
+.jvx::after{content:"";position:absolute;left:10%;right:10%;top:0;height:2px;background:linear-gradient(90deg,transparent,#5ad8ff,transparent);box-shadow:0 0 24px #5ad8ff}
+.jvx .wrap{position:relative}
+.jvx-head{text-align:center;max-width:860px;margin:0 auto}
+.jvx-head .nx-pill{font-size:13px;padding:6px 14px;background:#5ad8ff14}
+.jvx-head h2{font-size:clamp(40px,6vw,72px);line-height:1;font-weight:800;margin-top:6px}
+.jvx-head h2 em{font-style:normal;color:var(--sky);text-shadow:0 0 34px #5ad8ff99}
+.jvx-head p{margin-top:16px;color:#a9c7dc;font-size:clamp(17px,1.8vw,20px)}
+.jvx-video{margin:44px auto 0;max-width:1100px;position:relative}
+.jvx-video::before{content:"";position:absolute;inset:-14px;border-radius:28px;border:1px solid #5ad8ff33;pointer-events:none}
+.jvx-video video{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #5ad8ff66;box-shadow:0 30px 80px -30px #5ad8ffaa}
+.jvx-video figcaption{margin-top:14px;text-align:center;color:#a9c7dc;font-size:15px}
+.jvx-grid{margin-top:56px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px;align-items:start}
+.jvx .jv-player{padding:34px 26px;border-radius:28px}
+.jvx .jv-ring{width:150px;height:150px}
+.jvx .jv-play{width:94px;height:94px}
+.jvx .jv-cap{font-size:17px;margin-top:4px}
+.jvx-feats{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.jvx-feats li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#0b1f33cc;border:1px solid #5ad8ff26;font-size:16px;color:#d7e9f5}
+.jvx-feats li i{font-style:normal;flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#5ad8ff1f;font-size:16px}
+.jvx-feats li b{color:#fff}
+.jvx-info h3{font:800 clamp(24px,2.6vw,30px) var(--font-display);letter-spacing:-.02em;margin:22px 0 4px}
+.jvx-info .jv-note{margin:0;font-size:16px;line-height:1.55;padding:18px 20px;border-radius:18px}
+.jvx .jv-packs{gap:14px;margin:14px 0}
+.jvx .jv-pack{padding:20px 12px;border-radius:18px;background:linear-gradient(170deg,#0e2438,#0a1626);border-color:#5ad8ff33;transition:transform .2s,border-color .2s}
+.jvx .jv-pack:hover{transform:translateY(-3px);border-color:var(--sky)}
+.jvx .jv-pack small{font-size:13px;color:#8fb4cc}
+.jvx .jv-pack b{font-size:27px;margin:6px 0 4px}
+.jvx .jv-pack span{font-size:14.5px;color:#a9c7dc}
+.jvx .jv-pack .jv-dur{font-size:13.5px;margin-top:10px;padding-top:10px}
+.jvx .jv-fine{font-size:14.5px;color:#8fb4cc;line-height:1.5}
+.jvx-how{margin-top:16px;display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:16px;background:#5ad8ff12;border:1px dashed #5ad8ff55;font-size:15.5px;color:#d7e9f5}
+@media(max-width:860px){.jvx{padding-block:72px}.jvx-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.jvx .jv-packs{grid-template-columns:1fr}}
+@media(max-width:720px){.nx-int,.nx-new,.nx-steps{grid-template-columns:minmax(0,1fr)}body{font-size:16.5px}.nx-tile i{width:60px;height:60px;font-size:28px}.nx-tile b{font-size:16px}.nx-tile small{font-size:13px}}
+</style><style id="promo12css">
 /* Promoção de Natal (dez/2026) */
 #promo12{position:relative;z-index:50;overflow:hidden;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;
  background:radial-gradient(520px 140px at 12% 0%,#7a0f1c 0%,transparent 70%),radial-gradient(520px 140px at 88% 100%,#0c4a2a 0%,transparent 70%),#12070a;
@@ -420,12 +579,11 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
 
 <main id="topo">
   <div class="wrap hero" id="demo">
-    <div class="eyebrow">para Windows, Mac e Linux · versão 4.9.21</div>
-    <h1>Um amigo que mora no <em>topo da sua tela</em>.</h1>
-    <p class="lead">O Kobi vive no entalho do seu PC. Diga "Ei, Kobi" e ele toca suas músicas, marca seus lembretes, cuida das tarefas e conversa com você. Já vem com IA gratuita: você paga uma vez só e nunca mais paga nada, nem mensalidade, nem assinatura.</p>
+    <div class="eyebrow">para Windows, Mac e Linux</div>
+    <h1>Um amigo no <em>topo da sua tela</em>.</h1>
+    <p class="lead">Diga <b>"Ei, Kobi"</b> e ele faz pra você.</p>
     <div class="ctas"><button class="btn btn-primary" data-buy>Comprar o Kobi · R$ 89,90</button><a class="btn btn-ghost" href="#funcoes">Ver o que ele faz</a></div>
-    <div class="price-note"><b>Pagamento único de R$ 89,90.</b> Sem mensalidade · IA grátis incluída · atualizações incluídas · Windows, Mac e Linux.</div>
-
+    <div class="nx-badges"><span>✓ Paga uma vez só</span><span>✓ IA grátis</span><span>✓ Sem mensalidade</span></div>
     <div class="desk" id="desk">
       <div class="notch" id="notch" aria-label="Entalho do Kobi: passe o mouse ou toque para abrir">
         <div class="pill" id="pill"></div>
@@ -437,137 +595,104 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
       <div class="desk-hint"><span class="h-mouse">passe o mouse no entalho ↑</span><span class="h-touch">toque no entalho ↑</span><br>e experimente as funções</div>
       <div class="taskbar"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-  </div>
-
-  <section><div class="wrap">
-    <div class="sec-head"><h2>Fale do seu jeito.</h2><p>Ele entende português do dia a dia. Alguns pedidos que o Kobi resolve na hora:</p></div>
-    <div class="pills">
-      <span>Ei, Kobi, toca Henrique e Juliano</span><span>timer de 10 minutos para a pizza</span><span>me lembra de ligar pro cliente em 30 minutos</span><span>vai chover hoje?</span>
-      <span>quanto está o dólar?</span><span>quanto é 15% de 230</span><span>traduz para inglês bom dia</span><span>notícias de hoje</span><span>anota que preciso comprar café</span>
-      <span>procura o arquivo relatório</span><span>organiza minha área de trabalho</span><span>modo estudo</span><span>como está meu PC?</span><span>desliga o PC em 30 minutos</span>
-      <span>gera uma senha de 20</span><span>copia meu pix</span><span>cara ou coroa</span><span>conta uma piada</span><span>quantos dias faltam pro Natal?</span><span>toca na caixa da sala</span>
     </div>
-  </div></section>
 
   <section id="funcoes"><div class="wrap">
-    <div class="sec-head"><h2>Tudo num lugar só.</h2><p>Sem abrir mil janelas: o Kobi fica no topo e abre quando você precisa.</p></div>
-    <div class="alt">
-      <div class="alt-row">
-        <div><h3>Voz que funciona sem internet</h3><p>Diga "Ei, Kobi" e ele acorda. O reconhecimento roda no seu PC, sem mandar sua voz para a internet. Ele responde com uma voz fofinha de robô, e você interrompe quando quiser.</p>
-          <ul><li>Ensine o seu chamado falando 4 vezes, com teste na hora</li><li>Segure a tecla para falar; um toque rápido cancela tudo</li><li>Várias vozes e estilos, incluindo o novo Mordomo 🎩</li></ul></div>
-        <div class="mock"><div class="bub"><span id="m1"></span><div><small>Ouvindo…</small><p>toca uma música do Henrique e Juliano</p></div><div class="lvl"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.1s"></i></div></div></div>
-      </div>
-      <div class="alt-row">
-        <div><h3>IA grátis, sem mensalidade</h3><p>O Kobi já vem com IA gratuita: não precisa pagar plano, assinatura nem cadastrar cartão. Se quiser, também dá para conectar o Claude, o ChatGPT, o Gemini ou o Groq com a sua chave. Ele entende o pedido e faz: abre apps, cria tarefas, pesquisa e até manda trabalho pesado para o Claude Code.</p>
-          <ul><li>Personalidade: divertido, fofo, profissional, sarcástico ou zen</li><li>Você decide o que ele pode fazer sozinho</li></ul></div>
-        <div class="mock"><div style="display:grid;gap:8px;width:100%;max-width:380px">
-          <div class="m u" style="max-width:none;align-self:end;justify-self:end">organiza minha área de trabalho</div>
-          <div class="m k" style="max-width:none">Achei 14 arquivos soltos: 6 imagens, 5 PDFs e 3 planilhas. Posso organizar em pastas?</div>
-          <div class="m u" style="max-width:none;justify-self:end">pode!</div>
-          <div class="m k" style="max-width:none">Pronto! Organizei tudo em "Kobi Organizado". Se quiser, eu desfaço. ✅</div></div></div>
-      </div>
-      <div class="alt-row">
-        <div><h3>No celular, por QR Code</h3><p>Aponte a câmera e fale com o Kobi pelo celular, no mesmo Wi-Fi. No iPhone, suas tarefas e lembretes aparecem no app Calendário, com alerta. Seus eventos do Google Agenda também aparecem no Kobi.</p></div>
-        <div class="mock" style="grid-auto-flow:column;gap:22px"><div class="qr" id="fakeqr"></div><div class="phone"><h5>🤖 Kobi</h5><div class="pi">✅ Enviar proposta · 15:00</div><div class="pi">⏰ Ligar pro cliente · 16:30</div><div class="pi">🛒 Comprar café</div></div></div>
-      </div>
+    <div class="nx-head"><h2>O que ele faz</h2></div>
+    <div class="nx-tiles">
+      <div class="nx-tile" style="--c:#9BF35A"><i>🎙</i><b>Voz sem internet</b><small>Fala "Ei, Kobi" e ele escuta</small></div>
+      <div class="nx-tile" style="--c:#5AD8FF"><i>✨</i><b>IA grátis</b><small>Pergunta o que quiser, sem pagar nada</small></div>
+      <div class="nx-tile" style="--c:#1ED760"><i>🎵</i><b>Spotify no topo</b><small>Toca, pausa e troca de música pela voz</small></div>
+      <div class="nx-tile" style="--c:#FFB340"><i>✅</i><b>Tarefas e lembretes</b><small>Ele te avisa na hora certa</small></div>
+      <div class="nx-tile" style="--c:#D98BFF"><i>🤖</i><b>Claude Code</b><small>Programa com você, falando</small></div>
+      <div class="nx-tile" style="--c:#FF7AA8"><i>🧠</i><b>Lembra de você</b><small>Guarda seus gostos e rotinas</small></div>
+      <div class="nx-tile" style="--c:#FFE15A"><i>⚡</i><b>Deixa o PC leve</b><small>Limpa o lixo e libera a memória</small></div>
+      <div class="nx-tile" style="--c:#7AA2FF"><i>📱</i><b>Celular + 2 PCs</b><small>Uma licença vale em 2 computadores</small></div>
     </div>
-    <div class="feat-grid">
-      <div class="feat"><h3>🎵 Spotify no topo da tela</h3><p>Capa, controles, próximas músicas e escolha de onde tocar: PC, celular ou caixa de som.</p></div>
-      <div class="feat"><h3>✅ Tarefas, lembretes e alarmes</h3><p>Listas, prioridades, subtarefas, repetição, aviso antes da hora e alarme com som.</p></div>
-      <div class="feat"><h3>⏱ Timers e foco</h3><p>Timers com nome que correm ao lado do Kobi, cronômetro e sessões de foco no estilo Pomodoro.</p></div>
-      <div class="feat"><h3>💧 Hábitos e bem-estar</h3><p>Água, leitura, exercício, lembretes de pausa e alertas quando o PC está no limite.</p></div>
-      <div class="feat"><h3>📋 Copiados, notas e textos rápidos</h3><p>Histórico do que você copiou, anotações por voz e "copia meu pix" com um pedido.</p></div>
-      <div class="feat"><h3>🧩 Widgets na área de trabalho</h3><p>Relógio, clima, calendário, notas, notificações do WhatsApp e mais, em qualquer tamanho.</p></div>
-    </div>
-    <div class="sec-head" style="margin-top:56px"><h3 style="font-size:24px;font-weight:800">Novidades 🔥</h3><p style="font-size:15.5px">O que chegou nas últimas versões.</p></div>
-    <div class="feat-grid">
-      <div class="feat"><h3>🤖 Claude Code e Codex pelo Kobi</h3><p>Tem o Claude Code ou o Codex no PC? Diga "abre o Claude e faz um site pra mim" e acompanhe no topo da tela, ao vivo, o que ele está fazendo. Dá para trocar entre o Kobi e a IA com um toque.</p></div>
-      <div class="feat"><h3>🧠 Memória inteligente</h3><p>Ele lembra o que você conta (seu trabalho, quem é quem, do que você gosta) e mostra tudo num mapa de ideias ligadas. Pergunte "eu trabalho com o quê?" e veja o cérebro dele procurando.</p></div>
-      <div class="feat"><h3>🌌 Modo imersivo</h3><p>Uma tela cheia bonita com o Kobi grande no meio, reagindo à sua voz, com clima, tarefas, uso do PC e a música tocando.</p></div>
-      <div class="feat"><h3>⚡ Deixa o PC mais rápido</h3><p>"Meu PC tá travado": ele examina tudo com uma animação, mostra o que está pesando e limpa com um pedido.</p></div>
-      <div class="feat"><h3>🗣 Vários pedidos de uma vez</h3><p>"Toca Spotify e dá uma verificada no PC": ele faz tudo, um depois do outro.</p></div>
-      <div class="feat"><h3>🔌 Conexões com seus apps</h3><p>Ligue o Kobi ao Zapier, GitHub, Notion e outros, direto pelo painel.</p></div>
-      <div class="feat"><h3>💻 Windows, Mac e Linux</h3><p>A mesma compra vale em 2 computadores, em qualquer sistema. Precisa de mais? Dá para liberar outros PCs pelo app.</p></div>
-      <div class="feat"><h3>🎙 Segurar para falar</h3><p>Segure o atalho e fale: ele ouve a frase inteira, desde a primeira palavra. Um toque rápido cancela o que ele estiver fazendo.</p></div>
-      <div class="feat"><h3>🤫 Modo só executar</h3><p>Ele faz o que você pediu e fica quieto, sem responder em voz alta.</p></div>
+    <div class="nx-say"><span>Ei Kobi, toca uma música</span><span>abaixa o som do Chrome</span><span>me lembra da reunião às 15h</span><span>resume meus e-mails</span><span>manda no WhatsApp pra minha mãe</span><span>como tá o clima?</span></div>
+  </div></section>
+
+  <section id="integracoes" class="nx-tight"><div class="wrap">
+    <div class="nx-head"><h2>Conecta com o que <em>você já usa</em></h2><p>Liga uma vez nas Configurações e depois é só pedir.</p></div>
+    <div class="nx-int-g"><h3>Mensagens e e-mail</h3><div class="nx-int">
+      <div class="nx-ic" style="--c:#25D366"><span class="lg"><img src="logos/whatsapp.svg" alt="WhatsApp" loading="lazy"></span><div><b>WhatsApp</b><span>"Manda pro João que eu chego 8h": a mensagem já abre pronta.</span></div></div>
+      <div class="nx-ic" style="--c:#EA4335"><span class="lg"><img src="logos/gmail.svg" alt="Gmail" loading="lazy"></span><div><b>Gmail</b><span>"Tenho e-mail novo?" Ele lê e resume sua caixa de entrada.</span></div></div>
+      <div class="nx-ic" style="--c:#3693F3"><span class="lg"><img src="logos/icloud.svg" alt="iCloud" loading="lazy"></span><div><b>Outlook, Yahoo e iCloud</b><span>Também lê o e-mail dessas contas.</span></div></div>
+      <div class="nx-ic" style="--c:#26A5E4"><span class="lg"><img src="logos/telegram.svg" alt="Telegram" loading="lazy"></span><div><b>Telegram</b><span>"Me manda no Telegram a lista de compras."</span></div></div>
+    </div></div>
+    <div class="nx-int-g"><h3>Música e vídeo</h3><div class="nx-int">
+      <div class="nx-ic" style="--c:#1ED760"><span class="lg"><img src="logos/spotify.svg" alt="Spotify" loading="lazy"></span><div><b>Spotify</b><span>Música no topo da tela, com capa, volume e próxima.</span></div></div>
+      <div class="nx-ic" style="--c:#FF0000"><span class="lg"><img src="logos/youtube.svg" alt="YouTube" loading="lazy"></span><div><b>YouTube</b><span>Play, pausa e próxima no vídeo aberto. E baixa vídeos pelo link.</span></div></div>
+      <div class="nx-ic" style="--c:#FF0069"><span class="lg"><img src="logos/instagram.svg" alt="Instagram" loading="lazy"></span><div><b>Instagram</b><span>Arraste um Reels para o Kobi e ele vira MP4 (ou só a música).</span></div></div>
+      <div class="nx-ic" style="--c:#4285F4"><span class="lg"><img src="logos/googlechrome.svg" alt="Chrome" loading="lazy"></span><div><b>Volume de cada app</b><span>"Abaixa o som do Chrome", "Spotify em 40". Só aquele programa.</span></div></div>
+    </div></div>
+    <div class="nx-int-g"><h3>Tarefas, código e atalhos</h3><div class="nx-int">
+      <div class="nx-ic" style="--c:#E44332"><span class="lg"><img src="logos/todoist.svg" alt="Todoist" loading="lazy"></span><div><b>Todoist</b><span>Cria e lista suas tarefas da nuvem pela voz.</span></div></div>
+      <div class="nx-ic" style="--c:#D97757"><span class="lg"><img src="logos/claude.svg" alt="Claude" loading="lazy"></span><div><b>Claude Code</b><span>Peça por voz e acompanhe o código sendo feito ao vivo.</span></div></div>
+      <div class="nx-ic" style="--c:#302E31"><span class="lg"><img src="logos/obsstudio.svg" alt="OBS Studio" loading="lazy"></span><div><b>OBS, câmera e jogos</b><span>Uma frase sua aperta o atalho que você escolher, em qualquer programa.</span></div></div>
+      <div class="nx-ic" style="--c:#9BF35A"><span class="lg"><em>📁</em></span><div><b>Seu PC</b><span>Abre programas, cria pastas, lê o que você copiou e deixa o Windows leve.</span></div></div>
+    </div></div>
+    <div class="nx-int-g"><h3>Casa e automações</h3><div class="nx-int">
+      <div class="nx-ic" style="--c:#18BCF2"><span class="lg"><img src="logos/homeassistant.svg" alt="Home Assistant" loading="lazy"></span><div><b>Home Assistant</b><span>"Acende a luz da sala", "liga o ventilador".</span></div></div>
+      <div class="nx-ic" style="--c:#FF6A00"><span class="lg"><em>💡</em></span><div><b>Smart Life</b><span>Lâmpadas e tomadas inteligentes pela voz.</span></div></div>
+      <div class="nx-ic" style="--c:#FF4F00"><span class="lg duo"><img src="logos/zapier.svg" alt="Zapier" loading="lazy"><img src="logos/make.svg" alt="Make" loading="lazy"></span><div><b>Zapier e Make</b><span>Dispara suas automações falando o nome delas.</span></div></div>
+      <div class="nx-ic" style="--c:#EA4B71"><span class="lg duo"><img src="logos/n8n.svg" alt="n8n" loading="lazy"><img src="logos/ifttt.svg" alt="IFTTT" loading="lazy"></span><div><b>n8n e IFTTT</b><span>Planilha de gastos, avisar a equipe, o que você montar.</span></div></div>
+    </div></div>
+  </div></section>
+
+  <section id="novidades" class="nx-tight"><div class="wrap">
+    <div class="nx-head"><h2>Acabou de <em>chegar</em></h2><p>Novidades da versão 4.9.29. E tem mais vindo essa semana.</p></div>
+    <div class="nx-new">
+      <div class="nx-nw" style="--c:#5AD8FF"><i>🌀</i><b>Modo J.A.R.V.I.S.</b><p>Tela cheia com um orbe 3D que reage à sua voz, bom dia com clima, notícias e cotações, e seus painéis do PC e da agenda.</p></div>
+      <div class="nx-nw" style="--c:#FFE15A"><i>🛡️</i><b>Otimização Profunda</b><p>Apaga arquivos inúteis, tira propagandas e rastreamento e deixa o Windows mais leve, com ponto de restauração antes.</p></div>
+      <div class="nx-nw" style="--c:#1ED760"><i>🔊</i><b>Volume de cada programa</b><p>"Abaixa o som do Chrome", "volume do Spotify em 40". Ele mexe só no programa que você falou.</p></div>
+      <div class="nx-nw" style="--c:#FF7AA8"><i>⌨️</i><b>Comandos de voz com atalho</b><p>Você fala uma frase e o Kobi aperta o atalho que você escolher: câmera, OBS, jogos e qualquer programa.</p></div>
     </div>
   </div></section>
 
-  <section><div class="wrap">
-    <div class="sec-head"><h2>Ele tem personalidade.</h2><p>São 13 expressões, que mudam conforme a conversa. Quando fica parado, ele persegue uma mosquinha, brinca com uma bolinha e cochila se você some por um tempo.</p></div>
+  <section class="nx-tight"><div class="wrap">
+    <div class="nx-head"><h2>Ele tem <em>personalidade</em></h2><p>13 carinhas que mudam com a conversa.</p></div>
     <div class="moods" id="moods"></div>
-    <div class="sec-head" style="margin-top:44px"><h3 style="font-size:24px;font-weight:800">E fica do jeitinho que você quiser</h3><p style="font-size:15.5px">Cor, olhos, nome e 12 acessórios.</p></div>
-    <div class="wardrobe" id="wardrobe"></div>
   </div></section>
 
-  <section><div class="wrap">
-    <div class="sec-head"><h2>Seu PC, suas coisas.</h2><p>Suas tarefas, notas e conversas ficam no seu computador.</p></div>
-    <div class="stats">
-      <div class="stat"><b>0</b><span>contas para criar. É instalar e usar.</span></div>
-      <div class="stat"><b>R$ 0</b><span>de mensalidade. Você paga R$ 89,90 uma vez só.</span></div>
-      <div class="stat"><b>100%</b><span>offline para voz e IA local, se você quiser.</span></div>
-      <div class="stat"><b>~110 MB</b><span>de instalador, com a voz em português incluída.</span></div>
+  <section id="jarvis" class="jvx"><div class="wrap">
+    <div class="jvx-head">
+      <span class="nx-pill">extra opcional</span>
+      <h2>A voz do <em>J.A.R.V.I.S.</em> no seu PC.</h2>
+      <p>Uma voz realista no estilo do assistente dos filmes, elegante e um pouco sarcástica. Aperte o play e ouça o Kobi falando com ela.</p>
     </div>
-    <ul class="guarantees">
-      <li>Sua voz é reconhecida no próprio PC</li><li>Chaves de API ficam criptografadas no seu computador</li>
-      <li>Organizar a área de trabalho sempre pede confirmação e pode ser desfeito</li><li>Desligar o PC ou fechar programas só acontece com o seu "sim"</li>
-      <li>O modo "sempre ouvindo" é opcional</li><li>Some sozinho em jogos e vídeos em tela cheia</li>
-    </ul>
-  </div></section>
-
-  <section id="instalar"><div class="wrap">
-    <div class="sec-head"><h2>Instalar leva 2 minutos.</h2><p>Depois da compra o link do instalador chega no seu e-mail.</p></div>
-    <div class="install">
-      <ol class="steps">
-        <li><div><b>Baixe o Kobi-Setup.exe</b><span>Pelo link que chega no seu e-mail depois do pagamento.</span></div></li>
-        <li><div><b>Abra o instalador</b><span>Escolha a pasta, se quiser, e clique em Instalar.</span></div></li>
-        <li><div><b>Diga oi ao Kobi</b><span>A tela de boas-vindas pergunta seu nome, o nome dele e o visual.</span></div></li>
-        <li><div><b>Escolha o cérebro</b><span>IA local grátis, IA da nuvem ou modo simples. Dá para mudar depois.</span></div></li>
-        <li><div><b>Ligue a voz</b><span>Ative o "Ei, Kobi" e baixe a voz fofinha, se quiser.</span></div></li>
-        <li><div><b>Passe o mouse no entalho</b><span>Ele fica no topo da tela. Pronto!</span></div></li>
-      </ol>
-      <div class="reqs">
-        <div class="req"><small>sistema</small><b>Windows 10 ou 11, 64 bits</b></div>
-        <div class="req"><small>memória</small><b>4 GB · 8 GB ou mais para a IA local</b></div>
-        <div class="req"><small>espaço</small><b>300 MB · +2 GB com a IA local</b></div>
-        <div class="req"><small>microfone</small><b>Opcional, para falar com ele</b></div>
-        <div class="warn"><b>O Windows mostrou "O Windows protegeu o computador"?</b><br>Isso acontece com apps novos. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</div>
-      </div>
-    </div>
-  </div></section>
-
-  <section id="jarvis"><div class="wrap">
-    <div class="sec-head"><h2>A voz do J.A.R.V.I.S. no seu PC.</h2><p>Uma voz realista no estilo do assistente dos filmes, com aquele jeitão elegante e um pouco sarcástico. Aperte o play e ouça o Kobi falando com ela.</p></div>
-    <figure class="jv-video">
+    <figure class="jv-video jvx-video">
       <video controls playsinline preload="metadata" poster="video/jarvis-rotina-capa.png" width="1180" height="330">
         <source src="video/jarvis-rotina-2.mp4" type="video/mp4">
       </video>
-      <figcaption>▶ Dê o play com som: o J.A.R.V.I.S. apresentando a rotina de bom dia no entalhe do Kobi.</figcaption>
+      <figcaption>▶ Dê o play com som: o J.A.R.V.I.S. apresentando a rotina de bom dia no topo da tela.</figcaption>
     </figure>
-    <div class="jv">
-      <div class="jv-player" id="jvPlayer">
-        <div class="jv-ring"><button class="jv-play" id="jvPlay" type="button" aria-label="Ouvir a voz do J.A.R.V.I.S."><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="stop" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button></div>
-        <div class="jv-cap" id="jvCap">"Às suas ordens, senhor."</div>
-        <div class="jv-dots" id="jvDots"></div>
-        <span class="jv-hint">Cada clique toca uma fala diferente.</span>
-      </div>
-      <div class="jv-info">
-        <div class="jv-note"><b>A voz do J.A.R.V.I.S. não é grátis.</b> No Kobi você já tem acesso vitalício a todas as funções, inteligência artificial gratuita, todas as atualizações e várias vozes grátis. A voz do J.A.R.V.I.S. é um extra opcional, comprado dentro do app. Tentamos de várias formas deixá-la de graça, mas a voz realista é gerada por uma API de voz que cobra por cada fala.</div>
-        <h3>Pague só o que usar</h3>
-        <div class="jv-packs">
-          <div class="jv-pack"><small>Básico</small><b>R$ 49,90</b><span>1.000 respostas</span><i class="jv-dur">⏱ dura 1 mês e 3 dias</i></div>
-          <div class="jv-pack"><small>Plus</small><b>R$ 89,90</b><span>2.000 respostas</span><i class="jv-dur">⏱ dura 2 meses e 7 dias</i></div>
-          <div class="jv-pack"><small>Pro</small><b>R$ 169,90</b><span>4.000 respostas</span><i class="jv-dur">⏱ dura 4 meses e 13 dias</i></div>
+    <div class="jvx-grid">
+      <div class="jvx-side">
+        <div class="jv-player" id="jvPlayer">
+          <div class="jv-ring"><button class="jv-play" id="jvPlay" type="button" aria-label="Ouvir a voz do J.A.R.V.I.S."><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="stop" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button></div>
+          <div class="jv-cap" id="jvCap">"Às suas ordens, senhor."</div>
+          <div class="jv-dots" id="jvDots"></div>
         </div>
-        <div class="jv-fine"><b>Essa contagem de tempo é se você falar com ele todo dia</b>, mas geralmente dura bem mais, porque ninguém usa todos os dias. E se você não usar, o crédito continua lá: não expira e dura para sempre. Sem mensalidade. Para comprar: no Kobi, abra <b>Voz</b>, toque no cartão <b>J.A.R.V.I.S.</b> e depois em <b>Comprar / ver uso</b>.</div>
-        <ul class="jv-bonus">
-          <li><b>Protocolo Despertar:</b> a rotina de bom dia dos vídeos do Instagram, já configurada</li>
-          <li>Novas habilidades do J.A.R.V.I.S. de presente, conforme forem lançadas</li>
+        <ul class="jvx-feats">
+          <li><i>☀️</i><span><b>Bom dia completo:</b> clima, notícias e seus compromissos, falados por ele.</span></li>
+          <li><i>🌀</i><span><b>Modo J.A.R.V.I.S.:</b> tela cheia com painéis do PC e da agenda, liberado para quem tem a voz.</span></li>
+          <li><i>💬</i><span><b>Responde tudo</b> com a voz dele: música, lembretes, perguntas e piadas.</span></li>
         </ul>
       </div>
+      <div class="jvx-info">
+        <div class="jv-note"><b>A voz do J.A.R.V.I.S. não é grátis.</b> No Kobi você já tem acesso vitalício a todas as funções, IA gratuita, todas as atualizações e várias vozes grátis. A voz do J.A.R.V.I.S. é um extra opcional, comprado dentro do app, porque a voz realista é gerada por uma API que cobra por cada fala.</div>
+        <h3>Pague só o que usar</h3>
+        <div class="jv-packs">
+          <div class="jv-pack"><small>Básico</small><b>R$ 49,90</b><span>1.000 respostas</span><em class="jv-dur">⏱ dura aproximadamente 2 meses e 20 dias se você falar com ele todo dia</em></div>
+          <div class="jv-pack"><small>Plus</small><b>R$ 89,90</b><span>2.000 respostas</span><em class="jv-dur">⏱ dura aproximadamente 5 meses e 10 dias se você falar com ele todo dia</em></div>
+          <div class="jv-pack"><small>Pro</small><b>R$ 169,90</b><span>4.000 respostas</span><em class="jv-dur">⏱ dura aproximadamente 10 meses e 20 dias se você falar com ele todo dia</em></div>
+        </div>
+        <p class="jv-fine"><b>Essa contagem de tempo é se você falar com ele todo dia.</b> Geralmente dura bem mais, porque as respostas só são gastas quando ele fala.</p>
+        <div class="jvx-how"><span style="font-size:22px">🛒</span><span>Compre o Kobi primeiro. A voz do J.A.R.V.I.S. você compra e ativa depois, <b>dentro do próprio app</b>.</span></div>
+      </div>
     </div>
-  </div></section>
-  <script>
+  </div></section>  <script>
   (function () {
     var S = [
       { f: 'audio/jarvis-1.mp3', t: 'Apresentação', c: '"Às suas ordens, senhor. J.A.R.V.I.S. online."' },
@@ -590,39 +715,68 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
   })();
   </script>
 
-  <section id="preco"><div class="wrap pricing">
+  <section class="nx-tight"><div class="wrap">
+    <div class="nx-head"><h2>Seu PC, <em>suas coisas</em>.</h2><p>Suas tarefas, notas e conversas ficam no seu computador.</p></div>
+    <div class="stats">
+      <div class="stat"><b>0</b><span>contas para criar. É instalar e usar.</span></div>
+      <div class="stat"><b>R$ 0</b><span>de mensalidade. Você paga uma vez só.</span></div>
+      <div class="stat"><b>100%</b><span>offline para voz e IA local, se você quiser.</span></div>
+      <div class="stat"><b>~110 MB</b><span>de instalador, com a voz em português incluída.</span></div>
+    </div>
+    <ul class="guarantees">
+      <li>Sua voz é reconhecida no próprio PC</li><li>Chaves de API ficam criptografadas no seu computador</li>
+      <li>Organizar a área de trabalho sempre pede confirmação e pode ser desfeito</li><li>Desligar o PC ou fechar programas só acontece com o seu "sim"</li>
+      <li>O modo "sempre ouvindo" é opcional</li><li>Some sozinho em jogos e vídeos em tela cheia</li>
+    </ul>
+  </div></section>
+
+  <section id="instalar" class="nx-tight"><div class="wrap">
+    <div class="nx-head"><h2>Instalar leva <em>2 minutos</em>.</h2><p>O link para baixar aparece na tela logo depois do pagamento.</p></div>
+    <div class="install">
+      <ol class="steps">
+        <li><div><b>Baixe o Kobi</b><span>Pelo link que aparece logo depois do pagamento (Windows, Mac ou Linux).</span></div></li>
+        <li><div><b>Abra o instalador</b><span>Escolha a pasta, se quiser, e clique em Instalar.</span></div></li>
+        <li><div><b>Diga oi ao Kobi</b><span>A tela de boas-vindas pergunta seu nome, o nome dele e o visual.</span></div></li>
+        <li><div><b>Escolha o cérebro</b><span>IA local grátis, IA da nuvem ou modo simples. Dá para mudar depois.</span></div></li>
+        <li><div><b>Ligue a voz</b><span>Ative o "Ei, Kobi" e baixe a voz fofinha, se quiser.</span></div></li>
+        <li><div><b>Passe o mouse no entalho</b><span>Ele fica no topo da tela. Pronto!</span></div></li>
+      </ol>
+      <div class="reqs">
+        <div class="req"><small>sistema</small><b>Windows 10 ou 11 (64 bits), Mac e Linux</b></div>
+        <div class="req"><small>memória</small><b>4 GB · 8 GB ou mais para a IA local</b></div>
+        <div class="req"><small>espaço</small><b>300 MB · +2 GB com a IA local</b></div>
+        <div class="req"><small>microfone</small><b>Opcional, para falar com ele</b></div>
+        <div class="warn"><b>O Windows mostrou "O Windows protegeu o computador"?</b><br>Isso acontece com apps novos. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="preco" class="nx-tight"><div class="wrap nx-price">
     <div class="ticket">
       <div class="tag">kobi · licença vitalícia</div>
       <div class="amount"><b>R$ 89,90</b></div>
-      <div class="once">Pagamento único. Pagou, é seu para sempre.</div>
-      <ul><li>Todas as funções, sem planos nem limites</li><li>Voz offline com "Ei, Kobi" e voz fofinha de robô</li><li>IA gratuita incluída, sem mensalidade nem assinatura</li><li>Atualizações incluídas, com aviso quando sair versão nova</li><li>Para Windows 10 e 11, Mac e Linux</li></ul>
+      <div class="once">Paga uma vez. É seu pra sempre.</div>
+      <ul><li>Todas as funções</li><li>IA grátis inclusa</li><li>Atualizações grátis</li><li>Vale em 2 computadores</li></ul>
       <button class="btn btn-primary" data-buy>Comprar por R$ 89,90</button>
-      <div class="fine">PIX ou cartão · o link de download chega no seu e-mail</div>
+      <div class="fine">PIX ou cartão · o link para baixar aparece logo depois do pagamento</div>
     </div>
-    <dl class="specs">
-      <div class="spec"><dt>Download</dt><dd>O link chega no seu e-mail logo depois do pagamento</dd></div>
-      <div class="spec"><dt>Atualizações</dt><dd>O próprio Kobi avisa e instala com um clique</dd></div>
-      <div class="spec"><dt>Internet</dt><dd>Só para clima, notícias, Spotify, celular e IA da nuvem</dd></div>
-      <div class="spec"><dt>Suporte</dt><dd>Fale com a gente pelo contato no fim da página</dd></div>
-    </dl>
   </div></section>
 
-  <section id="duvidas"><div class="wrap">
-    <div class="sec-head"><h2>Dúvidas</h2></div>
+  <section id="duvidas" class="nx-tight"><div class="wrap">
+    <div class="nx-head"><h2>Dúvidas</h2></div>
     <div class="faq">
-      <details><summary>Tem mensalidade?</summary><p>Não. Você paga R$ 89,90 uma vez só e o Kobi é seu, com as atualizações incluídas. Não tem plano, assinatura nem cobrança todo mês.</p></details>
-      <details><summary>A voz do J.A.R.V.I.S. vem inclusa?</summary><p>Não. O Kobi vem com várias vozes grátis. A voz do J.A.R.V.I.S. é um extra opcional, comprado dentro do app em pacotes de respostas (a partir de R$ 49,90 por 1.000 respostas), sem mensalidade e sem prazo para usar. Ela é cobrada porque a voz realista é gerada por uma API de voz que cobra por cada fala.</p></details>
-      <details><summary>Como eu recebo o Kobi?</summary><p>Depois que o pagamento é aprovado (no PIX é na hora), você recebe no seu e-mail o link para baixar o instalador, com o passo a passo para ativar na primeira vez que abrir. Se não achar o e-mail, olhe a caixa de spam.</p></details>
-      <details><summary>Preciso pagar alguma IA?</summary><p>Não. O Kobi já vem com IA gratuita, sem mensalidade. Ele pode usar uma IA que roda no seu PC. Se quiser, também pode conectar o Claude, o ChatGPT, o Gemini ou o Groq com a sua chave; nesse caso, o uso é cobrado pela empresa da IA (Gemini e Groq têm cota grátis).</p></details>
-      <details><summary>Ele fica ouvindo tudo o que eu falo?</summary><p>O modo "sempre ouvindo" é opcional. Quando ligado, o reconhecimento acontece no seu computador e o Kobi só reage quando você diz "Ei, Kobi".</p></details>
-      <details><summary>Funciona no meu PC?</summary><p>Funciona em Windows 10 e 11 de 64 bits. Para a IA local, o ideal é ter 8 GB de memória ou mais. Sem ela, o Kobi continua entendendo os comandos principais.</p></details>
-      <details><summary>Atrapalha quando eu jogo ou vejo vídeo?</summary><p>Não. Ele se esconde sozinho quando algum app está em tela cheia e volta quando você sai.</p></details>
-      <details><summary>Funciona no Linux?</summary><p>Sim! Tem o AppImage, que roda em qualquer distribuição, e o .deb para Ubuntu e Debian. No Linux, a música funciona com qualquer player (Spotify, VLC, navegador) e a voz usa as vozes do sistema. As notificações do WhatsApp, organizar janelas e a voz neural fofinha são só do Windows por enquanto.</p></details>`n<details><summary>Funciona no Mac?</summary><p>Sim! Tem versão para Mac com chip Apple (M1, M2, M3, M4, M5) e para Mac Intel. No Mac, a música funciona com o app do Spotify e a voz usa as vozes do macOS. As notificações do WhatsApp e a voz neural fofinha são só do Windows por enquanto.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. Paga uma vez e pronto.</p></details>
+      <details><summary>Preciso pagar alguma IA?</summary><p>Não. A IA já vem grátis.</p></details>
+      <details><summary>Como eu recebo?</summary><p>O link para baixar aparece na tela logo depois do pagamento, e você ativa o Kobi com o e-mail da compra. Se perder o link, é só clicar em "Já comprei" na tela de compra. Se o Windows avisar, clique em <b>Mais informações › Executar assim mesmo</b>.</p></details>
+      <details><summary>Funciona no meu PC?</summary><p>Windows 10 e 11, Mac e Linux.</p></details>
+      <details><summary>Em quantos computadores posso usar?</summary><p>Uma licença vale em 2 computadores.</p></details>
+      <details><summary>As atualizações são pagas?</summary><p>Não. Todas as atualizações são grátis, para sempre. O próprio Kobi avisa quando sai uma versão nova.</p></details>
+      <details><summary>Preciso de internet?</summary><p>Para chamar o Kobi pela voz, não. Para a IA, o clima, as notícias e a música, sim.</p></details>
+      <details><summary>A voz do J.A.R.V.I.S. vem junto?</summary><p>É um extra opcional, a partir de R$ 49,90, sem prazo para usar. O Kobi já vem com outras vozes grátis.</p></details>
     </div>
   </div></section>
 
-  <div class="wrap final"><h2>Seu PC fica mais legal com o Kobi lá em cima.</h2><button class="btn btn-primary" data-buy>Comprar o Kobi · R$ 89,90</button></div>
-</main>
+  <div class="wrap final"><h2>Coloca o Kobi lá em cima.</h2><button class="btn btn-primary" data-buy>Comprar o Kobi · R$ 89,90</button></div></main>
 
 <footer><div class="wrap"><span>Kobi · seu assistente no topo da tela · contato: direct no Instagram <a id="contact" href="https://instagram.com/kobi.ia" target="_blank" rel="noopener" style="color:inherit;font-weight:600">@kobi.ia</a></span><span>Usa software livre: Vosk (Apache 2.0), Piper (MIT), Electron (MIT). Windows e Spotify são marcas de seus donos.</span></div></footer>
 
@@ -771,17 +925,17 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const K = (size, mood, extra) => KOBI.svg(Object.assign({ size, mood: mood || 'idle', uid: 'l' + size + (mood || '') + (extra || '') }, extra && typeof extra === 'object' ? extra : {}));
   document.getElementById('logoKobi').innerHTML = K(34, 'idle', 'logo');
-  document.getElementById('m1').innerHTML = K(48, 'listen', 'm1');
+  (document.getElementById('m1') || {}).innerHTML = K(48, 'listen', 'm1');
 
   // expressões e guarda-roupa
   document.getElementById('moods').innerHTML = Object.entries(KOBI.MOODS).map(([m, l]) => `<div class="mood">${KOBI.svg({ size: 80, mood: m, uid: 'mo' + m })}<span>${l}</span></div>`).join('');
   const LOOKS = [['crown', 'Coroa', 0], ['headphones', 'Fones', 5], ['santa', 'Natal', 0], ['flower', 'Florzinha', 6], ['party', 'Festa', 8], ['beanie', 'Gorro', 3], ['halo', 'Anjinho', 4], ['horns', 'Diabinho', 7]];
-  document.getElementById('wardrobe').innerHTML = LOOKS.map(([a, n, b]) => { const [, b1, b2] = KOBI.BODIES[b]; return `<div class="mood">${KOBI.svg({ size: 80, mood: 'happy', accessory: a, body: b1, body2: b2, uid: 'wa' + a })}<span>${n}</span></div>`; }).join('');
+  (document.getElementById('wardrobe') || {}).innerHTML = LOOKS.map(([a, n, b]) => { const [, b1, b2] = KOBI.BODIES[b]; return `<div class="mood">${KOBI.svg({ size: 80, mood: 'happy', accessory: a, body: b1, body2: b2, uid: 'wa' + a })}<span>${n}</span></div>`; }).join('');
   // QR decorativo
-  document.getElementById('fakeqr').innerHTML = Array.from({ length: 81 }, (_, i) => { const x = i % 9, y = Math.floor(i / 9); const fin = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5); const on = fin ? !(x % 6 === 1 && y % 6 === 1) : ((x * 7 + y * 13) % 5 < 2); return `<i class="${on ? '' : 'o'}"></i>`; }).join('');
+  (document.getElementById('fakeqr') || {}).innerHTML = Array.from({ length: 81 }, (_, i) => { const x = i % 9, y = Math.floor(i / 9); const fin = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5); const on = fin ? !(x % 6 === 1 && y % 6 === 1) : ((x * 7 + y * 13) % 5 < 2); return `<i class="${on ? '' : 'o'}"></i>`; }).join('');
 
   /* ====== demonstração interativa do entalho ====== */
-  const st = { view: 'home', mood: 'idle', xp: 30, water: 3, playing: true, song: 0, timer: null, chat: [], vol: 60, pos: 0.35, work: null, tasks: [{ t: 'Enviar proposta para o cliente', s: 'hoje · 15:00', d: false }, { t: 'Comprar café e leite', s: 'hoje', d: false }, { t: 'Academia', s: 'hoje · 19:00', d: false }] };
+  const st = { estilo: 'preto', view: 'home', mood: 'idle', xp: 30, water: 3, playing: true, song: 0, timer: null, chat: [], vol: 60, pos: 0.35, work: null, tasks: [{ t: 'Enviar proposta para o cliente', s: 'hoje · 15:00', d: false }, { t: 'Comprar café e leite', s: 'hoje', d: false }, { t: 'Academia', s: 'hoje · 19:00', d: false }] };
   const SONGS = [['One For The Road', 'Arctic Monkeys', 'linear-gradient(140deg,#e8533b,#2b1830)'], ['Mine', 'Bazzi', 'linear-gradient(140deg,#5a7cff,#141a40)'], ['Evidências', 'Chitãozinho & Xororó', 'linear-gradient(140deg,#ffb347,#6b2b10)']];
   const notch = document.getElementById('notch'), pill = document.getElementById('pill'), side = document.getElementById('side'), dmain = document.getElementById('dmain'), desk = document.getElementById('desk');
   const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -802,8 +956,11 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
     const lvl = Math.floor(st.xp / 50) + 1, pct = (st.xp % 50) * 2;
     const counts = { tasks: st.tasks.filter((t) => !t.d).length, habits: `${st.water}/8`, timers: st.timer ? 1 : '' };
     side.innerHTML = `<div class="me">${K(46, st.mood, 'side')}<div><b>Kobi</b><small>● Pronto</small><div class="lv"><em>Nv ${lvl}</em><i><b style="width:${pct}%"></b></i></div></div></div>` +
-      NAV.map(([k, i, l]) => `<button class="nv${st.view === k ? ' on' : ''}" data-v="${k}">${i} ${l}${counts[k] ? `<span class="c">${counts[k]}</span>` : ''}</button>`).join('');
+      NAV.map(([k, i, l]) => `<button class="nv${st.view === k ? ' on' : ''}" data-v="${k}">${i} ${l}${counts[k] ? `<span class="c">${counts[k]}</span>` : ''}</button>`).join('') +
+      `<div class="estilos"><small>Personalizar entalhe</small><div class="eg">${ESTILOS.map(([k, n, c]) => `<button data-est="${k}" class="${st.estilo === k ? 'on' : ''}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>`;
   }
+  const ESTILOS = [['preto', 'Preto', '#000'], ['branco', 'Branco', '#F4F5FA'], ['ilha', 'Ilha flutuante', 'linear-gradient(#000,#222)'], ['jarvis', 'J.A.R.V.I.S.', 'radial-gradient(#5AD8FF,#0b2a44)']];
+  function aplicaEstilo() { ESTILOS.forEach(([k]) => notch.classList.toggle('st-' + k, st.estilo === k)); }
   const SUGG = ['toca uma música', 'gera uma imagem de um robô no espaço', 'timer de 1 minuto para o chá', 'cria uma pasta Projetos', 'bebi um copo de água', 'como está o clima?', 'conta uma piada'];
   function mini() {
     const [t, a, g] = SONGS[st.song];
@@ -872,6 +1029,7 @@ fbq('track', 'ViewContent', { content_name: 'Kobi', currency: 'BRL' });
   notch.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.v) { st.view = d.v; }
+    if (d.est) { st.estilo = d.est; aplicaEstilo(); toast(d.est === 'preto' ? 'Entalhe preto, o clássico' : d.est === 'branco' ? 'Entalhe branco ✨' : d.est === 'ilha' ? 'Ilha flutuante: solta do topo' : 'Visual J.A.R.V.I.S. 🌀'); }
     if (d.say) say(d.say);
     if (d.task !== undefined) { const t = st.tasks[d.task]; t.d = !t.d; if (t.d) { xp(10); setMood('success', 2000); toast('✅ Tarefa concluída · +10 XP'); } }
     if (d.water) { st.water = Math.max(0, Math.min(8, st.water + Number(d.water))); if (d.water > 0) { xp(5); setMood('happy', 1500); } }
