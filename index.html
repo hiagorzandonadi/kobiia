@@ -422,12 +422,16 @@ footer{font-size:14.5px}
 .nx-int-g .nx-int{margin-top:14px}
 @media(max-width:980px){.nx-int{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* personalizar o entalhe na demonstração */
-.estilos{margin-top:auto;padding:10px 6px 2px;border-top:1px solid rgba(255,255,255,.08)}
-.estilos small{display:block;font:700 10.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mist);margin:0 3px 7px}
-.estilos .eg{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.estilos button{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--mist);background:rgba(255,255,255,.05);border:1px solid transparent}
-.estilos button i{width:12px;height:12px;border-radius:4px;flex:none;border:1px solid rgba(255,255,255,.3)}
-.estilos button.on{color:var(--ink);border-color:var(--glow);background:rgba(155,243,90,.1)}
+.estilos{margin-top:8px;padding:10px 4px 0;border-top:1px solid rgba(255,255,255,.07)}
+.estilos small{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--mist);margin:0 5px 8px}
+.estilos .eg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.estilos button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 4px 6px;border-radius:11px;font-size:10.5px;font-weight:700;color:var(--mist);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:all .15s}
+.estilos button:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.estilos button i{display:block;width:44px;height:22px;border-radius:7px;background:#1c1f30;position:relative;overflow:hidden}
+.estilos button i::after{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:26px;height:8px;border-radius:0 0 5px 5px;background:var(--n)}
+.estilos button i.ilha::after{top:3px;border-radius:5px}
+.estilos button i.jv::after{box-shadow:0 0 6px #5AD8FF}
+.estilos button.on{color:var(--ink);border-color:var(--glow);background:rgba(155,243,90,.1);box-shadow:0 0 0 3px rgba(155,243,90,.12)}
 .notch.st-branco{background:#F4F5FA;color:#14162a}
 .notch.st-branco .panel,.notch.st-branco .main h4{color:#14162a}
 .notch.st-branco .convo,.notch.st-branco .ask,.notch.st-branco .row,.notch.st-branco .mini{background:#fff;border-color:#dfe2ec;color:#14162a}
@@ -957,9 +961,9 @@ footer{font-size:14.5px}
     const counts = { tasks: st.tasks.filter((t) => !t.d).length, habits: `${st.water}/8`, timers: st.timer ? 1 : '' };
     side.innerHTML = `<div class="me">${K(46, st.mood, 'side')}<div><b>Kobi</b><small>● Pronto</small><div class="lv"><em>Nv ${lvl}</em><i><b style="width:${pct}%"></b></i></div></div></div>` +
       NAV.map(([k, i, l]) => `<button class="nv${st.view === k ? ' on' : ''}" data-v="${k}">${i} ${l}${counts[k] ? `<span class="c">${counts[k]}</span>` : ''}</button>`).join('') +
-      `<div class="estilos"><small>Personalizar entalhe</small><div class="eg">${ESTILOS.map(([k, n, c]) => `<button data-est="${k}" class="${st.estilo === k ? 'on' : ''}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>`;
+      `<div class="estilos"><small>🎨 Personalizar entalhe</small><div class="eg">${ESTILOS.map(([k, n, c, cl]) => `<button data-est="${k}" class="${st.estilo === k ? 'on' : ''}" title="${n}"><i class="${cl}" style="--n:${c}"></i>${n}</button>`).join('')}</div></div>`;
   }
-  const ESTILOS = [['preto', 'Preto', '#000'], ['branco', 'Branco', '#F4F5FA'], ['ilha', 'Ilha flutuante', 'linear-gradient(#000,#222)'], ['jarvis', 'J.A.R.V.I.S.', 'radial-gradient(#5AD8FF,#0b2a44)']];
+  const ESTILOS = [['preto', 'Preto', '#000', ''], ['branco', 'Branco', '#F4F5FA', ''], ['ilha', 'Ilha', '#000', 'ilha'], ['jarvis', 'J.A.R.V.I.S.', 'radial-gradient(#5AD8FF,#0b2a44)', 'jv']];
   function aplicaEstilo() { ESTILOS.forEach(([k]) => notch.classList.toggle('st-' + k, st.estilo === k)); }
   const SUGG = ['toca uma música', 'gera uma imagem de um robô no espaço', 'timer de 1 minuto para o chá', 'cria uma pasta Projetos', 'bebi um copo de água', 'como está o clima?', 'conta uma piada'];
   function mini() {
