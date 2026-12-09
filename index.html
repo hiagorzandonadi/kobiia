@@ -520,6 +520,7 @@ footer{font-size:14.5px}
 #xmNeve i{position:absolute;top:-12px;color:#fff;opacity:.75;font-style:normal;animation:xmCai linear infinite;text-shadow:0 0 6px #fff8}
 @keyframes xmCai{to{transform:translate3d(var(--x,20px),105vh,0) rotate(200deg)}}
 @media(prefers-reduced-motion:reduce){#xmNeve,#promo12 .luzes i{display:none}}
+@media(max-width:700px){#xmNeve i{opacity:.35;text-shadow:none}}
 @media(max-width:700px){header [data-buy].bf-btn::after{display:none}#promo12 .in{gap:6px 10px;padding:6px 10px 10px}#promo12 .bf{font-size:13px}#promo12 .pct{font-size:11px}#promo12 .preco{display:none}#promo12 .ate .quando{display:none}#promo12 a.go{padding:3px 10px;font-size:12px}}
 </style>
 <div id="promo12" hidden><div class="in">
@@ -564,9 +565,9 @@ footer{font-size:14.5px}
   function neve(){
     if (F.tag !== 'NATAL' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     var n = document.createElement('div'); n.id = 'xmNeve'; n.setAttribute('aria-hidden', 'true');
-    var q = innerWidth < 700 ? 14 : 26, h = '';
+    var cel = innerWidth < 700, q = cel ? 6 : 26, h = '';
     for (var i = 0; i < q; i++) {
-      var sz = (8 + Math.random() * 10).toFixed(0), dur = (9 + Math.random() * 10).toFixed(1), del = (-Math.random() * 18).toFixed(1);
+      var sz = (cel ? 6 + Math.random() * 5 : 8 + Math.random() * 10).toFixed(0), dur = (9 + Math.random() * 10).toFixed(1), del = (-Math.random() * 18).toFixed(1);
       h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + sz + 'px;animation-duration:' + dur + 's;animation-delay:' + del + 's;--x:' + ((Math.random() * 80) - 40).toFixed(0) + 'px">❄</i>';
     }
     n.innerHTML = h; document.body.appendChild(n);
