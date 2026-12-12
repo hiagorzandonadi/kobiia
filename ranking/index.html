@@ -53,6 +53,8 @@ li .p{text-align:center;font-weight:700;color:var(--mist)}
 li .av{width:34px;height:34px;display:flex;align-items:center;justify-content:center}
 li .av svg{width:34px;height:34px}
 li .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+li .pz{font-size:12px;font-weight:800;color:#0e1a06;background:linear-gradient(120deg,#9BF35A,#5BE38A);padding:3px 9px;border-radius:99px;white-space:nowrap;animation:pz 1.8s ease-in-out infinite}@keyframes pz{50%{transform:scale(1.07)}}
+li:has(.pz){grid-template-columns:30px 36px 1fr auto auto}
 li .t{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .empty{color:var(--mist);text-align:center;padding:22px 10px;background:var(--dusk-2);border-radius:14px;font-size:14px}
 .cta{margin:10px 0 40px;background:linear-gradient(120deg,#1d2347,#2a1d47);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
@@ -62,6 +64,30 @@ li .t{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:24px}
 .how div{background:var(--dusk);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;color:var(--mist)}
 .how b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.tor{display:none;margin:0 0 26px;border-radius:26px;padding:24px;background:linear-gradient(115deg,rgba(255,210,90,.16),rgba(255,122,200,.10) 55%,rgba(183,140,255,.10));border:1px solid rgba(255,210,90,.45);box-shadow:0 24px 60px -34px #FFD25A}
+.tor.on{display:block}
+.tor-top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between}
+.tor small.k{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
+.tor small.k i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:tp 1.4s infinite}
+@keyframes tp{0%{box-shadow:0 0 0 0 rgba(255,90,110,.7)}70%{box-shadow:0 0 0 8px rgba(255,90,110,0)}100%{box-shadow:0 0 0 0 rgba(255,90,110,0)}}
+.tor h2{font:800 clamp(24px,4vw,34px)/1.1 "Bricolage Grotesque",sans-serif;margin:6px 0 6px}
+.tor .meta{color:var(--mist);font-size:14px}
+.tor .meta b{color:var(--ink)}
+.premio{text-align:center;padding:12px 24px;border-radius:20px;background:rgba(155,243,90,.10);border:1px solid rgba(155,243,90,.5)}
+.premio small{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--glow);text-transform:uppercase}
+.premio b{font:800 32px "Bricolage Grotesque",sans-serif;color:var(--glow)}
+.premio span{display:block;font-size:12px;color:var(--mist)}
+.tor-g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.box{background:rgba(13,14,26,.55);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cd{font:800 28px "Bricolage Grotesque",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.box .s{font-size:13px;color:var(--mist)}
+.ins{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ins input{flex:1;min-width:200px;background:var(--dusk-2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 13px;font:15px "Figtree",sans-serif}
+.ins button{border:0;border-radius:12px;padding:11px 18px;font:800 15px "Figtree",sans-serif;color:#1a1206;background:linear-gradient(120deg,#FFD25A,#FFB340);cursor:pointer}
+.ins button:disabled{opacity:.6}
+.msg{font-size:13.5px;margin-top:8px;min-height:18px}
+.msg.ok{color:var(--glow)}.msg.err{color:#ff9aa6}
+@media(max-width:760px){.tor-g{grid-template-columns:1fr}}
 footer{color:var(--mist);font-size:13px;text-align:center;padding:10px 0 34px}
 footer span{opacity:.75}
 </style>
@@ -77,6 +103,26 @@ footer span{opacity:.75}
     <span class="pill"><i></i> Ao vivo · atualiza sozinho</span>
     <h1>Ranking dos <em>Jogos do Kobi</em></h1>
     <p>Quem aguenta mais tempo? Os 10 melhores da semana e de todos os tempos, com a roupinha de cada um.</p>
+  </section>
+
+  <section class="tor" id="tor">
+    <div class="tor-top">
+      <div><small class="k" id="torK"><i></i>Torneio ao vivo</small><h2 id="torT">Torneio</h2><div class="meta" id="torM"></div></div>
+      <div class="premio" id="torP"><small>Prêmio</small><b id="torPv"></b><span>para o 1º lugar</span></div>
+    </div>
+    <div class="tor-g">
+      <div class="box">
+        <div class="s" id="torCdL">Termina em</div><div class="cd" id="torCd">--</div><div class="s" id="torFim"></div>
+        <div id="torIns" style="margin-top:14px">
+          <b style="font-size:15px">✍️ Inscrição grátis</b>
+          <div class="s">Use o e-mail da compra do Kobi. Já atualizou o app? Dá para se inscrever direto em Jogos do Kobi → Torneios.</div>
+          <form class="ins" id="torForm"><input id="torEmail" type="email" placeholder="seu e-mail da compra" autocomplete="email" required><button id="torBtn" type="submit">Inscrever</button></form>
+          <div class="msg" id="torMsg"></div>
+        </div>
+        <div class="s" id="torRegras" style="margin-top:12px"></div>
+      </div>
+      <div class="box"><b style="font-size:15px">🏆 Top 10 do torneio</b><div class="list" id="torList" style="margin-top:10px"><div class="empty">Carregando…</div></div></div>
+    </div>
   </section>
 
   <section class="games">
@@ -146,9 +192,40 @@ footer span{opacity:.75}
       return '<li class="' + (i < 3 ? 'g' + (i + 1) : '') + '" style="animation-delay:' + (i * 40) + 'ms"><span class="p">' + (['🥇', '🥈', '🥉'][i] || (i + 1)) + '</span><span class="av">' + boneco(x.look, 34) + '</span><span class="n">' + esc(x.apelido || 'Anônimo') + '</span><span class="t">' + fmt(x.ms) + '</span></li>';
     }).join('') + '</ol>';
   }
+  var TOR = null;
+  function dur(ms) { ms = Math.max(0, ms); var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, mi = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60; return (d ? d + 'd ' : '') + String(h).padStart(2, '0') + 'h ' + String(mi).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's'; }
+  function quando(t) { var d = new Date(t); return d.toLocaleDateString('pt-BR', { weekday: 'long' }) + ', ' + d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' (horário de Brasília)'; }
+  function desenhaTor() {
+    var t = TOR, box = document.getElementById('tor'); if (!t) { box.classList.remove('on'); return; }
+    box.classList.add('on'); var viva = Date.now() < t.fim, jogo = t.modo === 'voo' ? '🪽 Kobi Voador' : '😈 Fuga do Kobi';
+    document.getElementById('torK').innerHTML = viva ? '<i></i>Torneio ao vivo' : 'Torneio encerrado';
+    document.getElementById('torT').textContent = t.titulo;
+    document.getElementById('torM').innerHTML = 'Jogo: <b>' + jogo + '</b> · Inscrição <b>grátis</b> · ' + (t.inscritos || 0) + ' inscrito' + ((t.inscritos || 0) === 1 ? '' : 's');
+    document.getElementById('torP').style.display = t.premio ? '' : 'none'; document.getElementById('torPv').textContent = t.premio || '';
+    document.getElementById('torCdL').textContent = viva ? 'Termina em' : 'Terminou';
+    document.getElementById('torFim').textContent = quando(t.fim);
+    document.getElementById('torIns').style.display = viva ? '' : 'none';
+    document.getElementById('torRegras').textContent = t.regras || 'Inscreva-se, jogue o quanto quiser até o horário de término e vale o seu melhor tempo. Ganha quem tiver o maior tempo no fim.';
+    var L = (t.top || []).slice(0, 10), el = document.getElementById('torList');
+    el.innerHTML = !L.length ? '<div class="empty">' + (viva ? 'Ninguém pontuou ainda. O primeiro lugar está livre! 👀' : 'Ninguém pontuou.') + '</div>' : '<ol>' + L.map(function (x, i) { return '<li class="' + (i < 3 ? 'g' + (i + 1) : '') + '"><span class="p">' + (['🥇', '🥈', '🥉'][i] || (i + 1)) + '</span><span class="av">' + boneco(x.look, 34) + '</span><span class="n">' + esc(x.apelido || 'Anônimo') + '</span>' + (i === 0 && viva && t.premio ? '<span class="pz">💰 ' + esc(t.premio) + '</span>' : '') + '<span class="t">' + fmt(x.ms) + '</span></li>'; }).join('') + '</ol>';
+    tick();
+  }
+  function tick() { if (!TOR) return; var r = TOR.fim - Date.now(); document.getElementById('torCd').textContent = r > 0 ? dur(r) : 'encerrado'; if (r <= 0 && document.getElementById('torIns').style.display !== 'none') desenhaTor(); }
+  setInterval(tick, 1000);
+  document.getElementById('torForm').addEventListener('submit', function (e) {
+    e.preventDefault(); var em = document.getElementById('torEmail').value.trim(), msg = document.getElementById('torMsg'), bt = document.getElementById('torBtn');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.className = 'msg err'; msg.textContent = 'Confira o e-mail.'; return; }
+    bt.disabled = true; msg.className = 'msg'; msg.textContent = 'Inscrevendo…';
+    fetch('https://kobi-licencas.hiagorzandonadi.workers.dev/jogos/torneio', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: em }) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok) { msg.className = 'msg ok'; msg.textContent = '✅ Inscrição feita! Agora é jogar' + (j.apelido ? ', ' + j.apelido : '') + '. Vale o seu melhor tempo até o fim.'; document.getElementById('torEmail').value = ''; setTimeout(tudo, 1500); }
+        else { msg.className = 'msg err'; msg.textContent = ({ nao_cliente: 'Não achamos uma compra do Kobi com esse e-mail. Use o mesmo e-mail da compra.', acabou: 'Esse torneio já terminou.', wait: 'Muitas tentativas. Espere uns minutos.', dono: 'O dono não participa 😉', sem_torneio: 'Nenhum torneio rolando agora.' })[j && j.error] || 'Não deu agora. Tente de novo.'; }
+      }).catch(function () { msg.className = 'msg err'; msg.textContent = 'Sem conexão. Tente de novo.'; }).then(function () { bt.disabled = false; });
+  });
   function carrega(m) {
     return fetch(API + m, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       DADOS[m] = j && j.ok ? { semana: j.semana || [], geral: j.geral || [] } : { erro: 1 };
+      if (j && j.ok) { TOR = j.torneio && j.torneio.id ? j.torneio : null; desenhaTor(); }
     }).catch(function () { if (!DADOS[m] || DADOS[m].erro) DADOS[m] = { erro: 1 }; }).then(function () { desenha(m); });
   }
   function tudo() {
