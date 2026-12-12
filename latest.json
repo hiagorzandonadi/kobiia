@@ -1,19 +1,15 @@
 {
-  "version": "4.9.31",
+  "version": "4.9.32",
   "date": "2026-12-12",
-  "url": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.31/Kobi-Setup.exe",
-  "macVersion": "4.9.31",
-  "urlMacArm64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.31/Kobi-Mac-arm64.dmg",
-  "urlMacX64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.31/Kobi-Mac-x64.dmg",
+  "url": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.32/Kobi-Setup.exe",
+  "macVersion": "4.9.32",
+  "urlMacArm64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.32/Kobi-Mac-arm64.dmg",
+  "urlMacX64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.32/Kobi-Mac-x64.dmg",
   "page": "https://hiagorzandonadi.github.io/kobi/",
-  "linuxVersion": "4.9.31",
-  "urlLinux": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.31/Kobi-Linux.AppImage",
+  "linuxVersion": "4.9.32",
+  "urlLinux": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.32/Kobi-Linux.AppImage",
   "notes": [
-    "Novos Jogos do Kobi (Configurações › Jogos do Kobi): Fuga do Kobi, em que ele vira um monstro e quer te pegar, e Kobi Voador. Recorde em segundos e ranking online da semana e geral, com a roupinha de cada jogador e apelido único.",
-    "Ganhe moedas jogando e use na Lojinha nova, agora para todos: roupas, chapéus, peles e caixas surpresa. O que você compra cai direto no seu Kobi, e a caixa surpresa gira na hora. Moedas também por Pix ou cartão (Mercado Pago).",
-    "Meu Kobi com sub-abas Visual, Inventário e Jeito de ser, e botão \"Recarregar compras\".",
-    "WhatsApp dentro do Kobi (Windows): suas conversas numa aba, com resposta sugerida pela IA e transcrição de mensagem de voz.",
-    "Lembrete com prioridade máxima: o alarme apita sem parar até você clicar, com opção de cobrir a tela inteira.",
-    "Microfone: se o microfone escolhido estiver mudo, o Kobi passa sozinho para um que funciona. E ligar o Relógio no Entalho não desliga mais o Timer e a Música."
+    "Torneios nos Jogos do Kobi: nova aba Torneios, com prêmio, contagem regressiva até o fim, inscrição grátis e o Top 10 do torneio. Quando tem torneio rolando, aparece um banner no topo de Jogos.",
+    "No fim da partida aparece também a sua posição no torneio."
   ]
 }
