@@ -810,6 +810,7 @@ footer{font-size:14.5px}
   function eyesFor(mood, style, c) {
     const L = 15, R = 25, Y = 18;
     const shape = (x, extra = '') => {
+      if (style === 'mini') return `<rect x="${x - 2.1}" y="${Y - 3.8}" width="4.2" height="7.6" rx="2.1" fill="${c}" ${extra}/>`;
       if (style === 'pixel') return `<rect x="${x - 2.4}" y="${Y - 3}" width="4.8" height="6" rx="0.6" fill="${c}" ${extra}/>`;
       if (style === 'oval') return `<ellipse cx="${x}" cy="${Y}" rx="2.2" ry="3.6" fill="${c}" ${extra}/>`;
       if (style === 'big') return `<circle cx="${x}" cy="${Y}" r="3.7" fill="${c}" ${extra}/><circle cx="${x - 1.2}" cy="${Y - 1.4}" r="1.1" fill="#fff" opacity=".85"/>`;
@@ -861,6 +862,16 @@ footer{font-size:14.5px}
     const waves = mood === 'listen' ? '<path class="kb-wave" d="M37 14 q2.5 4 0 8" stroke="#FF453A" stroke-width="1.3" fill="none" stroke-linecap="round"/><path class="kb-wave kb-w2" d="M39.5 12 q3.8 6 0 12" stroke="#FF453A" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/>' : '';
     const zz = mood === 'sleep' ? '<text x="33" y="6" font-size="6" font-weight="800" fill="#9BB0FF" class="kb-zz">z</text>' : '';
     const blink = k.blink && ['idle', 'listen', 'talk', 'think', 'angry'].includes(mood) ? ' kb-blink' : '';
+    // TESTE: rosto "Minimalista" da 4.9.30 (igual ao src/kobi.js do app): quadradinho branco liso, olhos pretos em pílula, sem visor e sem antena
+    {
+      const bodyC = '#FFFFFF', eyeC = '#0B0C10';
+      return `<svg class="kobi kb-${mood}" width="${size}" height="${size * 0.8}" viewBox="-2 -1.5 44 40" overflow="visible">
+      <g class="kb-bodyg"><rect x="4" y="6" width="32" height="25" rx="8" fill="${bodyC}"/>
+      <g class="kb-eyes" data-eyes><g class="kb-eyein${blink}">${eyesFor(mood, 'mini', eyeC)}</g></g>
+      ${mood === 'talk' ? `<rect class="kb-mouth" x="17.5" y="24" width="5" height="1.6" rx=".8" fill="${eyeC}"/>` : ''}
+      ${accessory(k.accessory, k.body2)}</g>${waves}${zz}
+    </svg>`;
+    }
     return `<svg class="kobi kb-${mood}" width="${size}" height="${size * 0.8}" viewBox="-2 -8 44 40" overflow="visible">
       <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${k.body}"/><stop offset="1" stop-color="${k.body2}"/></linearGradient></defs>
       ${ant}
