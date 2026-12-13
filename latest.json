@@ -1,15 +1,21 @@
 {
-  "version": "4.9.32",
-  "date": "2026-12-12",
-  "url": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.32/Kobi-Setup.exe",
-  "macVersion": "4.9.32",
-  "urlMacArm64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.32/Kobi-Mac-arm64.dmg",
-  "urlMacX64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.32/Kobi-Mac-x64.dmg",
+  "version": "4.9.33",
+  "date": "2026-12-13",
+  "url": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.33/Kobi-Setup.exe",
+  "macVersion": "4.9.33",
+  "urlMacArm64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.33/Kobi-Mac-arm64.dmg",
+  "urlMacX64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.33/Kobi-Mac-x64.dmg",
   "page": "https://hiagorzandonadi.github.io/kobi/",
-  "linuxVersion": "4.9.32",
-  "urlLinux": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.32/Kobi-Linux.AppImage",
+  "linuxVersion": "4.9.33",
+  "urlLinux": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.33/Kobi-Linux.AppImage",
   "notes": [
-    "Torneios nos Jogos do Kobi: nova aba Torneios, com prêmio, contagem regressiva até o fim, inscrição grátis e o Top 10 do torneio. Quando tem torneio rolando, aparece um banner no topo de Jogos.",
-    "No fim da partida aparece também a sua posição no torneio."
+    "WhatsApp por voz (Windows): \"manda mensagem pro José dizendo…\", \"pergunta pra Maria se…\", \"avisa o João que…\". Com mais de uma pessoa com o nome, ele mostra a lista com foto e você escolhe falando (\"o segundo\", \"esse último\") ou pelo nome. Sempre pergunta \"Posso mandar?\" com Sim/Não antes de enviar.",
+    "WhatsApp: mande para várias pessoas de uma vez ou para você mesmo (\"manda pra mim\"), digite a mensagem passando o mouse no cartão, e os botões continuam na Conversa se você fechar sem querer. Usa os nomes como estão salvos no seu celular (se não achar alguém, conecte o WhatsApp no Kobi de novo uma vez).",
+    "Lembretes: na hora certa o lembrete aparece no topo da tela e apita até você apertar Ok (ou +5 min). Ao criar, aparece um cartão com relógio animado. Entende \"meio-dia\", \"uma da tarde\", \"três e meia\", deixa o título limpinho e tem um botão 🚨 em cada lembrete para marcar como urgente.",
+    "Bom dia, J.A.R.V.I.S.: 8 funções novas para ligar em Rotinas (agenda do dia, e-mails novos, dólar e Bitcoin, diagnóstico do PC, contagem de dias, hábitos, frase do dia e painel final).",
+    "Notificações: com um cartão na tela, a notificação aparece numa faixa embaixo dele, sem bagunçar nada. A notificação do WhatsApp ficou mais bonita.",
+    "Música: pausar/tocar mais rápido, pausa enquanto ele ouve e fica baixinha enquanto ele fala, \"toca minhas curtidas\" e \"toca a playlist Treino\". Ele te ouve muito melhor chamando com música alta.",
+    "Você escolhe o nome do assistente já nas boas-vindas, e várias respostas saem na hora, sem esperar a voz carregar.",
+    "Correções: WhatsApp no Kobi que não conectava em algumas instalações, lembretes que iam sempre para as 9h, \"Feito\" sem ter mandado a mensagem ou criado o lembrete, poucos contatos achados pelo nome, \"Pausar a música\" que não pausava e a música que pausava e voltava sozinha."
   ]
 }
