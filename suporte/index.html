@@ -106,6 +106,10 @@ h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-ba
 .bx.env{display:flex;align-items:center;gap:9px;opacity:.85}.bx.env i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(10,11,15,.25);border-top-color:var(--ink);animation:gira .8s linear infinite;flex:none}
 .vs{font-weight:700;margin-left:3px;opacity:.75}.vs.ok{color:#0b5cad;opacity:1}
 .bx a.lnk{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}.me .bx a.lnk{color:#0b3d0b}
+.entra{display:grid;gap:6px;margin:6px auto 10px;max-width:460px;padding:16px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line2)}
+.entra label{font-size:13px;font-weight:700;color:var(--fg2);margin-top:6px}.entra label small{font-weight:500;color:var(--fg3)}
+.entra .chips{padding:2px 0 0}.entra .go2{margin-top:10px;width:100%;padding:14px;font-size:16px;border-radius:14px}
+.entra .priv{text-align:center;font-size:12px;color:var(--fg3);margin-top:4px}.fila.pre .fn{font-size:26px}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;z-index:9;cursor:zoom-out}.zoom img{max-width:94vw;max-height:92vh;border-radius:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:800;padding:10px 16px;border-radius:12px;z-index:10}
@@ -146,28 +150,31 @@ function inicio(){
 function novo(k){
   var a=ASS[k];pend=[];
   app.innerHTML=nav()+'<div class="lay">'+aside(k)+'<div class="chat"><div class="ch"><button class="bk" id="bk">‹</button><div class="logo">K</div><div class="who"><b>Equipe Kobi</b><small>● online agora</small></div></div>'+
-    '<div class="msgs" id="msgs"><div class="day">'+a.ic+' '+esc(a.t)+'</div>'+bot(a.bot)+
-    '</div>'+
-    '<div class="chips">'+a.chips.map(function(c){return'<button data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
-    '<div class="form"><div class="row"><input id="nm" autocomplete="name" maxlength="60" placeholder="Seu nome"><input id="em" type="email" autocomplete="email" maxlength="120" placeholder="Seu e-mail'+(k==='cliente'?' (o da compra)':'')+'"></div>'+
-    '<input id="wh" type="tel" autocomplete="tel" maxlength="20" placeholder="WhatsApp (opcional)"><input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>'+
-    '<div class="pend" id="pend"></div><div class="err" id="er"></div>'+barra('Sua mensagem…')+'</div></div>';
+    '<div class="msgs" id="msgs"><div class="day">'+a.ic+' '+esc(a.t)+'</div>'+
+    '<div class="sys fila pre"><div class="fn">👥 2</div><b>2 pessoas na fila agora</b><br>⏱️ Tempo aproximado de espera: <b>1:30</b><br>Preencha abaixo e entre na fila. O atendente te chama aqui mesmo.</div>'+
+    '<div class="entra"><label>Seu nome</label><input id="nm" autocomplete="name" maxlength="60" placeholder="Como podemos te chamar?">'+
+    '<label>Seu e-mail</label><input id="em" type="email" autocomplete="email" maxlength="120" placeholder="'+(k==='cliente'?'O e-mail usado na compra':'seuemail@exemplo.com')+'">'+
+    '<label>WhatsApp <small>(opcional)</small></label><input id="wh" type="tel" autocomplete="tel" maxlength="20" placeholder="(00) 00000-0000">'+
+    '<label>Motivo do contato</label><input id="mt" maxlength="200" placeholder="Ex.: '+esc(a.chips[0]||'tenho uma dúvida')+'">'+
+    '<div class="chips in">'+a.chips.map(function(c){return'<button data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
+    '<input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="err" id="er"></div>'+
+    '<button class="p go2" id="ir">Entrar na fila →</button><div class="priv">🔒 Seus dados ficam só com a equipe Kobi.</div></div>'+
+    '</div></div></div>';
   document.getElementById('bk').onclick=function(){location.hash='';inicio()};
-  [].forEach.call(app.querySelectorAll('[data-c]'),function(b){b.onclick=function(){var t=document.getElementById('tx');t.value=(t.value?t.value+' ':'')+b.getAttribute('data-c');t.focus();cresce(t)}});
-  ligarBarra(function(){
-    var er=document.getElementById('er'),em=document.getElementById('em').value.trim(),tx=document.getElementById('tx').value.trim();
-    if(!tx&&pend.length)tx=pend.length>1?'Enviei '+pend.length+' anexos':'Enviei um anexo';
-    if(!tx){er.textContent='Escreva sua mensagem.';return}
+  [].forEach.call(app.querySelectorAll('[data-c]'),function(b){b.onclick=function(){document.getElementById('mt').value=b.getAttribute('data-c')}});
+  var ir=document.getElementById('ir');
+  ir.onclick=function(){
+    var er=document.getElementById('er'),em=document.getElementById('em').value.trim(),nm=document.getElementById('nm').value.trim(),tx=document.getElementById('mt').value.trim();
+    if(!nm){er.textContent='Coloque seu nome.';document.getElementById('nm').focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Coloque seu e-mail para a gente conseguir te responder.';document.getElementById('em').focus();return}
-    if(tx.length<2){er.textContent='Escreva um pouco mais.';return}
-    er.textContent='';travar(true);
-    post('/suporte/abrir',{email:em,nome:document.getElementById('nm').value,whats:document.getElementById('wh').value,assunto:k,text:tx,hp:document.getElementById('hp').value}).then(function(j){
-      if(!j.ok){travar(false);er.textContent={wait:'Muitos envios seguidos. Espere uns minutos.',email:'E-mail inválido.',texto:'Escreva sua mensagem.'}[j.error]||'Não deu certo. Tente de novo.';return}
+    if(tx.length<2)tx=a.t;
+    er.textContent='';ir.disabled=true;ir.textContent='Entrando na fila…';
+    post('/suporte/abrir',{email:em,nome:nm,whats:document.getElementById('wh').value,assunto:k,text:tx,hp:document.getElementById('hp').value}).then(function(j){
+      if(!j.ok){ir.disabled=false;ir.textContent='Entrar na fila →';er.textContent={wait:'Muitos envios seguidos. Espere uns minutos.',email:'E-mail inválido.',texto:'Conte o motivo do contato.'}[j.error]||'Não deu certo. Tente de novo.';return}
       var t={id:j.id,tok:j.tok};meus.unshift({id:j.id,tok:j.tok,at:Date.now(),ult:tx.slice(0,60)});salvar();
-      var fila=pend.slice();pend=[];
-      enviarAnexos(t,fila,function(){history.replaceState(null,'','#t='+j.id+'.'+j.tok);conversa(t,true)});
-    }).catch(function(){travar(false);er.textContent='Sem conexão. Tente de novo.'});
-  });
+      history.replaceState(null,'','#t='+j.id+'.'+j.tok);conversa(t,true);
+    }).catch(function(){ir.disabled=false;ir.textContent='Entrar na fila →';er.textContent='Sem conexão. Tente de novo.'});
+  };
   setTimeout(function(){document.getElementById('nm').focus()},50);
 }
 function aside(k){var a=ASS[k];return'<aside class="side"><div class="sc"><span class="eyebrow">● Atendimento oficial</span><h2>Fale com a <span>equipe Kobi</span></h2><p>'+(a?a.ic+' '+esc(a.t):'Sua conversa com a gente fica salva aqui.')+'</p></div>'+
