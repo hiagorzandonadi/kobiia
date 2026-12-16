@@ -330,7 +330,19 @@ fbq('track', 'PageView');
     var q = new URLSearchParams();
     if (CUPOM) q.set('coupon', CUPOM.toLowerCase());
     q.set('name', nome); q.set('email', email); if (cel.replace(/\D/g, '')) q.set('phone', cel.replace(/\D/g, ''));
-    ['src', 'sck', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { var v = qs.get(k); if (v) q.set(k, v); });
+    ['src', 'sck', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { var v = qs.get(k); if (v) q.set(k, v); });
+    // origem guardada na 1ª visita (o anúncio cai no index, não aqui): manda pra Cakto saber que veio do Facebook/Instagram
+    try {
+      var O = window.kobiOrigem ? window.kobiOrigem() : null;
+      if (O) {
+        var ref = String(O.ref || '').toLowerCase(), viaMeta = O.fb || /facebook|instagram|fb\.|^l\.ig/.test(ref);
+        if (!q.get('utm_source') && (O.src || viaMeta)) q.set('utm_source', O.src || (/instagram/.test(ref) ? 'instagram' : 'facebook'));
+        if (!q.get('utm_medium') && (O.med || viaMeta)) q.set('utm_medium', O.med || 'paid');
+        if (!q.get('utm_campaign') && O.camp) q.set('utm_campaign', O.camp);
+        if (!q.get('utm_content') && O.cont) q.set('utm_content', O.cont);
+        var fbc = String(O.fbc || '').split('.'); if (!q.get('fbclid') && fbc.length >= 4) q.set('fbclid', fbc.slice(3).join('.'));
+      }
+    } catch (e) {}
     setTimeout(function () { location.href = 'https://pay.cakto.com.br/' + (ant && ANT ? 'cfehuzd' : 'kojjksr_1325563') + '?' + q.toString(); }, 300);
   });
   window.addEventListener('pageshow', function () { var b = $('go'); b.disabled = false; b.textContent = 'Ir para o pagamento →'; });
