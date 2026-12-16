@@ -58,6 +58,7 @@ h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-ba
 .ch{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.18)}
 .ch .bk{padding:8px 11px;background:transparent;font-size:18px;color:var(--fg2)}
 .ch .who b{display:block;font-size:15.5px}.ch .who small{color:var(--acc);font-size:12.5px;font-weight:600}
+.ch .lk2{margin-left:6px!important}.ch #fim{color:#ff8a8a}
 .ch .lk{margin-left:auto;font-size:12.5px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);color:var(--fg2);white-space:nowrap;flex:none}
 .ch .who{min-width:0}.ch .who small{white-space:nowrap}
 .msgs{flex:1;overflow-y:auto;padding:18px 14px 8px;scroll-behavior:smooth}
@@ -236,9 +237,10 @@ function enviarAnexos(t,fila,fim,cada){
 /* 3) a conversa */
 function conversa(t,novaAgora){
   pararTimer();cur=t;pend=[];ultN=-1;
-  app.innerHTML=nav()+'<div class="lay">'+aside()+'<div class="chat"><div class="ch"><button class="bk" id="bk">‹</button><div class="logo">K</div><div class="who"><b>Equipe Kobi</b><small>● online agora</small></div><button class="lk" id="lk">🔗 Salvar</button></div>'+
+  app.innerHTML=nav()+'<div class="lay">'+aside()+'<div class="chat"><div class="ch"><button class="bk" id="bk">‹</button><div class="logo" id="whoL">K</div><div class="who"><b id="whoN">Equipe Kobi</b><small id="whoS">● online agora</small></div><button class="lk" id="fim">✖ Encerrar</button><button class="lk lk2" id="lk">🔗 Salvar</button></div>'+
     '<div class="msgs" id="msgs"><div class="day">Abrindo…</div></div><div class="pend" id="pend"></div><div class="err" id="er"></div>'+barra('Mensagem…')+'</div></div>';
   document.getElementById('bk').onclick=function(){location.hash='';inicio()};
+  document.getElementById('fim').onclick=function(){if(!confirm('Encerrar este atendimento?'))return;travar(true);post('/suporte/web',{id:t.id,tok:t.tok,encerrar:1}).then(function(j){travar(false);if(j.ok){desenha(j,true);toast('Atendimento encerrado ✅')}}).catch(function(){travar(false)})};
   document.getElementById('lk').onclick=function(){var l=location.origin+'/suporte/#t='+t.id+'.'+t.tok;var ok=function(){toast('Link copiado! Guarde para voltar à conversa')};if(navigator.share&&innerWidth<700)navigator.share({title:'Minha conversa com o Kobi',url:l}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(l).then(ok,function(){prompt('Copie o link:',l)});else prompt('Copie o link:',l)};
   ligarBarra(function(){
     var tx=document.getElementById('tx'),v=tx.value.trim(),er=document.getElementById('er');
@@ -268,20 +270,24 @@ function bolha(m){
   else if(a&&a.kind==='video')c='<video controls preload="metadata" src="'+src+'" style="max-width:100%;border-radius:12px"></video>';
   else if(a)c='<a class="fl" href="'+src+'" target="_blank" rel="noopener">📎 '+esc(a.nome)+'</a>';
   else c=esc(m.text);
-  return'<div class="bb'+(k?'':' me')+'">'+(k?'<div class="av">K</div>':'')+'<div class="bx'+(a&&(a.kind==='foto'||a.kind==='video')?' ph':'')+'">'+c+'<small>'+(k?'Equipe Kobi · ':'')+hora(m.at)+'</small></div></div>';
+  return'<div class="bb'+(k?'':' me')+'">'+(k?'<div class="av">G</div>':'')+'<div class="bx'+(a&&(a.kind==='foto'||a.kind==='video')?' ph':'')+'">'+c+'<small>'+(k?'Gabriel · Suporte · ':'')+hora(m.at)+'</small></div></div>';
 }
 function desenha(j,rolar){
   var ms=document.getElementById('msgs');if(!ms)return;
   var L=j.msgs||[],dg=!!(j.dig&&L.length&&L[L.length-1].de!=='kobi');if(L.length===ultN&&dg===ultD&&!rolar)return;
   var perto=ms.scrollHeight-ms.scrollTop-ms.clientHeight<120,h='',d='';
   var a=ASS[j.assunto];
-  L.forEach(function(m,i){var dd=dia(m.at);if(dd!==d){d=dd;h+='<div class="day">'+dd+'</div>'}h+=bolha(m);
+  var entrou=false;
+  L.forEach(function(m,i){var dd=dia(m.at);if(dd!==d){d=dd;h+='<div class="day">'+dd+'</div>'}if(m.de==='kobi'&&!entrou){entrou=true;h+='<div class="sys ent">👋 <b>Gabriel</b>, do time de suporte, entrou na conversa</div>'}h+=bolha(m);
     if(i===0&&!L.some(function(x){return x.de==='kobi'})){}});
   var resp=L.some(function(x){return x.de==='kobi'});
+  var wn=document.getElementById('whoN'),ws=document.getElementById('whoS'),wl=document.getElementById('whoL'),fb=document.getElementById('fim');
+  if(wn){wn.textContent=resp?'Gabriel':'Equipe Kobi';ws.textContent=resp?'● Suporte Kobi · online':'● online agora';wl.textContent=resp?'G':'K'}
+  if(fb)fb.style.display=j.fechado?'none':'';
   filaIni=(!resp&&L[0])?L[0].at:0;
   if(!resp)h+=(filaIni?'<div class="sys fila" id="fila">'+filaTxt()+'</div>':'')+'<div class="sys">✅ <b>Recebemos sua mensagem!</b><br>A equipe responde <b>aqui mesmo</b>, nesta página. Toque em <b>🔗 Salvar</b> para voltar depois de outro aparelho.</div>';
   if(ultN>=0&&L.length>ultN&&L[L.length-1].de==='kobi'){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}avisar(L[L.length-1].text||'Nova mensagem')}
-  if(dg)h+='<div class="bb"><div class="av">K</div><div class="bx dig"><i></i><i></i><i></i><small>Equipe Kobi está digitando…</small></div></div>';
+  if(dg)h+='<div class="bb"><div class="av">G</div><div class="bx dig"><i></i><i></i><i></i><small>Gabriel está digitando…</small></div></div>';
   ultN=L.length;ultD=dg;ms.innerHTML=h;
   [].forEach.call(ms.querySelectorAll('[data-z]'),function(x){x.onclick=function(){var z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+x.getAttribute('data-z')+'">';z.onclick=function(){z.remove()};document.body.appendChild(z)}});
   if(rolar||perto)ms.scrollTop=ms.scrollHeight;
