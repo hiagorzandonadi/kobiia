@@ -1141,6 +1141,40 @@ footer{font-size:14.5px}
   })();
   </script>
 
+  <section class="nx-tight" id="vozes-gratis"><div class="wrap">
+    <div class="nx-head"><h2>Vozes <em>grátis</em> incluídas</h2><p>Sem pagar nada a mais, o Kobi já fala com estas vozes. Toque para ouvir.</p></div>
+    <div class="vg-list">
+      <button type="button" class="vg" data-f="audio/voz-cadu.mp3"><span class="vg-ic">▶</span><b>Cadu</b><small>Jovem e simpático</small></button>
+      <button type="button" class="vg" data-f="audio/voz-faber.mp3"><span class="vg-ic">▶</span><b>Faber</b><small>Claro e calmo</small></button>
+      <button type="button" class="vg" data-f="audio/voz-jeff.mp3"><span class="vg-ic">▶</span><b>Jeff</b><small>Animado</small></button>
+      <button type="button" class="vg" data-f="audio/voz-edresson.mp3"><span class="vg-ic">▶</span><b>Edresson</b><small>Leve e rápido</small></button>
+    </div>
+    <p class="vg-fine">Elas funcionam até sem internet. Também tem uma voz com sotaque de Portugal dentro do app.</p>
+  </div></section>
+  <style>
+  .vg-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:760px;margin:0 auto}
+  .vg{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 12px;border-radius:16px;border:1px solid #5AD8FF44;background:#00000030;color:var(--ink);cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+  .vg:hover{border-color:var(--sky)}
+  .vg.on{background:#5AD8FF22;border-color:var(--sky)}
+  .vg-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#5AD8FF22;color:var(--sky);font-size:15px}
+  .vg b{font-size:16px}.vg small{color:var(--mist);font-size:13px}
+  .vg-fine{text-align:center;color:var(--mist);font-size:14px;margin-top:12px}
+  </style>
+  <script>
+  (function () {
+    var au = new Audio(), cur = null; au.preload = 'none';
+    function stop() { au.pause(); if (cur) { cur.classList.remove('on'); cur.querySelector('.vg-ic').textContent = '▶'; } cur = null; }
+    au.addEventListener('ended', stop);
+    [].forEach.call(document.querySelectorAll('.vg'), function (b) {
+      b.addEventListener('click', function () {
+        if (cur === b) { stop(); return; }
+        stop(); cur = b; b.classList.add('on'); b.querySelector('.vg-ic').textContent = '❚❚';
+        au.src = b.getAttribute('data-f'); var p = au.play(); if (p && p.catch) p.catch(stop);
+      });
+    });
+  })();
+  </script>
+
   <section class="nx-tight"><div class="wrap">
     <div class="nx-head"><h2>Seu PC, <em>suas coisas</em>.</h2><p>Suas tarefas, notas e conversas ficam no seu computador.</p></div>
     <div class="stats">
