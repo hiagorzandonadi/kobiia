@@ -2090,7 +2090,9 @@ footer{font-size:14.5px}
       sAt(d - 600, () => { vk('happy'); });
     },
   ];
-  function duck(talking) { if (VID.mus) VID.mus.volume = talking ? 0.05 : 0.14; }
+  // iPhone/iPad ignoram .volume (fica sempre 100%): lá usa uma trilha já gravada baixinha (dono, 16/12: música abafava a narração no celular)
+  const VOL_FIXO = (() => { try { const t = new Audio(); t.volume = 0.5; return t.volume !== 0.5; } catch (e) { return true; } })();
+  function duck(talking) { if (VID.mus && !VOL_FIXO) VID.mus.volume = talking ? 0.05 : 0.14; }
   function vStart(i) {
     if (!VID.on) return;
     if (i >= VSC.length) return vFinish();
@@ -2123,7 +2125,7 @@ footer{font-size:14.5px}
     if (!$v('vpart').children.length) $v('vpart').innerHTML = Array.from({ length: 22 }, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;animation-duration:${(7 + Math.random() * 8).toFixed(1)}s;animation-delay:${(-Math.random() * 12).toFixed(1)}s;--x:${(Math.random() * 60 - 30).toFixed(0)}px"></i>`).join('');
     if (!VID.aud.length) VID.aud = VTXT.map((_, k) => { const a = new Audio(`video/cena${k + 1}.mp3`); a.preload = 'auto'; return a; });
     VID.aud.forEach((a) => { a.pause(); a.muted = VID.muted; });
-    if (TRILHA) { if (!VID.mus) { VID.mus = new Audio(TRILHA); VID.mus.loop = false; } VID.mus.muted = VID.muted; VID.mus.currentTime = 0; duck(false); const p = VID.mus.play(); if (p) p.catch(() => {}); }
+    if (TRILHA) { if (!VID.mus) { VID.mus = new Audio(VOL_FIXO ? TRILHA.replace('.mp3', '-baixa.mp3') : TRILHA); VID.mus.loop = false; } VID.mus.muted = VID.muted; VID.mus.currentTime = 0; duck(false); const p = VID.mus.play(); if (p) p.catch(() => {}); }
     clearInterval(VID.iv); VID.iv = setInterval(vProgress, 100);
     vStart(0);
     setTimeout(() => $v('vclose').focus(), 50);
