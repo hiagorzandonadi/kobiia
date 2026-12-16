@@ -58,7 +58,6 @@ h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-ba
 .ch{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.18)}
 .ch .bk{padding:8px 11px;background:transparent;font-size:18px;color:var(--fg2)}
 .ch .who b{display:block;font-size:15.5px}.ch .who small{color:var(--acc);font-size:12.5px;font-weight:600}
-.ch .lk2{margin-left:6px!important}.ch #fim{color:#ff8a8a}
 .ch .lk{margin-left:auto;font-size:12.5px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);color:var(--fg2);white-space:nowrap;flex:none}
 .ch .who{min-width:0}.ch .who small{white-space:nowrap}
 .msgs{flex:1;overflow-y:auto;padding:18px 14px 8px;scroll-behavior:smooth}
@@ -76,6 +75,8 @@ h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-ba
 .sys{margin:12px auto;max-width:92%;text-align:center;font-size:13.5px;color:var(--fg2);padding:10px 14px;border-radius:14px;background:rgba(155,243,90,.07);border:1px dashed rgba(155,243,90,.3)}
 .bx.dig{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.bx.dig i{width:8px;height:8px;border-radius:50%;background:var(--acc);opacity:.35;animation:dg 1.2s infinite}.bx.dig i:nth-child(2){animation-delay:.2s}.bx.dig i:nth-child(3){animation-delay:.4s}.bx.dig small{width:100%}@keyframes dg{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 .tr{margin-top:6px;font-size:13px;opacity:.75;font-style:italic}
+.fn.cx{display:flex;align-items:center;justify-content:center}.fn.cx i{width:26px;height:26px;border-radius:50%;border:3px solid rgba(155,243,90,.25);border-top-color:var(--acc);animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.fb i.vai{width:40%!important;animation:vai 1.2s ease-in-out infinite alternate}@keyframes vai{from{margin-left:0}to{margin-left:60%}}
 .fila{background:linear-gradient(135deg,rgba(155,243,90,.16),rgba(125,180,255,.1));border:1px solid rgba(155,243,90,.45);border-style:solid;color:var(--fg);padding:16px}
 .fila .fn{font-size:34px;font-weight:900;line-height:1;color:var(--acc);margin-bottom:6px;text-shadow:0 0 24px rgba(155,243,90,.5)}
 .fila .fb{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin:10px auto 0;max-width:220px;overflow:hidden}.fila .fb i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .6s}
@@ -94,6 +95,14 @@ h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-ba
 .recbar i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1s infinite}
 .recbar button{margin-left:auto;padding:6px 10px;font-size:13px;background:transparent;color:#ffd0d0}
 .err{color:var(--red);font-size:13px;padding:0 14px 6px;min-height:0}
+.ch .lk2{margin-left:6px!important}
+.ch #fim{color:#ffc2c2;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.32);font-weight:700}.ch #fim:hover{background:rgba(255,107,107,.18)}
+.ib.p{background:var(--acc);color:var(--ink);font-weight:900;font-size:19px;box-shadow:0 6px 20px rgba(155,243,90,.35)}.ib.p:disabled{opacity:.6}
+@media (max-width:640px){.wrap:has(.chat){padding:0}.wrap:has(.chat) nav{display:none}.wrap:has(.chat) .chat{height:100dvh;min-height:0;border-radius:0;border:0;box-shadow:none}
+.ch{padding:10px;gap:9px}.ch .logo{width:34px;height:34px;font-size:16px;box-shadow:none}.ch .bk{padding:6px 8px}.ch .who b{font-size:15px}.ch .who small{font-size:11.5px}
+.ch .lk{padding:7px 10px;font-size:12.5px}.ch .lk2 span{display:none}
+.msgs{padding:12px 10px 6px}.bx{max-width:86%}.sys{max-width:100%}
+.bar{padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}.ib{width:44px;height:44px;border-radius:13px}.bar textarea{min-height:44px;padding:11px 13px}}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;z-index:9;cursor:zoom-out}.zoom img{max-width:94vw;max-height:92vh;border-radius:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:800;padding:10px 16px;border-radius:12px;z-index:10}
@@ -237,7 +246,7 @@ function enviarAnexos(t,fila,fim,cada){
 /* 3) a conversa */
 function conversa(t,novaAgora){
   pararTimer();cur=t;pend=[];ultN=-1;
-  app.innerHTML=nav()+'<div class="lay">'+aside()+'<div class="chat"><div class="ch"><button class="bk" id="bk">‹</button><div class="logo" id="whoL">K</div><div class="who"><b id="whoN">Equipe Kobi</b><small id="whoS">● online agora</small></div><button class="lk" id="fim">✖ Encerrar</button><button class="lk lk2" id="lk">🔗 Salvar</button></div>'+
+  app.innerHTML=nav()+'<div class="lay">'+aside()+'<div class="chat"><div class="ch"><button class="bk" id="bk">‹</button><div class="logo" id="whoL">K</div><div class="who"><b id="whoN">Equipe Kobi</b><small id="whoS">● online agora</small></div><button class="lk" id="fim">Encerrar</button><button class="lk lk2" id="lk">🔗<span> Salvar</span></button></div>'+
     '<div class="msgs" id="msgs"><div class="day">Abrindo…</div></div><div class="pend" id="pend"></div><div class="err" id="er"></div>'+barra('Mensagem…')+'</div></div>';
   document.getElementById('bk').onclick=function(){location.hash='';inicio()};
   document.getElementById('fim').onclick=function(){if(!confirm('Encerrar este atendimento?'))return;travar(true);post('/suporte/web',{id:t.id,tok:t.tok,encerrar:1}).then(function(j){travar(false);if(j.ok){desenha(j,true);toast('Atendimento encerrado ✅')}}).catch(function(){travar(false)})};
@@ -296,7 +305,7 @@ function desenha(j,rolar){
 /* fila de atendimento (todos os assuntos): 3º → 2º → 1º → próximo, 30 s cada, com tempo estimado */
 var filaIni=0,ultD=false;
 function filaTxt(){var s=(Date.now()-filaIni)/1000,p=3-Math.floor(s/30),r=Math.max(0,Math.ceil(90-s)),te=Math.floor(r/60)+':'+('0'+r%60).slice(-2);
-  if(p<1)return'<div class="fn">🙌</div><b>Você é o próximo!</b><br>Um atendente já vai te responder aqui. Fique de olho nesta página.';
+  if(p<1)return'<div class="fn cx"><i></i></div><b>Chegou a sua vez! Conectando…</b><br>👋 <b>Gabriel</b>, do time de suporte, está entrando na sua conversa agora.<div class="fb"><i class="vai"></i></div>';
   return'<div class="fn">'+p+'º</div><b>Você é o '+p+'º da fila</b><br>⏱️ Tempo estimado: <b>'+te+'</b><br>Já já um atendente te responde aqui mesmo.<div class="fb"><i style="width:'+Math.round(Math.min(s/90,1)*100)+'%"></i></div>'}
 setInterval(function(){var f=document.getElementById('fila');if(f&&filaIni){var n=filaTxt();if(f.innerHTML!==n)f.innerHTML=n}},1000);
 /* aviso de mensagem nova: som + aba piscando + notificação */
