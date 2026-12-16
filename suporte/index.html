@@ -280,7 +280,7 @@ function desenha(j,rolar){
   var resp=L.some(function(x){return x.de==='kobi'});
   filaIni=(!resp&&L[0])?L[0].at:0;
   if(!resp)h+=(filaIni?'<div class="sys fila" id="fila">'+filaTxt()+'</div>':'')+'<div class="sys">✅ <b>Recebemos sua mensagem!</b><br>A equipe responde <b>aqui mesmo</b>, nesta página. Toque em <b>🔗 Salvar</b> para voltar depois de outro aparelho.</div>';
-  if(ultN>=0&&L.length>ultN&&L[L.length-1].de==='kobi'){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}document.title='💬 Nova resposta · Kobi'}
+  if(ultN>=0&&L.length>ultN&&L[L.length-1].de==='kobi'){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}avisar(L[L.length-1].text||'Nova mensagem')}
   if(dg)h+='<div class="bb"><div class="av">K</div><div class="bx dig"><i></i><i></i><i></i><small>Equipe Kobi está digitando…</small></div></div>';
   ultN=L.length;ultD=dg;ms.innerHTML=h;
   [].forEach.call(ms.querySelectorAll('[data-z]'),function(x){x.onclick=function(){var z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+x.getAttribute('data-z')+'">';z.onclick=function(){z.remove()};document.body.appendChild(z)}});
@@ -293,7 +293,14 @@ function filaTxt(){var s=(Date.now()-filaIni)/1000,p=3-Math.floor(s/30),r=Math.m
   if(p<1)return'<div class="fn">🙌</div><b>Você é o próximo!</b><br>Um atendente já vai te responder aqui. Fique de olho nesta página.';
   return'<div class="fn">'+p+'º</div><b>Você é o '+p+'º da fila</b><br>⏱️ Tempo estimado: <b>'+te+'</b><br>Já já um atendente te responde aqui mesmo.<div class="fb"><i style="width:'+Math.round(Math.min(s/90,1)*100)+'%"></i></div>'}
 setInterval(function(){var f=document.getElementById('fila');if(f&&filaIni){var n=filaTxt();if(f.innerHTML!==n)f.innerHTML=n}},1000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)document.title='Fale com o Kobi · Atendimento'});
+/* aviso de mensagem nova: som + aba piscando + notificação */
+var TIT='Fale com o Kobi · Atendimento',ac=null,naoLidas=0,pisca=null;
+function somMsg(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var t=ac.currentTime;[880,1320].forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),s=t+i*.13;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.38);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.4)})}catch(e){}}
+function lido(){naoLidas=0;if(pisca){clearInterval(pisca);pisca=null}document.title=TIT}
+function avisar(txt){somMsg();if(!document.hidden&&document.hasFocus())return;naoLidas++;var on=false;if(pisca)clearInterval(pisca);pisca=setInterval(function(){on=!on;document.title=on?'('+naoLidas+') 💬 Nova mensagem':TIT},1000);
+  if(window.Notification&&Notification.permission==='granted'){try{var n=new Notification('Equipe Kobi respondeu',{body:String(txt).slice(0,140),tag:'kobi-suporte'});n.onclick=function(){window.focus();n.close()}}catch(e){}}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)lido()});window.addEventListener('focus',lido);
+document.addEventListener('click',function(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}if(cur&&window.Notification&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}});
 function rota(){var t=lerHash();if(t){if(!cur||cur.id!==t.id)conversa(t)}else{cur=null;inicio()}}
 window.addEventListener('hashchange',rota);rota();
 </script></body></html>
