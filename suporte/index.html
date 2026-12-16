@@ -73,6 +73,8 @@ h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-ba
 .bx.ph{padding:5px}.bx.ph small{padding:0 6px 3px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .sys{margin:12px auto;max-width:92%;text-align:center;font-size:13.5px;color:var(--fg2);padding:10px 14px;border-radius:14px;background:rgba(155,243,90,.07);border:1px dashed rgba(155,243,90,.3)}
+.bx.dig{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.bx.dig i{width:8px;height:8px;border-radius:50%;background:var(--acc);opacity:.35;animation:dg 1.2s infinite}.bx.dig i:nth-child(2){animation-delay:.2s}.bx.dig i:nth-child(3){animation-delay:.4s}.bx.dig small{width:100%}@keyframes dg{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.tr{margin-top:6px;font-size:13px;opacity:.75;font-style:italic}
 .fila{background:linear-gradient(135deg,rgba(155,243,90,.16),rgba(125,180,255,.1));border:1px solid rgba(155,243,90,.45);border-style:solid;color:var(--fg);padding:16px}
 .fila .fn{font-size:34px;font-weight:900;line-height:1;color:var(--acc);margin-bottom:6px;text-shadow:0 0 24px rgba(155,243,90,.5)}
 .fila .fb{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin:10px auto 0;max-width:220px;overflow:hidden}.fila .fb i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .6s}
@@ -132,7 +134,7 @@ function novo(k){
   var a=ASS[k];pend=[];
   app.innerHTML=nav()+'<div class="lay">'+aside(k)+'<div class="chat"><div class="ch"><button class="bk" id="bk">‹</button><div class="logo">K</div><div class="who"><b>Equipe Kobi</b><small>● online agora</small></div></div>'+
     '<div class="msgs" id="msgs"><div class="day">'+a.ic+' '+esc(a.t)+'</div>'+bot(a.bot)+
-    (k==='comprar'?'<div class="cta"><a href="https://kobiia.com.br" target="_blank" rel="noopener">✨ Ver o que o Kobi faz</a></div>':'')+'</div>'+
+    '</div>'+
     '<div class="chips">'+a.chips.map(function(c){return'<button data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
     '<div class="form"><div class="row"><input id="nm" autocomplete="name" maxlength="60" placeholder="Seu nome"><input id="em" type="email" autocomplete="email" maxlength="120" placeholder="Seu e-mail'+(k==='cliente'?' (o da compra)':'')+'"></div>'+
     '<input id="wh" type="tel" autocomplete="tel" maxlength="20" placeholder="WhatsApp (opcional)"><input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>'+
@@ -262,7 +264,7 @@ function pararTimer(){if(timer){clearInterval(timer);timer=null}}
 function bolha(m){
   var k=m.de==='kobi',a=m.anexo,src=a?API+'/suporte/a/'+a.id:'',c;
   if(a&&a.kind==='foto')c='<a data-z="'+src+'"><img src="'+src+'" alt="foto"></a>';
-  else if(a&&a.kind==='audio')c='<audio controls preload="metadata" src="'+src+'"></audio>';
+  else if(a&&a.kind==='audio')c='<audio controls preload="metadata" src="'+src+'"></audio>'+(a.txt?'<div class="tr">“'+esc(a.txt)+'”</div>':'');
   else if(a&&a.kind==='video')c='<video controls preload="metadata" src="'+src+'" style="max-width:100%;border-radius:12px"></video>';
   else if(a)c='<a class="fl" href="'+src+'" target="_blank" rel="noopener">📎 '+esc(a.nome)+'</a>';
   else c=esc(m.text);
@@ -270,22 +272,23 @@ function bolha(m){
 }
 function desenha(j,rolar){
   var ms=document.getElementById('msgs');if(!ms)return;
-  var L=j.msgs||[];if(L.length===ultN&&!rolar)return;
+  var L=j.msgs||[],dg=!!(j.dig&&L.length&&L[L.length-1].de!=='kobi');if(L.length===ultN&&dg===ultD&&!rolar)return;
   var perto=ms.scrollHeight-ms.scrollTop-ms.clientHeight<120,h='',d='';
   var a=ASS[j.assunto];
   L.forEach(function(m,i){var dd=dia(m.at);if(dd!==d){d=dd;h+='<div class="day">'+dd+'</div>'}h+=bolha(m);
     if(i===0&&!L.some(function(x){return x.de==='kobi'})){}});
   var resp=L.some(function(x){return x.de==='kobi'});
   filaIni=(!resp&&L[0])?L[0].at:0;
-  if(!resp)h+=(filaIni?'<div class="sys fila" id="fila">'+filaTxt()+'</div>':'')+'<div class="sys">✅ <b>Recebemos sua mensagem!</b><br>A equipe responde <b>aqui mesmo</b>, nesta página. Toque em <b>🔗 Salvar</b> para voltar depois de outro aparelho.</div>'+(a&&j.assunto==='comprar'?'<div class="cta" style="margin-left:0;justify-content:center"><a href="https://kobiia.com.br" target="_blank" rel="noopener">✨ Enquanto isso, veja o Kobi</a></div>':'');
+  if(!resp)h+=(filaIni?'<div class="sys fila" id="fila">'+filaTxt()+'</div>':'')+'<div class="sys">✅ <b>Recebemos sua mensagem!</b><br>A equipe responde <b>aqui mesmo</b>, nesta página. Toque em <b>🔗 Salvar</b> para voltar depois de outro aparelho.</div>';
   if(ultN>=0&&L.length>ultN&&L[L.length-1].de==='kobi'){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}document.title='💬 Nova resposta · Kobi'}
-  ultN=L.length;ms.innerHTML=h;
+  if(dg)h+='<div class="bb"><div class="av">K</div><div class="bx dig"><i></i><i></i><i></i><small>Equipe Kobi está digitando…</small></div></div>';
+  ultN=L.length;ultD=dg;ms.innerHTML=h;
   [].forEach.call(ms.querySelectorAll('[data-z]'),function(x){x.onclick=function(){var z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+x.getAttribute('data-z')+'">';z.onclick=function(){z.remove()};document.body.appendChild(z)}});
   if(rolar||perto)ms.scrollTop=ms.scrollHeight;
   [].forEach.call(ms.querySelectorAll('img'),function(im){im.onload=function(){if(rolar||perto)ms.scrollTop=ms.scrollHeight}});
 }
 /* fila de atendimento (todos os assuntos): 3º → 2º → 1º → próximo, 30 s cada, com tempo estimado */
-var filaIni=0;
+var filaIni=0,ultD=false;
 function filaTxt(){var s=(Date.now()-filaIni)/1000,p=3-Math.floor(s/30),r=Math.max(0,Math.ceil(90-s)),te=Math.floor(r/60)+':'+('0'+r%60).slice(-2);
   if(p<1)return'<div class="fn">🙌</div><b>Você é o próximo!</b><br>Um atendente já vai te responder aqui. Fique de olho nesta página.';
   return'<div class="fn">'+p+'º</div><b>Você é o '+p+'º da fila</b><br>⏱️ Tempo estimado: <b>'+te+'</b><br>Já já um atendente te responde aqui mesmo.<div class="fb"><i style="width:'+Math.round(Math.min(s/90,1)*100)+'%"></i></div>'}
