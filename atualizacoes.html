@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1452142659698367');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1452142659698367&ev=PageView&noscript=1"/></noscript>
+<!-- /Meta Pixel -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atualizações do Kobi · tudo que chegou de novo</title>
+<meta name="description" content="Veja tudo que entrou no Kobi nas últimas versões: WhatsApp por voz, lembretes que apitam, Modo J.A.R.V.I.S., Otimização Profunda, jogos, torneios e muito mais.">
+<meta property="og:title" content="Atualizações do Kobi">
+<meta property="og:description" content="WhatsApp por voz, Modo J.A.R.V.I.S., lembretes que apitam, jogos e mais. Veja o que chegou.">
+<meta property="og:image" content="https://hiagorzandonadi.github.io/kobi/atualizacoes/wa-voz.jpg">
+<link rel="icon" type="image/png" href="kobi-icon.png"><link rel="apple-touch-icon" href="kobi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --night: #0D0E1A; --dusk: #161829; --dusk-2: #1F2238; --line: rgba(196, 205, 245, .12);
+    --ink: #F1F3FF; --mist: #A6ACCB; --glow: #9BF35A; --lavender: #BFCDF5; --sky: #5AD8FF; --rose: #FF7AC8; --warn: #FFB340;
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+  body { margin: 0; background: var(--night); color: var(--ink); font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -.025em; text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 22px; }
+
+  /* topo (igual ao da página inicial) */
+  .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--night) 84%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--night); }
+  .nav .wrap { display: flex; align-items: center; gap: 16px; padding-block: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 800 22px var(--font-display); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .nav nav { display: flex; gap: 22px; margin-left: auto; font-weight: 600; font-size: 14.5px; color: var(--mist); }
+  .nav nav a { text-decoration: none; } .nav nav a:hover { color: var(--ink); }
+  .nav nav a.nupd.on { color: var(--glow); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 700 15px var(--font-body); text-decoration: none; padding: 12px 20px; border-radius: 14px; cursor: pointer; border: 0; transition: transform .15s, box-shadow .2s, background .2s; }
+  .btn-primary { background: var(--glow); color: #10140a; box-shadow: 0 8px 28px rgba(155, 243, 90, .25); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(155, 243, 90, .35); }
+  .btn-ghost { background: var(--dusk-2); color: var(--ink); } .btn-ghost:hover { background: #282c48; }
+  .nav .btn { padding: 9px 16px; font-size: 14px; }
+  @media (max-width: 860px) { .nav nav { display: none; } .nav .btn { margin-left: auto; } }
+
+  /* hero */
+  main { overflow-x: clip; }
+  .hero { position: relative; padding-block: 70px 34px; text-align: center; }
+  .hero::before { content: ""; position: absolute; left: 50%; top: -60px; width: 900px; height: 520px; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(155, 243, 90, .16), transparent 70%); pointer-events: none; z-index: -1; }
+  .eyebrow { font: 500 13px var(--font-mono); color: var(--glow); letter-spacing: .04em; }
+  .hero h1 { font-size: clamp(40px, 6.8vw, 80px); line-height: .98; font-weight: 800; margin-top: 14px; }
+  .hero h1 em { font-style: normal; color: var(--glow); }
+  .hero .lead { max-width: 620px; margin: 18px auto 0; font-size: 18.5px; color: var(--mist); }
+  .hero .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--dusk); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+  .pill.live { color: var(--glow); border-color: rgba(155, 243, 90, .35); background: rgba(155, 243, 90, .08); }
+  .pill.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 0 rgba(155, 243, 90, .6); animation: ping 1.8s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(155, 243, 90, 0); } 100% { box-shadow: 0 0 0 0 rgba(155, 243, 90, 0); } }
+
+  .hero h1 em { background: linear-gradient(90deg, var(--glow), var(--sky), var(--rose), var(--glow)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s linear infinite; }
+  @keyframes flow { to { background-position: 300% 0; } }
+  .stats { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+  .stats div { min-width: 150px; padding: 14px 20px; border-radius: 18px; background: linear-gradient(180deg, rgba(155, 243, 90, .1), rgba(155, 243, 90, .02)); border: 1px solid rgba(155, 243, 90, .22); }
+  .stats b { display: block; font: 800 34px/1 var(--font-display); color: var(--glow); text-shadow: 0 0 24px rgba(155, 243, 90, .5); }
+  .stats span { font-size: 13.5px; color: var(--mist); }
+  .collage { position: relative; height: 300px; max-width: 900px; margin: 40px auto 0; perspective: 1200px; }
+  .collage img { position: absolute; top: 20px; width: 46%; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); animation: float 6s ease-in-out infinite; }
+  .collage img:nth-child(1) { left: 0; transform: rotate(-7deg) translateY(30px); animation-delay: -2s; }
+  .collage img:nth-child(3) { right: 0; transform: rotate(7deg) translateY(30px); animation-delay: -4s; }
+  .collage img:nth-child(2) { left: 27%; top: 0; z-index: 2; box-shadow: 0 30px 90px rgba(0, 0, 0, .7), 0 0 60px rgba(155, 243, 90, .3); }
+  @keyframes float { 50% { translate: 0 -12px; } }
+
+  /* seção IA */
+  .nav nav a.nvid { color: var(--glow); }
+  .nav nav a, .nav .btn { white-space: nowrap; }
+  .nav .btn { flex: none; }
+  .nav .wrap { max-width: 1240px; gap: 22px; }
+  .logoK { display: block; line-height: 0; }
+  @media (max-width: 1000px) { .nav nav a[href$="#duvidas"] { display: none; } }
+  @media (max-width: 940px) { .nav nav a[href$="#preco"] { display: none; } }
+  @media (max-width: 890px) { .nav nav a[href$="#funcoes"] { display: none; } }
+  @media (max-width: 1180px) { .nav nav a.nvid { display: none; } }
+  .ia { position: relative; }
+  .ia-wrap { padding-bottom: 40px; }
+  .ia-wrap + .vers { margin-top: 10px; }
+  .ia::before { content: ""; position: absolute; inset: 20px -40px auto; height: 520px; z-index: -1; background: radial-gradient(45% 60% at 30% 30%, rgba(217, 119, 87, .22), transparent 70%), radial-gradient(45% 60% at 75% 40%, rgba(139, 92, 246, .25), transparent 70%); pointer-events: none; }
+  .ia-head { text-align: center; margin-bottom: 30px; }
+  .ia-head h2 { font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.02; margin-top: 10px; }
+  .ia-head h2 em { font-style: normal; background: linear-gradient(90deg, #ffb59a, #D97757, #b388ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ia-head p { max-width: 640px; margin: 14px auto 0; color: var(--mist); font-size: 17.5px; }
+  .ia-head p b { color: var(--ink); }
+  .ia-logos { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  .ia-logos span { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 99px; background: var(--dusk); border: 1px solid var(--line); font-weight: 700; font-size: 15px; }
+  .ia-logos span:first-child { border-color: rgba(217, 119, 87, .6); background: rgba(217, 119, 87, .12); box-shadow: 0 0 24px rgba(217, 119, 87, .25); }
+  .ia-logos img { width: 18px; height: 18px; }
+  .ia .up.big { background: conic-gradient(from var(--a), rgba(217, 119, 87, .95), rgba(179, 136, 255, .6), rgba(90, 216, 255, .5), rgba(217, 119, 87, .1), rgba(217, 119, 87, .95)); }
+
+  /* filtro de versões */
+  .vers { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 61px); z-index: 15; background: color-mix(in srgb, var(--night) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .vers .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+  .vers .wrap::-webkit-scrollbar { display: none; }
+  .vers a { flex: none; text-decoration: none; font: 500 13.5px var(--font-mono); color: var(--mist); padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--dusk); transition: color .2s, border-color .2s, background .2s; }
+  .vers a:hover { color: var(--ink); }
+  .vers a.on { color: #10140a; background: var(--glow); border-color: var(--glow); }
+
+  /* linha do tempo */
+  .ver { padding: 54px 0 10px; }
+  .ver-h { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+  .ver-h .num { font: 800 34px var(--font-display); letter-spacing: -.02em; background: linear-gradient(90deg, #fff, var(--glow)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ver-h::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 5px rgba(155, 243, 90, .15), 0 0 20px var(--glow); flex: none; }
+  /* borda que brilha girando nos destaques */
+  @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .up.big { border: 0; padding: 1.5px; background: conic-gradient(from var(--a), rgba(155, 243, 90, .9), rgba(90, 216, 255, .5), rgba(255, 122, 200, .6), rgba(155, 243, 90, .1), rgba(155, 243, 90, .9)); animation: spin 6s linear infinite; }
+  .up.big > * { background: var(--dusk); }
+  .up.big .shot { border-radius: 20px 0 0 20px; }
+  .up.big .tx { align-self: stretch; display: flex; flex-direction: column; justify-content: center; border-radius: 0 20px 20px 0; }
+  @keyframes spin { to { --a: 360deg; } }
+  .up .tags span.n { position: relative; overflow: hidden; background: rgba(155, 243, 90, .12); }
+  .up .tags span.n::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%); transform: translateX(-100%); animation: shine 3s ease-in-out infinite; }
+  @keyframes shine { 60%, 100% { transform: translateX(100%); } }
+  .ver-h .date { font: 500 13px var(--font-mono); color: var(--mist); }
+  .ver-h .new { font: 700 11.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #10140a; background: var(--glow); padding: 4px 10px; border-radius: 99px; box-shadow: 0 0 22px rgba(155, 243, 90, .45); }
+  .ver-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); min-width: 40px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .up { position: relative; display: flex; flex-direction: column; background: var(--dusk); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .up:hover { transform: translateY(-4px); border-color: rgba(155, 243, 90, .35); box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(155, 243, 90, .12); }
+  .up .shot { display: block; position: relative; aspect-ratio: 16 / 9; background: #14162b; cursor: zoom-in; overflow: hidden; border: 0; padding: 0; width: 100%; }
+  .up .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .up:hover .shot img { transform: scale(1.03); }
+  .up .tx { padding: 20px 22px 24px; }
+  .up .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .up .tags span { font: 500 11.5px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mist); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; }
+  .up .tags span.n { color: var(--glow); border-color: rgba(155, 243, 90, .35); }
+  .up .tags span.f { color: var(--sky); border-color: rgba(90, 216, 255, .35); }
+  .up h3 { font-size: 23px; font-weight: 800; line-height: 1.15; }
+  .up p { margin-top: 8px; color: var(--mist); font-size: 15.5px; }
+  .up p b { color: var(--ink); font-weight: 600; }
+  .up.big { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .up.big .shot { flex: 0 0 60%; aspect-ratio: 16 / 9; }
+  .up.big .tx { padding: 28px 32px; }
+  .up.big h3 { font-size: 32px; }
+  .up.big p { font-size: 16.5px; }
+  .say { display: inline-block; margin-top: 12px; font: 500 13.5px var(--font-mono); color: var(--lavender); background: rgba(191, 205, 245, .07); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+
+  .more { margin-top: 20px; background: linear-gradient(180deg, var(--dusk), transparent); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+  .more h4 { margin: 0 0 8px; font: 700 13px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--glow); }
+  .more ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; }
+  .more li { position: relative; padding-left: 22px; color: var(--mist); font-size: 15px; }
+  .more li::before { content: "✦"; position: absolute; left: 0; color: var(--glow); font-size: 12px; top: 3px; }
+  .more li b { color: var(--ink); font-weight: 600; }
+
+  /* chamada final */
+  .cta { margin: 80px 0 40px; position: relative; overflow: hidden; text-align: center; border-radius: 28px; padding: 54px 24px; border: 1px solid rgba(155, 243, 90, .25);
+    background: radial-gradient(60% 90% at 50% 0%, rgba(155, 243, 90, .18), transparent 70%), var(--dusk); }
+  .cta h2 { font-size: clamp(30px, 4.6vw, 48px); font-weight: 800; }
+  .cta h2 em { font-style: normal; color: var(--glow); }
+  .cta p { margin: 12px auto 0; max-width: 560px; color: var(--mist); font-size: 17px; }
+  .cta .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--mist); font-size: 14px; }
+  footer .wrap { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; }
+  footer a { color: var(--mist); }
+
+  /* ver imagem grande */
+  .lb { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(5, 6, 12, .88); backdrop-filter: blur(6px); }
+  .lb[hidden] { display: none; }
+  .lb img { max-width: min(1200px, 100%); max-height: 90vh; border-radius: 18px; box-shadow: 0 30px 90px rgba(0, 0, 0, .6); }
+  .lb button { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--dusk-2); color: var(--ink); font-size: 20px; cursor: pointer; }
+
+  /* aparece ao rolar */
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .up, .up .shot img { transition: none; } .pill.live i { animation: none; } }
+
+  @media (max-width: 860px) {
+    .up.big { flex-direction: column; align-items: stretch; } .up.big .shot { flex: none; border-radius: 20px 20px 0 0; } .up.big .tx { padding: 20px 22px 24px; border-radius: 0 0 20px 20px; } .up.big h3 { font-size: 25px; }
+    .collage { height: 190px; } .stats div { min-width: 0; flex: 1; padding: 12px 10px; } .stats b { font-size: 26px; }
+  }
+  @media (max-width: 680px) {
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .more ul { grid-template-columns: 1fr; }
+    .hero { padding-block-start: 46px; } .hero .lead { font-size: 17px; }
+    .ver { padding-top: 40px; } .ver-h .num { font-size: 25px; }
+    .up h3 { font-size: 21px; }
+    .cta { margin-top: 56px; padding: 40px 18px; }
+  }
+</style>
+
+<style id="promo12css">
+/* Promoção de Natal (dez/2026) */
+#promo12{position:relative;z-index:50;overflow:hidden;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+ background:radial-gradient(520px 140px at 12% 0%,#7a0f1c 0%,transparent 70%),radial-gradient(520px 140px at 88% 100%,#0c4a2a 0%,transparent 70%),#12070a;
+ border-bottom:1px solid #f5c54244}
+#promo12 .luzes{position:absolute;left:0;right:0;bottom:0;height:7px;display:flex;justify-content:space-around;pointer-events:none}
+#promo12 .luzes i{width:6px;height:6px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 8px #ff4d5e;animation:xmLuz 1.6s infinite}
+#promo12 .luzes i:nth-child(3n+2){background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation-delay:.5s}
+#promo12 .luzes i:nth-child(3n){background:#ffd75e;box-shadow:0 0 8px #ffd75e;animation-delay:1s}
+@keyframes xmLuz{50%{opacity:.25;box-shadow:none}}
+#promo12 .in{position:relative;max-width:1180px;margin:0 auto;padding:7px 14px 10px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
+#promo12 .bf{font-weight:900;font-size:15px;letter-spacing:.05em;line-height:1;white-space:nowrap;color:#fff}
+#promo12 .bf em{font-style:normal;color:#ffd75e}
+#promo12 .bf small{display:none}
+#promo12 .off{display:flex;align-items:center;gap:7px}
+#promo12 .pct{background:linear-gradient(135deg,#e8283c,#a8101f);color:#fff;font-weight:900;font-size:12.5px;border-radius:6px;padding:2px 7px;border:1px solid #ff8a95}
+#promo12 .preco{font-size:12.5px;line-height:1.25;text-align:left}
+#promo12 .preco br{display:none}
+#promo12 .preco s{color:#b9a7aa}
+#promo12 .preco b{font-size:13.5px;color:#ffd75e}
+#promo12 .ate{font-size:12px;font-weight:700;color:#ffd75e;display:flex;flex-direction:row;gap:7px;align-items:center}
+#promo12 .ate .quando{color:#fff;white-space:nowrap}
+#promo12 .cd{display:inline-flex;gap:3px}
+#promo12 .cd span{background:#0c3b22;border:1px solid #3ddc8455;color:#eafff2;border-radius:5px;padding:0 4px;font-size:12px;font-variant-numeric:tabular-nums;font-weight:800;min-width:26px}
+#promo12 a.go{background:linear-gradient(135deg,#1fa35a,#0f7a3e);color:#fff;border:1px solid #6ee7a0;border-radius:99px;padding:4px 13px;font-size:12.5px;text-decoration:none;font-weight:900;white-space:nowrap}
+#promo12 a.go:hover{filter:brightness(1.1)}
+/* botões de compra no clima de Natal */
+[data-buy].bf-btn{position:relative;overflow:visible;background:linear-gradient(135deg,#ff5a6a 0%,#e3263a 45%,#b3121f 100%) !important;color:#fff !important;border:0 !important;box-shadow:0 10px 26px -10px #e3263acc,inset 0 1px 0 #fff6 !important}
+[data-buy].bf-btn:hover{filter:brightness(1.07)}
+[data-buy].bf-btn::after{content:attr(data-bf);position:absolute;top:-11px;right:-8px;background:#0f7a3e;color:#fff;border:1px solid #6ee7a0;font:900 11px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.04em;padding:4px 7px;border-radius:99px;box-shadow:0 4px 10px -4px #000}
+[data-buy].bf-btn .promo-old{color:#ffd0d5 !important;opacity:.8}
+.promo-old{text-decoration:line-through;font-weight:600;margin-right:5px}
+[data-buy].bf-btn .promo-new{color:#fff;font-weight:900}
+/* neve leve na página */
+#xmNeve{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#xmNeve i{position:absolute;top:-12px;color:#fff;opacity:.75;font-style:normal;animation:xmCai linear infinite;text-shadow:0 0 6px #fff8}
+@keyframes xmCai{to{transform:translate3d(var(--x,20px),105vh,0) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){#xmNeve,#promo12 .luzes i{display:none}}
+@media(max-width:700px){#xmNeve i{opacity:.35;text-shadow:none}}
+@media(max-width:700px){header [data-buy].bf-btn::after{display:none}#promo12 .in{gap:6px 10px;padding:6px 10px 10px}#promo12 .bf{font-size:13px}#promo12 .pct{font-size:11px}#promo12 .preco{display:none}#promo12 .ate .quando{display:none}#promo12 a.go{padding:3px 10px;font-size:12px}}
+</style>
+<div id="promo12" hidden><div class="in">
+ <div class="bf">🎄 PROMOÇÃO DE <em>NATAL</em><small id="bfSub"></small></div>
+ <div class="off"><span class="pct" id="bfPct">-30%</span><div class="preco">Kobi vitalício <br>de <s>R$ 89,90</s> por <b id="bfPreco">R$ 62,90</b></div></div>
+ <div class="ate"><span class="quando" id="bfQuando">⏰ Até o Natal</span><span class="cd" id="promo12cd"></span></div>
+ <a href="comprar.html" id="promo12go" class="go">🎁 Garantir no Natal</a>
+</div><div class="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<script>
+(function(){
+  var FASES = [{ate:'2026-12-25T23:59:00-03:00',mostra:'2026-12-25T23:59:00-03:00',cupom:'NATAL30',pct:30,preco:'62,90',sub:'SÓ ATÉ O NATAL',tag:'NATAL'}];
+  var CQ = (new URLSearchParams(location.search).get('cupom') || '').trim().toUpperCase();
+  if (/^SEGUIU(35)?$/.test(CQ)) FASES = [{ate:'2026-11-27T15:00:00-03:00',mostra:'2026-11-27T15:00:00-03:00',cupom:CQ,pct:44,preco:'50,00',sub:'PREÇO DE SEGUIDOR 🖤',tag:'SEGUIDOR',go:'🖤 Garantir meu preço de seguidor'}];
+  var el = document.getElementById('promo12');
+  var F = FASES.filter(function(f){ return Date.now() < Date.parse(f.ate); })[0];
+  if (!el || !F) { if (el) el.remove(); return; }
+  var FIM = Date.parse(F.ate), M = new Date(Date.parse(F.mostra));
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  var hoje = new Date(); var dia = new Date(M.getFullYear(), M.getMonth(), M.getDate()), h0 = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  var dd = Math.round((dia - h0) / 864e5), quando = dd === 0 ? 'hoje' : dd === 1 ? 'amanhã' : 'dia';
+  document.getElementById('bfQuando').textContent = '⏰ Termina ' + quando + ' ' + pad(M.getDate()) + '/' + pad(M.getMonth() + 1);
+  document.getElementById('bfPct').textContent = '-' + F.pct + '%';
+  document.getElementById('bfPreco').textContent = 'R$ ' + F.preco;
+  document.getElementById('bfSub').textContent = F.sub;
+  el.hidden = false;
+  if (F.go) { var g0 = document.getElementById('promo12go'); if (g0) g0.textContent = F.go; }
+  var go = document.getElementById('promo12go'); if (go) go.href = 'comprar.html' + location.search;
+  function tick(){
+    var s = Math.max(0, Math.floor((FIM - Date.now()) / 1000));
+    if (!s) { location.reload(); return; }
+    var d = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    document.getElementById('promo12cd').innerHTML = (d ? '<span>' + d + 'd</span>' : '') + '<span>' + pad(hh) + 'h</span><span>' + pad(m) + 'm</span><span>' + pad(ss) + 's</span>';
+  }
+  tick(); setInterval(tick, 1000);
+  function botoes(){
+    [].forEach.call(document.querySelectorAll('[data-buy]'), function(b){
+      if (b.classList.contains('bf-btn')) return;
+      b.classList.add('bf-btn'); b.setAttribute('data-bf', '-' + F.pct + '% ' + (F.tag || 'NATAL'));
+      b.innerHTML = b.innerHTML.replace(/R\$ ?89,90/, '<span class="promo-old">R$ 89,90</span><span class="promo-new">R$ ' + F.preco + '</span>');
+    });
+  }
+  function neve(){
+    if (F.tag !== 'NATAL' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var n = document.createElement('div'); n.id = 'xmNeve'; n.setAttribute('aria-hidden', 'true');
+    var cel = innerWidth < 700, q = cel ? 6 : 26, h = '';
+    for (var i = 0; i < q; i++) {
+      var sz = (cel ? 6 + Math.random() * 5 : 8 + Math.random() * 10).toFixed(0), dur = (9 + Math.random() * 10).toFixed(1), del = (-Math.random() * 18).toFixed(1);
+      h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + sz + 'px;animation-duration:' + dur + 's;animation-delay:' + del + 's;--x:' + ((Math.random() * 80) - 40).toFixed(0) + 'px">❄</i>';
+    }
+    n.innerHTML = h; document.body.appendChild(n);
+  }
+  function pronto(){ botoes(); neve(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pronto); else pronto();
+})();
+</script>
+<style id="nupd-b">.nav nav a.nupd{position:relative;display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 8px;border-radius:99px;color:#0D0E1A!important;font-weight:800;font-size:13.5px;line-height:1.5;background:linear-gradient(90deg,#9BF35A,#5AD8FF,#9BF35A);background-size:200% 100%;animation:nupdB 4s linear infinite;box-shadow:0 0 10px rgba(155,243,90,.3)}.nav nav a.nupd::before{content:"✨"}.nav nav a.nupd::after{content:"NOVO"!important;position:absolute;top:-8px;right:-10px;width:auto!important;height:auto!important;margin:0!important;padding:1px 5px;border-radius:6px;background:#FF7AC8!important;color:#fff;font:800 8.5px/1.4 system-ui;letter-spacing:.04em;box-shadow:none!important}.nav .btn{white-space:nowrap;flex:none}.nav nav{align-items:center;margin-left:auto!important;margin-right:auto!important;padding-inline:24px}.nav nav a.nvid,.nvid-m{display:none!important}.nav [data-buy].bf-btn{padding:13px 26px 9px}@keyframes nupdB{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.nav nav a.nupd{animation:none}}</style><header class="nav"><div class="wrap">
+  <a class="brand" href="./"><span class="logoK"><svg width="34" height="27" viewBox="-2 -1.5 44 40" aria-hidden="true"><rect x="4" y="6" width="32" height="25" rx="8" fill="#FFFFFF"/><g transform="translate(1.73 -0.39)"><rect x="12.9" y="14.2" width="4.2" height="7.6" rx="2.1" fill="#0B0C10"/><rect x="22.9" y="14.2" width="4.2" height="7.6" rx="2.1" fill="#0B0C10"/></g></svg></span>Kobi</a>
+  <nav><a href="./#demo">Demonstração</a><a href="./#funcoes">Funções</a><a href="./#jarvis">J.A.R.V.I.S.</a><a href="./#instalar">Instalar</a><a href="./#depoimentos">Clientes</a><a href="./#preco">Preço</a><a href="./#duvidas">Dúvidas</a><a href="suporte/">Suporte</a><a href="atualizacoes.html" class="nupd on" aria-current="page">Atualizações</a></nav>
+  <a class="btn btn-primary" href="comprar.html" id="buyTop" data-buy>Comprar</a>
+</div></header>
+
+<main>
+  <section class="wrap hero">
+    <div class="eyebrow">novidades do Kobi</div>
+    <h1>Tudo que chegou <em>no Kobi</em></h1>
+    <p class="lead">O Kobi não para de ganhar coisa nova. Veja o que entrou em cada versão, do mais novo para o mais antigo.</p>
+    <div class="badges"><span class="pill live"><i></i>Versão atual: 4.9.33</span><span class="pill">🔄 Atualiza sozinho</span><span class="pill">🎁 Atualizações grátis</span></div>
+    <div class="stats"><div><b data-n="6">6</b><span>versões em 8 dias</span></div><div><b data-n="40">40+</b><span>novidades</span></div><div><b>R$ 0</b><span>para atualizar</span></div></div>
+    <div class="collage" aria-hidden="true"><img src="atualizacoes/ia-claude.jpg" alt=""><img src="atualizacoes/wa-voz.jpg" alt=""><img src="atualizacoes/jogos.jpg" alt=""></div>
+  </section>
+
+  <div class="vers" id="vers"><div class="wrap">
+    <a href="#v4933" class="on">4.9.33</a><a href="#v4932">4.9.32</a><a href="#v4931">4.9.31</a><a href="#v4930">4.9.30</a><a href="#v4929">4.9.29</a><a href="#v4928">4.9.28</a><a href="#v4925">4.9.25</a><a href="#v4924">4.9.24</a><a href="#v4923">4.9.23</a><a href="#v4910">4.9.10</a><a href="#v490">4.9.0</a><a href="#antes">Mais</a>
+  </div></div>
+
+  <div class="wrap">
+
+  <!-- 4.9.33 -->
+  <section class="ver" id="v4933">
+    <div class="ver-h"><span class="num">Versão 4.9.33</span><span class="date">13 dez 2026</span><span class="new">mais nova</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/wa-voz.jpg" alt="O Kobi mostrando três contatos com o nome Ana e perguntando 'Posso mandar?'" width="1200" height="675"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Windows</span></div>
+          <h3>Manda WhatsApp só falando</h3>
+          <p>Fale com quem quer falar e o que dizer. Se tiver mais de uma pessoa com o nome, ele mostra a lista com foto e você escolhe falando: <b>“a segunda”</b>. Antes de enviar, ele sempre pergunta <b>“Posso mandar?”</b>.</p>
+          <span class="say">“Ei Kobi, pergunta pra Maria se ela vem hoje”</span></div>
+      </article>
+      <article class="up rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/lembrete.jpg" alt="Lembrete aparecendo no topo da tela com os botões Ok e +5 min" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Lembretes</span></div>
+          <h3>Lembrete que não deixa esquecer</h3>
+          <p>Na hora certa ele aparece no topo da tela e apita até você apertar <b>Ok</b> (ou +5 min). Entende “meio-dia”, “três e meia” e tem o botão 🚨 para marcar como urgente.</p></div>
+      </article>
+      <article class="up rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/bomdia.jpg" alt="Cartões do Bom dia: agenda, mercado e painel do dia" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Rotinas</span></div>
+          <h3>Bom dia com 8 funções novas</h3>
+          <p>Agenda do dia, e-mails novos, dólar e Bitcoin, diagnóstico do PC, contagem de dias, hábitos, frase do dia e um painel final. É só ligar em <b>Rotinas</b>.</p></div>
+      </article>
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/musica.jpg" alt="Kobi tocando a playlist Minhas curtidas" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Música</span></div>
+          <h3>Sua música pela voz</h3>
+          <p>Peça <b>“toca minhas curtidas”</b> ou <b>“toca a playlist Treino”</b>. A música fica baixinha enquanto ele fala, pausa enquanto ele te ouve, e ele te escuta bem até com som alto.</p>
+          <span class="say">“Toca a playlist Treino”</span></div>
+      </article>
+    </div>
+    <div class="more rv"><h4>E mais nesta versão</h4><ul>
+      <li><b>WhatsApp</b> para várias pessoas de uma vez ou para você mesmo (“manda pra mim”).</li>
+      <li><b>Notificações</b> numa faixa embaixo do cartão, sem bagunçar a tela.</li>
+      <li>Escolha o <b>nome do assistente</b> já nas boas-vindas.</li>
+      <li>Várias respostas saem <b>na hora</b>, sem esperar a voz carregar.</li>
+      <li><b>Correção</b>: WhatsApp que não conectava em alguns PCs.</li>
+    </ul></div>
+  </section>
+
+  <!-- 4.9.32 -->
+  <section class="ver" id="v4932">
+    <div class="ver-h"><span class="num">Versão 4.9.32</span><span class="date">12 dez 2026</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/torneio.jpg" alt="Torneio da semana com contagem regressiva e Top 10" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Jogos do Kobi</span></div>
+          <h3>Torneios valendo prêmio</h3>
+          <p>Nova aba <b>Torneios</b> nos Jogos do Kobi: prêmio, contagem regressiva até o fim, <b>inscrição grátis</b> e o Top 10. No fim da partida você já vê a sua posição.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4.9.31 -->
+  <section class="ver" id="v4931">
+    <div class="ver-h"><span class="num">Versão 4.9.31</span><span class="date">12 dez 2026</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/wa-app.jpg" alt="Aba do WhatsApp dentro do Kobi com conversa e resposta sugerida" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Windows</span></div>
+          <h3>WhatsApp dentro do Kobi</h3>
+          <p>Suas conversas numa aba do Kobi, com <b>resposta sugerida pela IA</b> e mensagem de voz virando texto. Responda sem abrir o celular.</p></div>
+      </article>
+      <article class="up rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/jogos.jpg" alt="Jogos Fuga do Kobi e Kobi Voador" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Jogos</span></div>
+          <h3>Jogos do Kobi com ranking online</h3>
+          <p><b>Fuga do Kobi</b> (ele vira um monstro e quer te pegar) e <b>Kobi Voador</b>. Recorde em segundos, ranking da semana e geral, com a roupinha de cada jogador.</p></div>
+      </article>
+      <article class="up rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/lojinha.jpg" alt="Lojinha do Kobi com roupas, coroa e caixa surpresa" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Para todos</span></div>
+          <h3>Lojinha do Kobi aberta</h3>
+          <p>Roupas, chapéus, peles e <b>caixa surpresa</b> que gira na hora. Ganhe moedas jogando ou compre por Pix ou cartão. O que você compra cai direto no seu Kobi.</p></div>
+      </article>
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/alarme.jpg" alt="Alarme de prioridade máxima: Tomar o remédio" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Lembretes</span></div>
+          <h3>Alarme de prioridade máxima</h3>
+          <p>Para o que não pode esquecer de jeito nenhum: o alarme <b>apita sem parar até você clicar</b> e pode cobrir a tela inteira.</p></div>
+      </article>
+    </div>
+    <div class="more rv"><h4>E mais nesta versão</h4><ul>
+      <li><b>Meu Kobi</b> com sub-abas Visual, Inventário e Jeito de ser.</li>
+      <li><b>Microfone</b>: se o escolhido estiver mudo, ele passa sozinho para um que funciona.</li>
+      <li>Ligar o Relógio no Entalho não desliga mais o Timer e a Música.</li>
+    </ul></div>
+  </section>
+
+  <!-- 4.9.30 -->
+  <section class="ver" id="v4930">
+    <div class="ver-h"><span class="num">Versão 4.9.30</span><span class="date">10 dez 2026</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/frases.jpg" alt="Frase personalizada: a palavra abacate e a resposta do Kobi" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Funções</span></div>
+          <h3>Frases do seu jeito</h3>
+          <p>Escolha uma palavra, como <b>“abacate”</b>, e a frase que o Kobi responde. Pode digitar ou gravar com a sua voz. Ele responde <b>na hora</b>, sem esperar a IA.</p></div>
+      </article>
+      <article class="up rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/entalho.jpg" alt="Opções do entalho: rosto, animação de entrada e som de chamado" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Meu Kobi</span></div>
+          <h3>Entalho com a sua cara</h3>
+          <p>Rosto novo <b>Minimalista</b>, animações de quando ele desce para ouvir e sons de chamado (Sino, Cristal e outros), com prévia ao vivo.</p></div>
+      </article>
+      <article class="up rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/voz.jpg" alt="Cartão da voz Antonio com o botão Ouvir" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Grátis</span><span>Windows e Mac</span></div>
+          <h3>Voz nova Antonio, grátis</h3>
+          <p>Uma voz grave no estilo J.A.R.V.I.S., de graça para todo mundo. Precisa de internet.</p></div>
+      </article>
+    </div>
+    <div class="more rv"><h4>E mais nesta versão</h4><ul>
+      <li><b>Música na ilha</b>: animação ao trocar de música e “próxima” ou “pausa” pela voz sem a ilha sumir.</li>
+      <li>Entende melhor <b>“dá play”, “pausa”, “passa”</b>.</li>
+      <li><b>Ensinar › Gravar voz</b>: fale o pedido 3 vezes e ele aprende o seu jeito de falar.</li>
+    </ul></div>
+  </section>
+
+  <!-- 4.9.29 -->
+  <section class="ver" id="v4929">
+    <div class="ver-h"><span class="num">Versão 4.9.29</span><span class="date">08 dez 2026</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/otimizar.jpg" alt="Otimizar PC com a opção Otimização Profunda" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Windows</span></div>
+          <h3>Otimização Profunda</h3>
+          <p>Em <b>Otimizar PC</b>: apaga arquivos inúteis, tira propagandas e rastreamento e deixa os serviços do Windows mais leves. Antes, ele cria um <b>ponto de restauração</b>.</p></div>
+      </article>
+    </div>
+    <div class="more rv"><h4>E mais nesta versão</h4><ul>
+      <li>Tela de escolha nova, em cartões, que cabe em telas pequenas.</li>
+      <li>O quadro do <b>Clima</b> aparece com a janela de qualquer tamanho.</li>
+    </ul></div>
+  </section>
+
+  <!-- 4.9.28 -->
+  <section class="ver" id="v4928">
+    <div class="ver-h"><span class="num">Versão 4.9.28</span><span class="date">06 dez 2026</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/jarvis.jpg" alt="Modo J.A.R.V.I.S. com orbe azul e painéis do PC, agenda e clima" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Voz do J.A.R.V.I.S.</span></div>
+          <h3>Modo J.A.R.V.I.S.</h3>
+          <p>Tela cheia com um <b>orbe 3D que reage à sua voz</b>, painéis do PC e da agenda, bom dia com clima, notícias e cotações. Converse falando ou digitando. Para quem tem a voz do J.A.R.V.I.S.</p>
+          <span class="say">“Ativa o modo Jarvis”</span></div>
+      </article>
+      <article class="up rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/atalhos.jpg" alt="Frase de voz virando atalho de teclado e volume por programa" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Windows</span></div>
+          <h3>Sua voz vira atalho</h3>
+          <p>Fale uma frase e o Kobi aperta o atalho que você quiser (câmera, OBS, jogos). E controle o <b>volume de cada programa</b>: “abaixa o som do Chrome”.</p></div>
+      </article>
+    </div>
+    <div class="more rv"><h4>E mais nesta versão</h4><ul>
+      <li>Play, pausa e próxima no <b>YouTube</b> aberto no navegador.</li>
+      <li>A capa do Spotify sempre certa.</li>
+      <li>Chamar o assistente pelo nome ficou mais fácil, até no meio da frase.</li>
+      <li>“Volume da música” mexe só no que está tocando.</li>
+    </ul></div>
+  </section>
+
+  <!-- 4.9.25 -->
+  <section class="ver" id="v4925">
+    <div class="ver-h"><span class="num">Versão 4.9.25</span><span class="date">27 nov 2026</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/instagram.jpg" alt="Reels sendo arrastado para o entalho e virando MP4" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Instagram</span></div>
+          <h3>Baixe vídeos do Instagram</h3>
+          <p>Arraste um <b>Reels</b> ou post para o entalho e ele vira <b>MP4 na gaveta</b> (ou só a música). Copiou um link do YouTube ou do Instagram? Ele pergunta se quer baixar.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4.9.24 -->
+  <section class="ver" id="v4924">
+    <div class="ver-h"><span class="num">Versão 4.9.24</span><span class="date">27 nov 2026</span></div>
+    <div class="grid">
+      <article class="up rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/promax.jpg" alt="Otimização Pro Max com passos e antes e depois" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Windows</span></div>
+          <h3>🔥 Otimização Pro Max</h3>
+          <p>Windows no modo máximo para jogos: Desempenho máximo, Modo de jogo e menos coisa rodando. Mostra <b>antes → depois</b> e desfaz com um clique.</p></div>
+      </article>
+      <article class="up rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/cor.jpg" alt="Entalho preto, entalho branco e entalho no canto da tela" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Entalho</span></div>
+          <h3>Entalho branco e no canto</h3>
+          <p>Escolha o entalho <b>preto ou branco</b>, ou coloque o Kobi <b>no canto da tela</b>, escondidinho até você encostar o mouse.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4.9.23 -->
+  <section class="ver" id="v4923">
+    <div class="ver-h"><span class="num">Versão 4.9.23</span><span class="date">22 nov 2026</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/placar.jpg" alt="Placar de futebol ao vivo respondido pelo Kobi" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Mais rápido</span></div>
+          <h3>Resposta em 2 segundos e placar na hora</h3>
+          <p>O Kobi ficou <b>muito mais rápido</b>: responde em 2 a 3 segundos, curto e direto. E sabe o <b>placar do jogo</b> na hora.</p>
+          <span class="say">“Qual o resultado do jogo do Flamengo?”</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4.9.10 -->
+  <section class="ver" id="v4910">
+    <div class="ver-h"><span class="num">Versão 4.9.10</span><span class="date">17 nov 2026</span><span class="new">inteligência artificial</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/ia-claude.jpg" alt="Claude Code trabalhando pelo entalho do Kobi, com o código aparecendo ao vivo" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Claude Code · Codex · Gemini</span></div>
+          <h3>Claude Code por voz</h3>
+          <p>O Kobi acha o <b>Claude Code</b>, o <b>Codex</b> e o <b>Gemini CLI</b> do seu PC e você conversa com eles falando. Ele trabalha escondido, mostra o código sendo feito no entalho e <b>avisa quando termina</b>. Usa a sua própria conta.</p>
+          <span class="say">“Ei Kobi, usa o Claude Code”</span></div>
+      </article>
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/ia-mcp.jpg" alt="Kobi ligado a Zapier, GitHub, Notion, casa inteligente e arquivos" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Conexões MCP</span></div>
+          <h3>Ligue o Kobi em tudo</h3>
+          <p>Conexões no mesmo padrão do Claude (MCP): <b>Zapier</b> (mais de 8.000 apps), <b>GitHub</b>, <b>Notion</b>, <b>Home Assistant</b> e seus arquivos. A IA passa a usar tudo isso por voz.</p></div>
+      </article>
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/ia-memoria.jpg" alt="Mapa de memórias do Kobi ligando trabalho, música, família e rotina" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">Novo</span><span>Memória</span></div>
+          <h3>Ele lembra de você</h3>
+          <p>O Kobi guarda <b>sozinho</b> o que é importante e mostra tudo num <b>mapa de memórias</b>. Pergunte “eu trabalho com o quê?” e ele procura nas lembranças e responde.</p>
+          <span class="say">“Lembra que eu gosto de café sem açúcar”</span></div>
+      </article>
+    </div>
+    <div class="more rv"><h4>E mais nesta versão</h4><ul>
+      <li><b>A IA faz por você</b>: manda e-mail, cria lembrete e tarefa. Você só confirma com “sim”.</li>
+      <li><b>Aba Inteligência Artificial</b>: mostra as IAs de programação que você tem no PC.</li>
+      <li><b>Resumo do dia</b> do seu jeito: saudação, tarefas, agenda, clima, e-mails e notícias.</li>
+    </ul></div>
+  </section>
+
+  <!-- 4.9.0 -->
+  <section class="ver" id="v490">
+    <div class="ver-h"><span class="num">Versão 4.9.0</span><span class="date">16 nov 2026</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/ia-cerebro.jpg" alt="Escolha do cérebro: Claude, ChatGPT, Gemini, Groq ou IA do PC" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span class="n">IA grátis</span><span>Cérebro</span></div>
+          <h3>Escolha o cérebro: até Claude Opus 5.5</h3>
+          <p>Use <b>Claude</b> (Opus 5.5 e Sonnet 5.5), <b>ChatGPT</b>, <b>Gemini</b>, <b>Groq</b> ou a IA do seu PC. Tem opção grátis, e agora, se uma IA grátis lotar, ele <b>troca sozinho</b> para outra.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- também no Kobi -->
+  <section class="ver" id="antes">
+    <div class="ver-h"><span class="num">Também no Kobi</span></div>
+    <div class="grid">
+      <article class="up big rv">
+        <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/rotinas.jpg" alt="Rotina Modo trabalho abrindo programas e organizando janelas" width="1200" height="675" loading="lazy"></button>
+        <div class="tx"><div class="tags"><span>Aba Rotinas</span></div>
+          <h3>Rotinas, janelas e resumo do dia</h3>
+          <p>Uma frase abre seus programas, <b>arruma as janelas</b>, minimiza o resto e lê o <b>resumo do dia</b>. Crie as suas na aba Rotinas.</p>
+          <span class="say">“Modo trabalho”</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta rv">
+    <h2>Pague uma vez, <em>ganhe tudo isso</em> e o que vier</h2>
+    <p>Quem tem o Kobi recebe todas as atualizações de graça. Ele se atualiza sozinho.</p>
+    <div class="ctas"><a class="btn btn-primary" href="comprar.html" id="buyEnd">Quero o Kobi</a><a class="btn btn-ghost" href="./#demo">▶ Ver o Kobi em ação</a></div>
+  </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>Kobi · o assistente no topo da sua tela</span><span><a href="./">Início</a> · <a href="suporte/">Suporte</a> · <a href="termos.html">Termos</a> · <a href="seguranca.html">Segurança</a></span></div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem da atualização"><img alt=""><button type="button" aria-label="Fechar">✕</button></div>
+
+<script>
+(function () {
+  // leva a origem da visita (utm) junto para a página de compra
+  if (location.search) document.querySelectorAll('a[href="comprar.html"]').forEach(function (a) { a.href = 'comprar.html' + location.search; });
+
+  // aparecer ao rolar
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+
+  // versão ativa no filtro
+  var links = [].slice.call(document.querySelectorAll('#vers a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function marca() {
+    var y = window.scrollY + 160, at = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) at = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === at); });
+    var on = links[at]; if (on) on.parentNode.scrollTo({ left: on.offsetLeft - 22, behavior: 'smooth' });
+  }
+  var t; window.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(marca, 60); }, { passive: true });
+
+  // imagem grande
+  var lb = document.getElementById('lb'), li = lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(function (b) {
+    b.addEventListener('click', function () { var im = b.querySelector('img'); li.src = im.src; li.alt = im.alt; lb.hidden = false; lb.querySelector('button').focus(); });
+  });
+  function fecha() { lb.hidden = true; }
+  lb.addEventListener('click', function (e) { if (e.target !== li) fecha(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(); });
+})();
+</script>
+</html>

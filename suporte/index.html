@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0f">
+<title>Fale com o Kobi · Atendimento</title>
+<style>
+@font-face{font-family:Inter;src:url(https://kobi-licencas.hiagorzandonadi.workers.dev/mapa/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--acc:#9BF35A;--ink:#0a0b0f;--bg:#0a0b0f;--card:#14161c;--card2:#1a1d25;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);--fg:#fff;--fg2:rgba(255,255,255,.68);--fg3:rgba(255,255,255,.4);--red:#FF6B6B;--blue:#7db4ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font:15px/1.5 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--fg);background:radial-gradient(900px 520px at 10% -10%,rgba(155,243,90,.18),transparent 60%),radial-gradient(800px 520px at 110% 0%,rgba(125,180,255,.13),transparent 60%),linear-gradient(180deg,#0f1117 0%,#0a0b0f 60%) fixed;background-color:var(--bg)}
+a{color:var(--acc);text-decoration:none}
+button{font:inherit;border:0;cursor:pointer;color:var(--fg);background:var(--card2);border-radius:12px;padding:10px 16px;transition:transform .12s,background-color .18s,box-shadow .2s,opacity .18s;touch-action:manipulation}
+button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}
+.p{background:var(--acc);color:var(--ink);font-weight:800;box-shadow:0 8px 26px rgba(155,243,90,.3)}.p:hover{box-shadow:0 10px 34px rgba(155,243,90,.45)}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line2);background:rgba(0,0,0,.35);color:var(--fg);outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(155,243,90,.12)}textarea{resize:none}
+::placeholder{color:var(--fg3)}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 40px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:-.01em;color:var(--fg)}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 0 0 4px rgba(155,243,90,.12),0 8px 26px rgba(155,243,90,.35);flex:none}
+.on{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--fg2);padding:7px 13px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.on i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero{padding:18px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.05;letter-spacing:-.035em;margin:12px 0 12px;font-weight:900}
+h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--fg2);font-size:16.5px;max-width:560px;margin:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.pill{font-size:13px;color:var(--fg2);padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.opts{display:grid;gap:12px;margin:26px 0 0}
+.opt{display:flex;gap:15px;align-items:center;text-align:left;width:100%;padding:18px;border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.opt:hover{border-color:rgba(155,243,90,.55);box-shadow:0 0 0 4px rgba(155,243,90,.08),0 14px 40px rgba(0,0,0,.35)}
+.opt .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:none;background:rgba(155,243,90,.12)}
+.opt.b .ic{background:rgba(125,180,255,.14)}.opt.c .ic{background:rgba(255,255,255,.07)}
+.opt b{display:block;font-size:17px;letter-spacing:-.01em}.opt small{display:block;color:var(--fg2);font-size:13.5px;margin-top:2px}
+.opt .ar{margin-left:auto;color:var(--fg3);font-size:22px}
+.meus{margin-top:26px}.meus h3{font-size:14px;color:var(--fg2);font-weight:700;margin:0 0 8px}
+.tk{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin-top:8px;cursor:pointer}
+.tk:hover{border-color:var(--line2)}.tk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot{color:var(--fg3);font-size:12.5px;text-align:center;margin-top:30px}
+/* PC */
+.lay{display:block}.side{display:none}
+@media (min-width:980px){.lay{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.side{display:grid;gap:12px;position:sticky;top:18px}
+.sc{display:block;padding:18px;border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);color:var(--fg)}
+.sc h2{font-size:26px;line-height:1.1;letter-spacing:-.03em;margin:10px 0 8px;font-weight:900}.sc h2 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc p{margin:0;color:var(--fg2);font-size:14px}.sc h4{margin:0 0 8px;font-size:14px;color:var(--fg2)}.sc ol{margin:0;padding-left:20px;font-size:14px;line-height:1.9}
+.sc .pills{margin:0}.sc .tip{margin-top:10px;font-size:13px}
+.go{background:linear-gradient(135deg,rgba(155,243,90,.18),rgba(125,180,255,.1));border-color:rgba(155,243,90,.45)}.go:hover{box-shadow:0 0 0 4px rgba(155,243,90,.1)}.go small{display:block;color:var(--fg2);margin-top:2px}
+.lay .chat{height:calc(100vh - 100px)}
+.home{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;min-height:calc(100vh - 150px)}.home .hero{padding:0}.home .opts{margin:0}
+.bx{max-width:70%}.opt{padding:22px}}
+.drop{outline:3px dashed var(--acc);outline-offset:-8px}
+/* chat */
+.chat{display:flex;flex-direction:column;height:calc(100dvh - 92px);min-height:480px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,rgba(26,29,37,.92),rgba(20,22,28,.95));border:1px solid var(--line2);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 1px rgba(155,243,90,.05)}
+.ch{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.18)}
+.ch .bk{padding:8px 11px;background:transparent;font-size:18px;color:var(--fg2)}
+.ch .who b{display:block;font-size:15.5px}.ch .who small{color:var(--acc);font-size:12.5px;font-weight:600}
+.ch .lk{margin-left:auto;font-size:12.5px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);color:var(--fg2);white-space:nowrap;flex:none}
+.ch .who{min-width:0}.ch .who small{white-space:nowrap}
+.msgs{flex:1;overflow-y:auto;padding:18px 14px 8px;scroll-behavior:smooth}
+.day{text-align:center;color:var(--fg3);font-size:12px;margin:6px 0 12px}
+.bb{display:flex;margin:6px 0;gap:8px;align-items:flex-end}.bb.me{justify-content:flex-end}
+.av{width:28px;height:28px;border-radius:9px;background:var(--acc);color:var(--ink);font-weight:900;font-size:13px;display:grid;place-items:center;flex:none}
+.bx{max-width:80%;padding:10px 13px;border-radius:18px 18px 18px 6px;background:var(--card2);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;animation:in .25s ease}
+.me .bx{border-radius:18px 18px 6px 18px;background:linear-gradient(135deg,#9BF35A,#7fe23f);color:var(--ink);border:0;font-weight:500}
+.bx small{display:block;font-size:11px;opacity:.6;margin-top:3px;text-align:right}
+.bx img{display:block;max-width:100%;max-height:300px;border-radius:12px;cursor:zoom-in}
+.bx audio{display:block;width:250px;max-width:100%;height:40px}
+.bx .fl{display:flex;align-items:center;gap:8px;font-weight:700;color:inherit}
+.bx.ph{padding:5px}.bx.ph small{padding:0 6px 3px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.sys{margin:12px auto;max-width:92%;text-align:center;font-size:13.5px;color:var(--fg2);padding:10px 14px;border-radius:14px;background:rgba(155,243,90,.07);border:1px dashed rgba(155,243,90,.3)}
+.fila{background:linear-gradient(135deg,rgba(155,243,90,.16),rgba(125,180,255,.1));border:1px solid rgba(155,243,90,.45);border-style:solid;color:var(--fg);padding:16px}
+.fila .fn{font-size:34px;font-weight:900;line-height:1;color:var(--acc);margin-bottom:6px;text-shadow:0 0 24px rgba(155,243,90,.5)}
+.fila .fb{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin:10px auto 0;max-width:220px;overflow:hidden}.fila .fb i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .6s}
+.cta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px 36px}.cta a{font-size:13.5px;font-weight:700;padding:9px 13px;border-radius:12px;border:1px solid rgba(155,243,90,.4);background:rgba(155,243,90,.08)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 8px}.chips button{font-size:13px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--fg2)}
+.form{padding:4px 14px 10px;display:grid;gap:8px}.form .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.form .row{grid-template-columns:1fr}}
+.pend{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px}.pend div{position:relative;font-size:12.5px;padding:6px 26px 6px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line2);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pend img{width:44px;height:44px;object-fit:cover;border-radius:8px;display:block}.pend div.im{padding:3px 24px 3px 3px}
+.pend b{position:absolute;right:6px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--fg3)}
+.bar{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(0,0,0,.2)}
+.bar textarea{min-height:46px;max-height:140px;padding:12px 14px;border-radius:16px}
+.ib{width:46px;height:46px;padding:0;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:none;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+.ib.p{border:0}.ib.rec{background:var(--red);color:#fff;border:0;animation:pulse 1s infinite}
+.recbar{display:none;align-items:center;gap:10px;flex:1;height:46px;padding:0 14px;border-radius:16px;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.4);color:#ffd0d0;font-weight:700}
+.recbar i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1s infinite}
+.recbar button{margin-left:auto;padding:6px 10px;font-size:13px;background:transparent;color:#ffd0d0}
+.err{color:var(--red);font-size:13px;padding:0 14px 6px;min-height:0}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;z-index:9;cursor:zoom-out}.zoom img{max-width:94vw;max-height:92vh;border-radius:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:800;padding:10px 16px;border-radius:12px;z-index:10}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<input type="file" id="file" multiple accept="image/*,audio/*,video/mp4,video/quicktime,application/pdf,.pdf,.txt,.zip" hidden>
+<script>
+var API=window.KOBI_API!=null?window.KOBI_API:(/(^|\.)kobiia\.com\.br$/.test(location.hostname)?'https://kobi-licencas.hiagorzandonadi.workers.dev':'');
+var app=document.getElementById('app'),KEY='kobiChamados',meus=[],timer=null,pend=[],cur=null,ultN=-1;
+try{meus=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){meus=[]}
+var ASS={comprar:{ic:'🛒',t:'Quero comprar o Kobi',s:'Tire suas dúvidas antes de comprar: preço, como funciona, Windows ou Mac…',bot:'Que bom te ver por aqui! 💚 Me conta: o que você quer saber sobre o Kobi?',chips:['Quanto custa?','Funciona no Mac?','O que o Kobi faz?','Como recebo depois de pagar?']},
+cliente:{ic:'🛠️',t:'Já sou cliente',s:'Problema na ativação, no app, na voz, nas integrações… a gente resolve.',bot:'Bora resolver! Me conta o que está acontecendo. Se puder, mande um print ou grave um áudio 🎤',chips:['Não consigo ativar','O microfone não funciona','Não acho minha chave','Dúvida de uma função']},
+outro:{ic:'💬',t:'Outro assunto',s:'Parceria, sugestão ou qualquer outra coisa.',bot:'Fala com a gente! Escreve aí o que você precisa 👇',chips:['Quero ser parceiro','Sugestão']}};
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(meus.slice(0,10)))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function hora(t){return new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function dia(t){var d=new Date(t),h=new Date();if(d.toDateString()===h.toDateString())return'Hoje';h.setDate(h.getDate()-1);if(d.toDateString()===h.toDateString())return'Ontem';return d.toLocaleDateString('pt-BR')}
+function post(u,b){return fetch(API+u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function lerHash(){var m=/t=(w[0-9a-f]{12})\.([0-9a-f]{32})/.exec(location.hash);return m?{id:m[1],tok:m[2]}:null}
+function nav(){return'<nav><a class="brand" href="https://kobiia.com.br" target="_blank" rel="noopener"><div class="logo">K</div>Kobi</a><span class="on"><i></i>Equipe online</span></nav>'}
+
+/* 1) escolher o assunto */
+function inicio(){
+  pararTimer();cur=null;pend=[];
+  var h=nav()+'<div class="home"><div class="hero"><span class="eyebrow">● Atendimento oficial</span><h1>Fale com a gente.<br><span>A equipe Kobi responde.</span></h1>'+
+    '<p class="lead">Dúvida antes de comprar, ajuda com o app ou qualquer outro assunto. Pode mandar texto, print, arquivo ou áudio.</p>'+
+    '<div class="pills"><span class="pill">📷 Fotos e prints</span><span class="pill">🎤 Áudio</span><span class="pill">📎 Arquivos</span><span class="pill">🔒 Conversa privada</span></div></div>'+
+    '<div class="opts">'+['comprar','cliente','outro'].map(function(k,i){var a=ASS[k];return'<button class="opt '+'abc'[i]+'" data-a="'+k+'"><span class="ic">'+a.ic+'</span><span><b>'+a.t+'</b><small>'+a.s+'</small></span><span class="ar">›</span></button>'}).join('')+'</div></div>';
+  if(meus.length)h+='<div class="meus"><h3>Suas conversas</h3>'+meus.map(function(c,i){return'<div class="tk" data-i="'+i+'"><span>💬 '+esc(c.ult||'Conversa')+'</span><a>Abrir →</a></div>'}).join('')+'</div>';
+  h+='<div class="foot">Kobi · kobiia.com.br</div>';
+  app.innerHTML=h;
+  [].forEach.call(app.querySelectorAll('[data-a]'),function(b){b.onclick=function(){novo(b.getAttribute('data-a'))}});
+  [].forEach.call(app.querySelectorAll('[data-i]'),function(r){r.onclick=function(){var c=meus[Number(r.getAttribute('data-i'))];location.hash='t='+c.id+'.'+c.tok}});
+}
+
+/* 2) nova conversa: mensagem + contato */
+function novo(k){
+  var a=ASS[k];pend=[];
+  app.innerHTML=nav()+'<div class="lay">'+aside(k)+'<div class="chat"><div class="ch"><button class="bk" id="bk">‹</button><div class="logo">K</div><div class="who"><b>Equipe Kobi</b><small>● online agora</small></div></div>'+
+    '<div class="msgs" id="msgs"><div class="day">'+a.ic+' '+esc(a.t)+'</div>'+bot(a.bot)+
+    (k==='comprar'?'<div class="cta"><a href="https://kobiia.com.br" target="_blank" rel="noopener">✨ Ver o que o Kobi faz</a></div>':'')+'</div>'+
+    '<div class="chips">'+a.chips.map(function(c){return'<button data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
+    '<div class="form"><div class="row"><input id="nm" autocomplete="name" maxlength="60" placeholder="Seu nome"><input id="em" type="email" autocomplete="email" maxlength="120" placeholder="Seu e-mail'+(k==='cliente'?' (o da compra)':'')+'"></div>'+
+    '<input id="wh" type="tel" autocomplete="tel" maxlength="20" placeholder="WhatsApp (opcional)"><input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>'+
+    '<div class="pend" id="pend"></div><div class="err" id="er"></div>'+barra('Sua mensagem…')+'</div></div>';
+  document.getElementById('bk').onclick=function(){location.hash='';inicio()};
+  [].forEach.call(app.querySelectorAll('[data-c]'),function(b){b.onclick=function(){var t=document.getElementById('tx');t.value=(t.value?t.value+' ':'')+b.getAttribute('data-c');t.focus();cresce(t)}});
+  ligarBarra(function(){
+    var er=document.getElementById('er'),em=document.getElementById('em').value.trim(),tx=document.getElementById('tx').value.trim();
+    if(!tx&&pend.length)tx=pend.length>1?'Enviei '+pend.length+' anexos':'Enviei um anexo';
+    if(!tx){er.textContent='Escreva sua mensagem.';return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Coloque seu e-mail para a gente conseguir te responder.';document.getElementById('em').focus();return}
+    if(tx.length<2){er.textContent='Escreva um pouco mais.';return}
+    er.textContent='';travar(true);
+    post('/suporte/abrir',{email:em,nome:document.getElementById('nm').value,whats:document.getElementById('wh').value,assunto:k,text:tx,hp:document.getElementById('hp').value}).then(function(j){
+      if(!j.ok){travar(false);er.textContent={wait:'Muitos envios seguidos. Espere uns minutos.',email:'E-mail inválido.',texto:'Escreva sua mensagem.'}[j.error]||'Não deu certo. Tente de novo.';return}
+      var t={id:j.id,tok:j.tok};meus.unshift({id:j.id,tok:j.tok,at:Date.now(),ult:tx.slice(0,60)});salvar();
+      var fila=pend.slice();pend=[];
+      enviarAnexos(t,fila,function(){history.replaceState(null,'','#t='+j.id+'.'+j.tok);conversa(t,true)});
+    }).catch(function(){travar(false);er.textContent='Sem conexão. Tente de novo.'});
+  });
+  setTimeout(function(){document.getElementById('nm').focus()},50);
+}
+function aside(k){var a=ASS[k];return'<aside class="side"><div class="sc"><span class="eyebrow">● Atendimento oficial</span><h2>Fale com a <span>equipe Kobi</span></h2><p>'+(a?a.ic+' '+esc(a.t):'Sua conversa com a gente fica salva aqui.')+'</p></div>'+
+  '<div class="sc"><h4>Como funciona</h4><ol><li>Você manda sua mensagem</li><li>A equipe responde <b>aqui mesmo</b></li><li>Volte quando quiser pelo link salvo</li></ol></div>'+
+  '<div class="sc"><h4>Pode mandar</h4><div class="pills"><span class="pill">📷 Prints</span><span class="pill">🎤 Áudio</span><span class="pill">📎 Arquivos</span></div><p class="tip">Dica: arraste um print para a conversa ou cole com <b>Ctrl+V</b>.</p></div>'+
+  '<a class="sc go" href="https://kobiia.com.br" target="_blank" rel="noopener"><b>✨ Conheça o Kobi</b><small>O assistente que fica no topo da sua tela</small></a></aside>'}
+function bot(t){return'<div class="bb"><div class="av">K</div><div class="bx">'+esc(t)+'</div></div>'}
+function barra(ph){return'<div class="bar" id="bar"><button class="ib" id="clip" title="Anexar foto ou arquivo">📎</button>'+
+  '<textarea id="tx" rows="1" maxlength="2000" placeholder="'+ph+'"></textarea><div class="recbar" id="recbar"><i></i><span id="rt">0:00</span> gravando…<button id="rc">Cancelar</button></div>'+
+  '<button class="ib" id="mic" title="Gravar áudio">🎤</button><button class="ib p" id="snd" title="Enviar">➤</button></div>'}
+function cresce(t){t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight+2)+'px'}
+function travar(s){['snd','clip','mic'].forEach(function(i){var b=document.getElementById(i);if(b)b.disabled=s})}
+
+/* barra de envio: texto, anexos e gravação */
+var rec=null,recT=null,recIni=0,recCancel=false;
+function ligarBarra(enviar){
+  var tx=document.getElementById('tx'),fi=document.getElementById('file');
+  tx.oninput=function(){cresce(tx)};
+  tx.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey&&innerWidth>700){e.preventDefault();enviar()}};
+  document.getElementById('snd').onclick=function(){if(rec){pararGravacao(false);return}enviar()};
+  document.getElementById('clip').onclick=function(){fi.value='';fi.click()};
+  fi.onchange=function(){[].forEach.call(fi.files,function(f){addPend(f)})};
+  document.getElementById('mic').onclick=function(){rec?pararGravacao(false):gravar()};
+  document.getElementById('rc').onclick=function(){pararGravacao(true)};
+  var ch=document.querySelector('.chat');if(ch){ch.ondragover=function(e){e.preventDefault();ch.classList.add('drop')};ch.ondragleave=function(e){if(e.target===ch)ch.classList.remove('drop')};ch.ondrop=function(e){e.preventDefault();ch.classList.remove('drop');[].forEach.call((e.dataTransfer||{}).files||[],function(f){addPend(f)})}}
+  tx.addEventListener('paste',function(e){var it=(e.clipboardData||{}).files;if(it&&it.length){[].forEach.call(it,function(f){addPend(f)});e.preventDefault()}});
+}
+function addPend(f){
+  var er=document.getElementById('er');
+  if(f.size>10*1024*1024&&!/^image\//.test(f.type)){if(er)er.textContent='"'+f.name+'" passa de 10 MB.';return}
+  if(pend.length>=6){if(er)er.textContent='Mande no máximo 6 anexos por vez.';return}
+  pend.push(f);desenhaPend();
+  if(cur)enviarPend();
+}
+function desenhaPend(){
+  var p=document.getElementById('pend');if(!p)return;
+  p.innerHTML=pend.map(function(f,i){var img=/^image\//.test(f.type);return'<div class="'+(img?'im':'')+'">'+(img?'<img src="'+URL.createObjectURL(f)+'">':(/^audio\//.test(f.type)?'🎤 Áudio':'📎 '+esc(f.name)))+'<b data-x="'+i+'">✕</b></div>'}).join('');
+  [].forEach.call(p.querySelectorAll('[data-x]'),function(b){b.onclick=function(){pend.splice(Number(b.getAttribute('data-x')),1);desenhaPend()}});
+}
+function gravar(){
+  var er=document.getElementById('er');
+  if(!navigator.mediaDevices||!window.MediaRecorder){er.textContent='Seu navegador não grava áudio. Tente pelo Chrome ou Safari atualizado.';return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+    var tipo=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].filter(function(t){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)})[0];
+    var pedacos=[];rec=new MediaRecorder(st,tipo?{mimeType:tipo}:undefined);recCancel=false;
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)pedacos.push(e.data)};
+    rec.onstop=function(){st.getTracks().forEach(function(t){t.stop()});var mt=(rec.mimeType||tipo||'audio/webm').split(';')[0];rec=null;modoRec(false);
+      if(recCancel||!pedacos.length)return;var b=new Blob(pedacos,{type:mt});var f;try{f=new File([b],'audio.'+(mt.indexOf('mp4')>=0?'m4a':mt.split('/')[1]),{type:mt})}catch(e){f=b;f.name='audio'}
+      addPend(f);if(!cur){toast('Áudio pronto! Toque em ➤ para enviar')}};
+    rec.start();recIni=Date.now();modoRec(true);
+    recT=setInterval(function(){var s=Math.floor((Date.now()-recIni)/1000);document.getElementById('rt').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);if(s>=180)pararGravacao(false)},250);
+  }).catch(function(){er.textContent='Não consegui usar o microfone. Libere o acesso ao microfone para este site.'});
+}
+function pararGravacao(cancel){recCancel=cancel;clearInterval(recT);if(rec&&rec.state!=='inactive')rec.stop()}
+function modoRec(on){var tx=document.getElementById('tx'),rb=document.getElementById('recbar'),m=document.getElementById('mic');if(!tx)return;tx.style.display=on?'none':'';rb.style.display=on?'flex':'none';m.className='ib'+(on?' rec':'');m.textContent=on?'■':'🎤';document.getElementById('clip').disabled=on}
+
+/* foto grande vira JPEG menor antes de subir */
+function prepara(f){
+  return new Promise(function(res){
+    if(!/^image\/(jpeg|png|webp|heic|heif)$/.test(f.type)||f.size<600*1024)return res(f);
+    var img=new Image(),u=URL.createObjectURL(f);
+    img.onload=function(){var M=1800,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);res(b&&b.size<f.size?new File([b],(f.name||'foto').replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.85)};
+    img.onerror=function(){res(f)};img.src=u;
+  });
+}
+function enviarAnexos(t,fila,fim,cada){
+  var i=0;
+  (function prox(){
+    if(i>=fila.length)return fim();
+    prepara(fila[i++]).then(function(f){
+      var tipo=(f.type||'application/octet-stream').split(';')[0];
+      return fetch(API+'/suporte/anexo?id='+t.id+'&tok='+t.tok+'&nome='+encodeURIComponent(f.name||'arquivo'),{method:'POST',headers:{'content-type':tipo},body:f}).then(function(r){return r.json()}).then(function(j){
+        if(j.ok){if(cada)cada(j)}else toast({tipo:'Esse tipo de arquivo não é aceito',grande:'Arquivo maior que 10 MB',wait:'Muitos anexos seguidos, espere um pouco'}[j.error]||'Um anexo não foi enviado');
+      });
+    }).catch(function(){toast('Um anexo não foi enviado')}).then(prox);
+  })();
+}
+
+/* 3) a conversa */
+function conversa(t,novaAgora){
+  pararTimer();cur=t;pend=[];ultN=-1;
+  app.innerHTML=nav()+'<div class="lay">'+aside()+'<div class="chat"><div class="ch"><button class="bk" id="bk">‹</button><div class="logo">K</div><div class="who"><b>Equipe Kobi</b><small>● online agora</small></div><button class="lk" id="lk">🔗 Salvar</button></div>'+
+    '<div class="msgs" id="msgs"><div class="day">Abrindo…</div></div><div class="pend" id="pend"></div><div class="err" id="er"></div>'+barra('Mensagem…')+'</div></div>';
+  document.getElementById('bk').onclick=function(){location.hash='';inicio()};
+  document.getElementById('lk').onclick=function(){var l=location.origin+'/suporte/#t='+t.id+'.'+t.tok;var ok=function(){toast('Link copiado! Guarde para voltar à conversa')};if(navigator.share&&innerWidth<700)navigator.share({title:'Minha conversa com o Kobi',url:l}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(l).then(ok,function(){prompt('Copie o link:',l)});else prompt('Copie o link:',l)};
+  ligarBarra(function(){
+    var tx=document.getElementById('tx'),v=tx.value.trim(),er=document.getElementById('er');
+    if(pend.length&&!v){enviarPend();return}
+    if(!v)return;travar(true);
+    post('/suporte/web',{id:t.id,tok:t.tok,text:v}).then(function(j){travar(false);if(j.ok){tx.value='';cresce(tx);desenha(j,true);if(pend.length)enviarPend()}else er.textContent=j.error==='wait'?'Muitas mensagens seguidas. Espere uns minutos.':'Não deu certo.'}).catch(function(){travar(false);er.textContent='Sem conexão.'});
+  });
+  function ler(first){
+    post('/suporte/web',{id:t.id,tok:t.tok}).then(function(j){
+      if(j.error){if(first){app.innerHTML=nav()+'<div class="hero"><h1>Conversa não encontrada</h1><p class="lead">Esse link não é válido ou a conversa foi encerrada.</p><p><button class="p" id="nv">Começar uma nova conversa</button></p></div>';document.getElementById('nv').onclick=function(){location.hash='';inicio()}}return}
+      if(!meus.some(function(c){return c.id===t.id})){meus.unshift({id:t.id,tok:t.tok,at:Date.now(),ult:((j.msgs||[])[0]||{}).text});salvar()}
+      desenha(j,first);
+      if(first&&novaAgora)toast('Mensagem enviada ✅');
+    }).catch(function(){if(first)document.getElementById('msgs').innerHTML='<div class="day">Sem conexão. Atualize a página.</div>'});
+  }
+  ler(true);
+  timer=setInterval(function(){if(!document.hidden)ler(false)},8000);
+  document.addEventListener('visibilitychange',vis);
+  function vis(){if(!document.hidden&&cur===t)ler(false)}
+}
+function enviarPend(){var fila=pend.slice();pend=[];desenhaPend();travar(true);enviarAnexos(cur,fila,function(){travar(false)},function(j){desenha(j,true)})}
+function pararTimer(){if(timer){clearInterval(timer);timer=null}}
+function bolha(m){
+  var k=m.de==='kobi',a=m.anexo,src=a?API+'/suporte/a/'+a.id:'',c;
+  if(a&&a.kind==='foto')c='<a data-z="'+src+'"><img src="'+src+'" alt="foto"></a>';
+  else if(a&&a.kind==='audio')c='<audio controls preload="metadata" src="'+src+'"></audio>';
+  else if(a&&a.kind==='video')c='<video controls preload="metadata" src="'+src+'" style="max-width:100%;border-radius:12px"></video>';
+  else if(a)c='<a class="fl" href="'+src+'" target="_blank" rel="noopener">📎 '+esc(a.nome)+'</a>';
+  else c=esc(m.text);
+  return'<div class="bb'+(k?'':' me')+'">'+(k?'<div class="av">K</div>':'')+'<div class="bx'+(a&&(a.kind==='foto'||a.kind==='video')?' ph':'')+'">'+c+'<small>'+(k?'Equipe Kobi · ':'')+hora(m.at)+'</small></div></div>';
+}
+function desenha(j,rolar){
+  var ms=document.getElementById('msgs');if(!ms)return;
+  var L=j.msgs||[];if(L.length===ultN&&!rolar)return;
+  var perto=ms.scrollHeight-ms.scrollTop-ms.clientHeight<120,h='',d='';
+  var a=ASS[j.assunto];
+  L.forEach(function(m,i){var dd=dia(m.at);if(dd!==d){d=dd;h+='<div class="day">'+dd+'</div>'}h+=bolha(m);
+    if(i===0&&!L.some(function(x){return x.de==='kobi'})){}});
+  var resp=L.some(function(x){return x.de==='kobi'});
+  filaIni=(!resp&&j.assunto==='comprar'&&L[0])?L[0].at:0;
+  if(!resp)h+=(filaIni?'<div class="sys fila" id="fila">'+filaTxt()+'</div>':'')+'<div class="sys">✅ <b>Recebemos sua mensagem!</b><br>A equipe responde <b>aqui mesmo</b>, nesta página. Toque em <b>🔗 Salvar</b> para voltar depois de outro aparelho.</div>'+(a&&j.assunto==='comprar'?'<div class="cta" style="margin-left:0;justify-content:center"><a href="https://kobiia.com.br" target="_blank" rel="noopener">✨ Enquanto isso, veja o Kobi</a></div>':'');
+  if(ultN>=0&&L.length>ultN&&L[L.length-1].de==='kobi'){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}document.title='💬 Nova resposta · Kobi'}
+  ultN=L.length;ms.innerHTML=h;
+  [].forEach.call(ms.querySelectorAll('[data-z]'),function(x){x.onclick=function(){var z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+x.getAttribute('data-z')+'">';z.onclick=function(){z.remove()};document.body.appendChild(z)}});
+  if(rolar||perto)ms.scrollTop=ms.scrollHeight;
+  [].forEach.call(ms.querySelectorAll('img'),function(im){im.onload=function(){if(rolar||perto)ms.scrollTop=ms.scrollHeight}});
+}
+/* fila de atendimento (só para quem quer comprar): 3º → 2º → 1º → próximo */
+var filaIni=0;
+function filaTxt(){var s=(Date.now()-filaIni)/1000,p=3-Math.floor(s/35);
+  if(p<1)return'<div class="fn">🙌</div><b>Você é o próximo!</b><br>Um atendente já vai te responder aqui. Fique de olho nesta página.';
+  return'<div class="fn">'+p+'º</div><b>Você é o '+p+'º da fila</b><br>Já já um atendente te responde aqui mesmo.<div class="fb"><i style="width:'+Math.round((4-p)/4*100)+'%"></i></div>'}
+setInterval(function(){var f=document.getElementById('fila');if(f&&filaIni){var n=filaTxt();if(f.innerHTML!==n)f.innerHTML=n}},1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)document.title='Fale com o Kobi · Atendimento'});
+function rota(){var t=lerHash();if(t){if(!cur||cur.id!==t.id)conversa(t)}else{cur=null;inicio()}}
+window.addEventListener('hashchange',rota);rota();
+</script></body></html>

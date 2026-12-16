@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0f">
+<title>Solicitar reembolso · Kobi</title>
+<style>
+@font-face{font-family:Inter;src:url(https://kobi-licencas.hiagorzandonadi.workers.dev/mapa/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--acc:#9BF35A;--ink:#0a0b0f;--card:#14161c;--card2:#1a1d25;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);--fg:#fff;--fg2:rgba(255,255,255,.68);--fg3:rgba(255,255,255,.4);--red:#FF6B6B;--amb:#ffc861}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--fg);background:radial-gradient(900px 520px at 10% -10%,rgba(155,243,90,.12),transparent 60%),radial-gradient(800px 520px at 110% 0%,rgba(125,180,255,.1),transparent 60%),linear-gradient(180deg,#0f1117 0%,#0a0b0f 60%) fixed;background-color:#0a0b0f}
+a{color:var(--acc)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 50px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:4px 0 20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;color:var(--fg);text-decoration:none}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:19px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.03em;margin:6px 0 10px;font-weight:900}
+.lead{color:var(--fg2);margin:0 0 20px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:20px;padding:20px;margin:14px 0}
+.card h2{font-size:17px;margin:0 0 10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.split div{padding:14px;border-radius:14px;border:1px solid var(--line2);background:rgba(0,0,0,.25)}
+.split b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em}.split .ok b{color:var(--acc)}.split .no b{color:var(--fg3)}
+.split small{color:var(--fg2);font-size:13px}
+@media (max-width:520px){.split{grid-template-columns:1fr}}
+ul{margin:8px 0 0;padding-left:20px;color:var(--fg2)}li{margin:4px 0}
+label{display:block;font-size:13.5px;color:var(--fg2);margin:12px 0 5px;font-weight:600}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line2);background:rgba(0,0,0,.35);color:var(--fg);outline:none}
+input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(155,243,90,.12)}
+textarea{resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:520px){.row{grid-template-columns:1fr}}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid rgba(255,200,97,.35);background:rgba(255,200,97,.06);margin-top:14px;cursor:pointer;color:var(--fg);font-weight:500;font-size:14px}
+.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#9BF35A}
+.file{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line2);cursor:pointer;color:var(--fg2)}
+.file:hover{border-color:var(--acc)}
+button{font:inherit;border:0;cursor:pointer;border-radius:14px;padding:14px 18px;font-weight:800;width:100%;margin-top:16px;background:var(--acc);color:var(--ink);box-shadow:0 8px 26px rgba(155,243,90,.3)}
+button:disabled{opacity:.45;cursor:default;box-shadow:none}
+.err{color:var(--red);font-size:13.5px;margin-top:10px;min-height:18px}
+.done{text-align:center}.done .big{font-size:52px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.termos{max-height:150px;overflow-y:auto;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.3);font-size:11.5px;line-height:1.5;color:var(--fg3)}.termos p{margin:0 0 6px}.termos b{color:var(--fg2)}
+.foot{color:var(--fg3);font-size:12.5px;text-align:center;margin-top:24px}
+</style></head><body><div class="wrap" id="app">
+<nav><a class="brand" href="https://kobiia.com.br" target="_blank" rel="noopener"><div class="logo">K</div>Kobi</a><a href="/suporte" style="font-size:14px;font-weight:600">Falar com a equipe →</a></nav>
+<h1>Solicitar reembolso</h1>
+<p class="lead">Preencha seus dados abaixo. A equipe analisa e responde pelo link que aparece depois do envio.</p>
+<div class="card" id="form"><h2>Seus dados</h2>
+<div class="row"><div><label for="em">E-mail usado na compra *</label><input id="em" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com"></div>
+<div><label for="nm">Nome completo *</label><input id="nm" autocomplete="name" maxlength="60"></div></div>
+<div class="row"><div><label for="px">Chave Pix para a devolução *</label><input id="px" maxlength="120" placeholder="CPF, e-mail, celular ou chave aleatória"></div>
+<div><label for="dt">Data da compra</label><input id="dt" type="date"></div></div>
+<label for="mt">Motivo do pedido *</label><textarea id="mt" rows="4" maxlength="1500" placeholder="Conte rapidinho o motivo. Se for algum problema, talvez a gente consiga resolver."></textarea>
+<label>Comprovante de pagamento (opcional)</label><label class="file" for="cp" id="cpl">📎 <span id="cpn">Anexar comprovante (foto ou PDF)</span></label><input id="cp" type="file" accept="image/*,application/pdf,.pdf" hidden>
+<input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Termos de reembolso</label><div class="termos">
+<p><b>12.1.</b> O valor pago pelo Kobi, em qualquer forma de pagamento e já considerados descontos ou cupons, é composto por: (a) saldo pré-pago de inteligência artificial, equivalente a 80% do valor pago; e (b) licença de uso do software Kobi, equivalente a 20% do valor pago.</p>
+<p><b>12.2.</b> O saldo pré-pago é crédito antecipado destinado à contratação, junto a provedores terceiros, dos serviços de inteligência artificial incluídos no Kobi sem mensalidade.</p>
+<p><b>12.3.</b> O saldo pré-pago é integralmente consumido no momento em que o consumidor cria e ativa sua conta no Kobi, quando as inteligências artificiais são ativadas e vinculadas ao e-mail da compra.</p>
+<p><b>12.4.</b> Por ser crédito consumido na ativação, o saldo pré-pago (80% do valor pago) não é passível de devolução, estorno, reembolso, conversão em crédito, transferência ou compensação após a ativação da conta.</p>
+<p><b>12.5.</b> Nos termos do art. 49 do Código de Defesa do Consumidor, o consumidor pode desistir da compra em até 7 dias corridos. Exercido esse direito, a parcela da licença de uso do software (20% do valor pago) será reembolsada.</p>
+<p><b>12.6.</b> A solicitação deve informar o e-mail usado na compra e a chave Pix para a devolução.</p>
+<p><b>12.7.</b> O reembolso dos 20% é feito por Pix, na chave informada. Quando não for possível, pelo Mercado Pago, no mesmo meio de pagamento da compra.</p>
+<p><b>12.8.</b> Efetivado o reembolso, a licença vinculada ao e-mail é cancelada, os computadores são desvinculados e o acesso ao aplicativo e às inteligências artificiais é encerrado.</p>
+<p><b>12.9.</b> Os pacotes de voz do J.A.R.V.I.S. são créditos pré-pagos e não são reembolsáveis, inclusive no exercício do direito de arrependimento.</p>
+<p><b>12.10.</b> Estas regras não afastam os direitos do consumidor em caso de vício ou defeito do produto (arts. 18 e seguintes do CDC).</p>
+<p>Texto completo: <a href="https://kobiia.com.br/termos" target="_blank" rel="noopener">kobiia.com.br/termos</a></p></div>
+<label class="ck"><input type="checkbox" id="ok"><span>Li e concordo com os termos de reembolso acima.</span></label>
+<button id="go" disabled>Enviar pedido de reembolso</button><div class="err" id="er"></div></div>
+<div class="foot">Kobi · kobiia.com.br</div></div>
+<script>
+var API=window.KOBI_API!=null?window.KOBI_API:(/(^|\.)kobiia\.com\.br$/.test(location.hostname)?'https://kobi-licencas.hiagorzandonadi.workers.dev':'');
+function $(i){return document.getElementById(i)}
+var ok=$('ok'),go=$('go'),arq=null;
+ok.onchange=function(){go.disabled=!ok.checked};
+$('cp').onchange=function(){arq=this.files[0]||null;$('cpn').textContent=arq?arq.name:'Anexar comprovante (foto ou PDF)'};
+function post(u,b){return fetch(API+u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+go.onclick=function(){
+  var er=$('er'),em=$('em').value.trim(),nm=$('nm').value.trim(),px=$('px').value.trim(),mt=$('mt').value.trim(),dt=$('dt').value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Coloque o e-mail usado na compra.';return}
+  if(nm.length<3){er.textContent='Coloque seu nome completo.';return}
+  if(px.length<5){er.textContent='Coloque a chave Pix para a devolução.';return}
+  if(mt.length<5){er.textContent='Conte o motivo do pedido.';return}
+  if(arq&&arq.size>10*1024*1024){er.textContent='O comprovante passa de 10 MB.';return}
+  if(!ok.checked)return;
+  er.textContent='';go.disabled=true;go.textContent='Enviando…';
+  var tx='💸 PEDIDO DE REEMBOLSO\nNome: '+nm+'\nChave Pix: '+px+(dt?'\nData da compra: '+dt.split('-').reverse().join('/'):'')+'\nMotivo: '+mt+'\n\n✔ Concordou com o item 12 dos Termos (devolução de 20% da licença; 80% de saldo de IA e voz não reembolsáveis; licença cancelada após o reembolso).';
+  post('/suporte/abrir',{email:em,nome:nm,assunto:'reembolso',text:tx,hp:$('hp').value}).then(function(j){
+    if(!j.ok){go.disabled=false;go.textContent='Enviar pedido de reembolso';er.textContent={wait:'Muitos envios seguidos. Espere uns minutos.',email:'E-mail inválido.'}[j.error]||'Não deu certo. Tente de novo.';return}
+    try{var L=JSON.parse(localStorage.getItem('kobiChamados')||'[]');L.unshift({id:j.id,tok:j.tok,at:Date.now(),ult:'💸 Pedido de reembolso'});localStorage.setItem('kobiChamados',JSON.stringify(L.slice(0,10)))}catch(e){}
+    var link=location.origin+'/suporte/#t='+j.id+'.'+j.tok;
+    var fim=function(){$('form').innerHTML='<div class="done"><div class="big">✅</div><h2>Pedido recebido!</h2><p style="color:var(--fg2)">A equipe vai analisar e responder pelo link abaixo. Guarde ele para acompanhar.</p><p><a href="'+link+'" style="font-weight:800">Acompanhar meu pedido →</a></p></div>'};
+    if(!arq)return fim();
+    var tipo=(arq.type||'application/pdf').split(';')[0];
+    fetch(API+'/suporte/anexo?id='+j.id+'&tok='+j.tok+'&nome='+encodeURIComponent(arq.name||'comprovante'),{method:'POST',headers:{'content-type':tipo},body:arq}).then(fim,fim);
+  }).catch(function(){go.disabled=false;go.textContent='Enviar pedido de reembolso';er.textContent='Sem conexão. Tente de novo.'});
+};
+</script></body></html>
