@@ -103,6 +103,7 @@ h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-ba
 .ch .lk{padding:7px 10px;font-size:12.5px}.ch .lk2 span{display:none}
 .msgs{padding:12px 10px 6px}.bx{max-width:86%}.sys{max-width:100%}
 .bar{padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}.ib{width:44px;height:44px;border-radius:13px}.bar textarea{min-height:44px;padding:11px 13px}}
+.bx.env{display:flex;align-items:center;gap:9px;opacity:.85}.bx.env i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(10,11,15,.25);border-top-color:var(--ink);animation:gira .8s linear infinite;flex:none}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;z-index:9;cursor:zoom-out}.zoom img{max-width:94vw;max-height:92vh;border-radius:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:800;padding:10px 16px;border-radius:12px;z-index:10}
@@ -236,10 +237,12 @@ function enviarAnexos(t,fila,fim,cada){
     if(i>=fila.length)return fim();
     prepara(fila[i++]).then(function(f){
       var tipo=(f.type||'application/octet-stream').split(';')[0];
+      var ms=document.getElementById('msgs'),tmp=null;if(ms){tmp=document.createElement('div');tmp.className='bb me';tmp.innerHTML='<div class="bx env"><i></i>Enviando '+(/^audio/.test(tipo)?'áudio':/^image/.test(tipo)?'foto':/^video/.test(tipo)?'vídeo':'arquivo')+'…</div>';ms.appendChild(tmp);ms.scrollTop=ms.scrollHeight}
+      var tira=function(){if(tmp&&tmp.parentNode)tmp.remove()};
       return fetch(API+'/suporte/anexo?id='+t.id+'&tok='+t.tok+'&nome='+encodeURIComponent(f.name||'arquivo'),{method:'POST',headers:{'content-type':tipo},body:f}).then(function(r){return r.json()}).then(function(j){
-        if(j.ok){if(cada)cada(j)}else toast({tipo:'Esse tipo de arquivo não é aceito',grande:'Arquivo maior que 10 MB',wait:'Muitos anexos seguidos, espere um pouco'}[j.error]||'Um anexo não foi enviado');
+        tira();if(j.ok){if(cada)cada(j)}else toast({tipo:'Esse tipo de arquivo não é aceito',grande:'Arquivo maior que 10 MB',wait:'Muitos anexos seguidos, espere um pouco'}[j.error]||'Um anexo não foi enviado');
       });
-    }).catch(function(){toast('Um anexo não foi enviado')}).then(prox);
+    }).catch(function(){[].forEach.call(document.querySelectorAll('.bx.env'),function(x){x.parentNode.remove()});toast('Um anexo não foi enviado')}).then(prox);
   })();
 }
 
