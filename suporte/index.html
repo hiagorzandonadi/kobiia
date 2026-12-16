@@ -186,7 +186,9 @@ function barra(ph){return'<div class="bar" id="bar"><button class="ib" id="clip"
   '<textarea id="tx" rows="1" maxlength="2000" placeholder="'+ph+'"></textarea><div class="recbar" id="recbar"><i></i><span id="rt">0:00</span> gravando…<button id="rc">Cancelar</button></div>'+
   '<button class="ib" id="mic" title="Gravar áudio">🎤</button><button class="ib p" id="snd" title="Enviar">➤</button></div>'}
 function cresce(t){t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight+2)+'px'}
-function travar(s){['snd','clip','mic'].forEach(function(i){var b=document.getElementById(i);if(b)b.disabled=s})}
+var NAFILA=false;
+function travar(s){if(NAFILA)s=true;['snd','clip','mic'].forEach(function(i){var b=document.getElementById(i);if(b)b.disabled=s})}
+function filaTrava(on){NAFILA=on;var tx=document.getElementById('tx');if(tx){tx.disabled=on;tx.placeholder=on?'Aguarde o Gabriel entrar na conversa…':'Sua mensagem…'}travar(on)}
 
 /* barra de envio: texto, anexos e gravação */
 var rec=null,recT=null,recIni=0,recCancel=false;
@@ -308,6 +310,7 @@ function desenha(j,rolar){
   if(wn){wn.textContent=resp?'Gabriel':'Equipe Kobi';ws.textContent=resp?'● Suporte Kobi · online':'● online agora';wl.textContent=resp?'G':'K'}
   if(fb)fb.style.display=j.fechado?'none':'';
   filaIni=(!resp&&L[0])?L[0].at:0;
+  filaTrava(!resp&&!j.fechado);
   if(!resp)h+=(filaIni?'<div class="sys fila" id="fila">'+filaTxt()+'</div>':'')+'<div class="sys">✅ <b>Recebemos sua mensagem!</b><br>A equipe responde <b>aqui mesmo</b>, nesta página. Toque em <b>🔗 Salvar</b> para voltar depois de outro aparelho.</div>';
   if(ultN>=0&&L.length>ultN&&L[L.length-1].de==='kobi'){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}avisar(L[L.length-1].text||'Nova mensagem')}
   if(dg)h+='<div class="bb"><div class="av">G</div><div class="bx dig"><i></i><i></i><i></i><small>Gabriel está digitando…</small></div></div>';
