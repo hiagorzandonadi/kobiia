@@ -105,6 +105,7 @@ h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-ba
 .bar{padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}.ib{width:44px;height:44px;border-radius:13px}.bar textarea{min-height:44px;padding:11px 13px}}
 .bx.env{display:flex;align-items:center;gap:9px;opacity:.85}.bx.env i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(10,11,15,.25);border-top-color:var(--ink);animation:gira .8s linear infinite;flex:none}
 .vs{font-weight:700;margin-left:3px;opacity:.75}.vs.ok{color:#0b5cad;opacity:1}
+.bx a.lnk{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}.me .bx a.lnk{color:#0b3d0b}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;z-index:9;cursor:zoom-out}.zoom img{max-width:94vw;max-height:92vh;border-radius:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:800;padding:10px 16px;border-radius:12px;z-index:10}
@@ -276,13 +277,14 @@ function conversa(t,novaAgora){
 }
 function enviarPend(){var fila=pend.slice();pend=[];desenhaPend();travar(true);enviarAnexos(cur,fila,function(){travar(false)},function(j){desenha(j,true)})}
 function pararTimer(){if(timer){clearInterval(timer);timer=null}}
+function linka(s){return s.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g,function(u){return'<a class="lnk" href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\//,'')+'</a>'})}
 function bolha(m){
   var k=m.de==='kobi',a=m.anexo,src=a?API+'/suporte/a/'+a.id:'',c;
   if(a&&a.kind==='foto')c='<a data-z="'+src+'"><img src="'+src+'" alt="foto"></a>';
   else if(a&&a.kind==='audio')c='<audio controls preload="metadata" src="'+src+'"></audio>'+(a.txt?'<div class="tr">“'+esc(a.txt)+'”</div>':'');
   else if(a&&a.kind==='video')c='<video controls preload="metadata" src="'+src+'" style="max-width:100%;border-radius:12px"></video>';
   else if(a)c='<a class="fl" href="'+src+'" target="_blank" rel="noopener">📎 '+esc(a.nome)+'</a>';
-  else c=esc(m.text);
+  else c=linka(esc(m.text));
   return'<div class="bb'+(k?'':' me')+'">'+(k?'<div class="av">G</div>':'')+'<div class="bx'+(a&&(a.kind==='foto'||a.kind==='video')?' ph':'')+'">'+c+'<small>'+(k?'Gabriel · Suporte · ':'')+hora(m.at)+(k?'':(VISTO>=m.at?' <b class="vs ok">✓✓ Visto</b>':' <b class="vs">✓ Enviado</b>'))+'</small></div></div>';
 }
 function desenha(j,rolar){
