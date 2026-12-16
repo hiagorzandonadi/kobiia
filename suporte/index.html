@@ -104,6 +104,7 @@ h1 span{background:linear-gradient(90deg,#9BF35A,#d8ffb8 60%,#9fd0ff);-webkit-ba
 .msgs{padding:12px 10px 6px}.bx{max-width:86%}.sys{max-width:100%}
 .bar{padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}.ib{width:44px;height:44px;border-radius:13px}.bar textarea{min-height:44px;padding:11px 13px}}
 .bx.env{display:flex;align-items:center;gap:9px;opacity:.85}.bx.env i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(10,11,15,.25);border-top-color:var(--ink);animation:gira .8s linear infinite;flex:none}
+.vs{font-weight:700;margin-left:3px;opacity:.75}.vs.ok{color:#0b5cad;opacity:1}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;z-index:9;cursor:zoom-out}.zoom img{max-width:94vw;max-height:92vh;border-radius:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:800;padding:10px 16px;border-radius:12px;z-index:10}
@@ -282,11 +283,12 @@ function bolha(m){
   else if(a&&a.kind==='video')c='<video controls preload="metadata" src="'+src+'" style="max-width:100%;border-radius:12px"></video>';
   else if(a)c='<a class="fl" href="'+src+'" target="_blank" rel="noopener">📎 '+esc(a.nome)+'</a>';
   else c=esc(m.text);
-  return'<div class="bb'+(k?'':' me')+'">'+(k?'<div class="av">G</div>':'')+'<div class="bx'+(a&&(a.kind==='foto'||a.kind==='video')?' ph':'')+'">'+c+'<small>'+(k?'Gabriel · Suporte · ':'')+hora(m.at)+'</small></div></div>';
+  return'<div class="bb'+(k?'':' me')+'">'+(k?'<div class="av">G</div>':'')+'<div class="bx'+(a&&(a.kind==='foto'||a.kind==='video')?' ph':'')+'">'+c+'<small>'+(k?'Gabriel · Suporte · ':'')+hora(m.at)+(k?'':(VISTO>=m.at?' <b class="vs ok">✓✓ Visto</b>':' <b class="vs">✓ Enviado</b>'))+'</small></div></div>';
 }
 function desenha(j,rolar){
   var ms=document.getElementById('msgs');if(!ms)return;
-  var L=j.msgs||[],dg=!!(j.dig&&L.length&&L[L.length-1].de!=='kobi');if(L.length===ultN&&dg===ultD&&!rolar)return;
+  var vv=j.visto||0,mudouV=vv!==VISTO;VISTO=vv;
+  var L=j.msgs||[],dg=!!(j.dig&&L.length&&L[L.length-1].de!=='kobi');if(L.length===ultN&&dg===ultD&&!mudouV&&!rolar)return;
   var perto=ms.scrollHeight-ms.scrollTop-ms.clientHeight<120,h='',d='';
   var a=ASS[j.assunto];
   var entrou=false;
@@ -306,7 +308,7 @@ function desenha(j,rolar){
   [].forEach.call(ms.querySelectorAll('img'),function(im){im.onload=function(){if(rolar||perto)ms.scrollTop=ms.scrollHeight}});
 }
 /* fila de atendimento (todos os assuntos): 3º → 2º → 1º → próximo, 30 s cada, com tempo estimado */
-var filaIni=0,ultD=false;
+var filaIni=0,ultD=false,VISTO=0;
 function filaTxt(){var s=(Date.now()-filaIni)/1000,p=3-Math.floor(s/30),r=Math.max(0,Math.ceil(90-s)),te=Math.floor(r/60)+':'+('0'+r%60).slice(-2);
   if(p<1)return'<div class="fn cx"><i></i></div><b>Chegou a sua vez! Conectando…</b><br>👋 <b>Gabriel</b>, do time de suporte, está entrando na sua conversa agora.<div class="fb"><i class="vai"></i></div>';
   return'<div class="fn">'+p+'º</div><b>Você é o '+p+'º da fila</b><br>⏱️ Tempo estimado: <b>'+te+'</b><br>Já já um atendente te responde aqui mesmo.<div class="fb"><i style="width:'+Math.round(Math.min(s/90,1)*100)+'%"></i></div>'}
