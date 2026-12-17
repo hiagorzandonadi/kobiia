@@ -931,7 +931,7 @@ footer{font-size:14.5px}
 </div><div class="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <script>
 (function(){
-  var FASES = [{ate:'2026-12-25T23:59:00-03:00',mostra:'2026-12-25T23:59:00-03:00',cupom:'NATAL30',pct:30,preco:'62,90',sub:'SÓ ATÉ O NATAL',tag:'NATAL'}];
+  var FASES = [{ate:'2026-12-18T00:00:00-03:00',mostra:'2026-12-17T12:00:00-03:00',cupom:'RENATURBO',pct:72,preco:'25,00',sub:'🦌⚡ SUPER OFERTA RENA TURBINADA · SÓ HOJE ATÉ 00:00',tag:'NATAL',go:'🦌 Garantir por R$ 25',titulo:'🎄 NATAL · SUPER OFERTA <em>RENA TURBINADA</em> 🦌'},{ate:'2026-12-25T23:59:00-03:00',mostra:'2026-12-25T23:59:00-03:00',cupom:'NATAL30',pct:30,preco:'62,90',sub:'SÓ ATÉ O NATAL',tag:'NATAL'}];
   var CQ = (new URLSearchParams(location.search).get('cupom') || '').trim().toUpperCase();
   if (/^SEGUIU(35)?$/.test(CQ)) FASES = [{ate:'2026-11-27T15:00:00-03:00',mostra:'2026-11-27T15:00:00-03:00',cupom:CQ,pct:44,preco:'50,00',sub:'PREÇO DE SEGUIDOR 🖤',tag:'SEGUIDOR',go:'🖤 Garantir meu preço de seguidor'}];
   var el = document.getElementById('promo12');
@@ -945,6 +945,7 @@ footer{font-size:14.5px}
   document.getElementById('bfPct').textContent = '-' + F.pct + '%';
   document.getElementById('bfPreco').textContent = 'R$ ' + F.preco;
   document.getElementById('bfSub').textContent = F.sub;
+  if (F.titulo) el.querySelector('.bf').innerHTML = F.titulo;
   el.hidden = false;
   if (F.go) { var g0 = document.getElementById('promo12go'); if (g0) g0.textContent = F.go; }
   var go = document.getElementById('promo12go'); if (go) go.href = 'comprar.html' + location.search;
