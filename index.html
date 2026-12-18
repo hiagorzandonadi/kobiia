@@ -2093,7 +2093,7 @@ footer{font-size:14.5px}
     },
   ];
   // iPhone/iPad ignoram .volume (fica sempre 100%): lá usa uma trilha já gravada baixinha (dono, 16/12: música abafava a narração no celular)
-  const VOL_FIXO = (() => { try { const t = new Audio(); t.volume = 0.5; return t.volume !== 0.5; } catch (e) { return true; } })();
+  const VOL_FIXO = (() => { try { if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) || matchMedia('(pointer:coarse)').matches) return true; const t = new Audio(); t.volume = 0.5; return t.volume !== 0.5; } catch (e) { return true; } })(); // dono 17/12: no celular a música ainda tapava a voz
   function duck(talking) { if (VID.mus && !VOL_FIXO) VID.mus.volume = talking ? 0.05 : 0.14; }
   function vStart(i) {
     if (!VID.on) return;
@@ -2286,3 +2286,5 @@ footer{font-size:14.5px}
     })(t0);
   })();
 </script>
+<style>@media (max-width:600px){.nav .nupd-m{width:auto;height:auto;padding:6px 10px;font-size:12.5px}.nav .nupd-m::before{content:none}}@media (max-width:360px){.nav .nupd-m{padding:5px 8px;font-size:11.5px}}@media (max-width:720px){#notch .panel{padding:10px 10px 12px;gap:8px;grid-template-rows:auto 1fr}#notch .side{overflow:visible;justify-content:space-between;gap:2px}#notch .side .nv{padding:6px 4px;font-size:10.5px;gap:2px;letter-spacing:-.01em}#notch .side .nv .c{display:none}#notch .main h4{font-size:16px}#notch .main .sub{font-size:11px;margin:0 0 6px}#dmain .chips{flex-wrap:wrap;overflow:visible;gap:5px;margin-top:6px}#dmain .chip{font-size:11px;padding:5px 9px}#dmain .chip:nth-child(n+7){display:none}#dmain .hmid{min-height:0;gap:8px;margin-top:8px}#dmain .convo{min-height:70px;font-size:12px}#dmain .mini{width:auto;align-self:stretch;padding:8px;gap:6px}#dmain .mini .art{width:32px;height:32px}#buddy{display:none!important}.desk{height:500px}#notch.open{width:92%;height:330px}#dmain .chip:nth-child(n+5){display:none}#dmain .hmid .mini{display:none}#dmain .convo{min-height:60px}}</style>
+
