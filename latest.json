@@ -1,18 +1,17 @@
 {
-  "version": "4.9.34",
-  "date": "2026-12-16",
-  "url": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.34/Kobi-Setup.exe",
-  "macVersion": "4.9.34",
-  "urlMacArm64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.34/Kobi-Mac-arm64.dmg",
-  "urlMacX64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.34/Kobi-Mac-x64.dmg",
+  "version": "4.9.35",
+  "date": "2026-12-18",
+  "url": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.35/Kobi-Setup.exe",
+  "macVersion": "4.9.35",
+  "urlMacArm64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.35/Kobi-Mac-arm64.dmg",
+  "urlMacX64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.35/Kobi-Mac-x64.dmg",
   "page": "https://hiagorzandonadi.github.io/kobi/",
-  "linuxVersion": "4.9.34",
-  "urlLinux": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.34/Kobi-Linux.AppImage",
+  "linuxVersion": "4.9.35",
+  "urlLinux": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.35/Kobi-Linux.AppImage",
   "notes": [
-    "Agenda nova (BETA): suas tarefas, lembretes e os compromissos do Google Agenda e do iPhone num calendário só, cada item mostrando de onde veio. Tem a aba \"Tudo em aberto\" (atrasadas em vermelho), criação rápida de lembrete ou tarefa e Preferências para escolher o que aparece.",
-    "Seus lembretes e tarefas vão para o Calendário do iPhone (Conexões → iPhone, pelo QR Code), e os eventos do Google Agenda e do iPhone aparecem no Kobi.",
-    "Conexões mais fáceis: todas as integrações viraram cartões com ícone; clique e abre uma janela com o passo a passo e os links de atalho (Google Agenda, iPhone, Spotify, WhatsApp, Todoist, Telegram e mais).",
-    "Jogos: agora abrem numa janela própria, mais leve e sem travar com 2 monitores. Jogo novo: Torre do Kobi (empilhe os blocos na hora certa). Os jogos ao vivo (Duelo, Quiz, Batata Quente, Corre Cor e Paintball) chegam em breve e liberam sozinhos.",
-    "Correções: o botão \"Ativar a voz do J.A.R.V.I.S.\" agora abre os pacotes de voz; o Spotify toca sem pular na frente da tela e mostra erros mais claros."
+    "Voz nova: J.A.R.V.I.S. 2.0, vitalícia. Roda no seu PC, sem internet e sem gastar falas. Lançamento por R$ 49,90 até 25/12 (depois R$ 69,90). Quem já tem um pacote de falas do J.A.R.V.I.S. ganha de graça. Fica em Voz, ao lado da voz do J.A.R.V.I.S., com prévia para ouvir antes.",
+    "Entender a voz sem internet: o Parakeet agora é um download à parte (Cérebro → Parakeet → Baixar agora), assim o instalador do Kobi continua leve.",
+    "Proteção com rosto (opcional): o Kobi pode bloquear a tela ao ligar o PC e liberar quando reconhece seu rosto, com senha de reserva. Vem desligada; você liga se quiser.",
+    "Melhorias no Modo J.A.R.V.I.S. e correções gerais."
   ]
 }

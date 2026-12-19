@@ -1085,9 +1085,9 @@ footer{font-size:14.5px}
 
   <section id="jarvis" class="jvx"><div class="wrap">
     <div class="jvx-head">
-      <span class="nx-pill">extra opcional</span>
+      <span class="nx-pill">extra opcional · vitalício</span>
       <h2>A voz do <em>J.A.R.V.I.S.</em> no seu PC.</h2>
-      <p>Uma voz realista no estilo do assistente dos filmes, elegante e um pouco sarcástica. Aperte o play e ouça o Kobi falando com ela.</p>
+      <p>Uma voz elegante e um pouco sarcástica, no estilo do assistente dos filmes. Aperte o play e ouça o Kobi falando com ela.</p>
     </div>
     <figure class="jv-video jvx-video">
       <video controls playsinline preload="metadata" poster="video/jarvis-rotina-capa.png" width="1180" height="330">
@@ -1109,18 +1109,21 @@ footer{font-size:14.5px}
         </ul>
       </div>
       <div class="jvx-info">
-        <div class="jv-note"><b>A voz do J.A.R.V.I.S. não é grátis.</b> No Kobi você já tem acesso vitalício a todas as funções, IA gratuita, todas as atualizações e várias vozes grátis. A voz do J.A.R.V.I.S. é um extra opcional, comprado dentro do app, porque a voz realista é gerada por uma API que cobra por cada fala.</div>
-        <h3>Pague só o que usar</h3>
-        <div class="jv-packs">
-          <div class="jv-pack"><small>Básico</small><b>R$ 49,90</b><span>1.000 respostas</span><em class="jv-dur">⏱ dura aproximadamente 2 meses e 20 dias se você falar com ele todo dia</em></div>
-          <div class="jv-pack"><small>Plus</small><b>R$ 89,90</b><span>2.000 respostas</span><em class="jv-dur">⏱ dura aproximadamente 5 meses e 10 dias se você falar com ele todo dia</em></div>
-          <div class="jv-pack"><small>Pro</small><b>R$ 169,90</b><span>4.000 respostas</span><em class="jv-dur">⏱ dura aproximadamente 10 meses e 20 dias se você falar com ele todo dia</em></div>
+        <div class="jv-note"><b>Nova: voz J.A.R.V.I.S. 2.0, vitalícia.</b> Você paga uma vez e ela é sua pra sempre, sem limite de falas. Ela roda no seu próprio PC, então responde rápido e funciona até sem internet.</div>
+        <h3>Leve junto com o Kobi</h3>
+        <div class="jv-packs" style="grid-template-columns:1fr">
+          <div class="jv-pack"><small>Voz J.A.R.V.I.S. 2.0 · vitalícia</small><b><s style="opacity:.55;font-weight:600;font-size:.7em">R$ 69,90</s> R$ 49,90</b><span>falas ilimitadas, pra sempre</span><em class="jv-dur">🎁 preço de lançamento até 25/12</em></div>
         </div>
-        <p class="jv-fine"><b>Essa contagem de tempo é se você falar com ele todo dia.</b> Geralmente dura bem mais, porque as respostas só são gastas quando ele fala.</p>
-        <div class="jvx-how"><span style="font-size:22px">🛒</span><span>Compre o Kobi primeiro. A voz do J.A.R.V.I.S. você compra e ativa depois, <b>dentro do próprio app</b>.</span></div>
+        <button class="btn btn-ghost" type="button" id="j2Ouvir" style="margin-top:12px">▶ Ouvir a voz 2.0</button>
+        <div class="jvx-how"><span style="font-size:22px">🛒</span><span>Na hora de comprar o Kobi, é só marcar <b>"Adicionar a voz J.A.R.V.I.S. 2.0"</b>. Ela já chega liberada no seu Kobi.</span></div>
       </div>
     </div>
   </div></section>  <script>
+  (function () { var b = document.getElementById('j2Ouvir'); if (!b) return; var a = new Audio('audio/jarvis2-amostra.mp3');
+    a.addEventListener('ended', function () { b.textContent = '▶ Ouvir de novo'; });
+    b.addEventListener('click', function () { if (!a.paused) { a.pause(); b.textContent = '▶ Ouvir a voz 2.0'; return; } a.currentTime = 0; b.textContent = '■ Tocando…'; var p = a.play(); if (p && p.catch) p.catch(function () { b.textContent = '▶ Ouvir a voz 2.0'; }); }); })();
+  </script>
+  <script>
   (function () {
     var S = [
       { f: 'audio/jarvis-1.mp3', t: 'Apresentação', c: '"Às suas ordens, senhor. J.A.R.V.I.S. online."' },
@@ -1257,7 +1260,8 @@ footer{font-size:14.5px}
       <div class="tag">kobi · licença vitalícia</div>
       <div class="amount"><b>R$ 89,90</b></div>
       <div class="once">Paga uma vez. É seu pra sempre.</div>
-      <ul><li>Todas as funções</li><li>IA grátis inclusa</li><li>Atualizações grátis</li><li>Vale em 2 computadores</li></ul>
+      <ul><li>Acesso vitalício</li><li>Todas as funções</li><li>IA grátis inclusa</li><li>Atualizações grátis</li><li>Vale em 2 computadores</li></ul>
+      <div class="fine" style="margin:-4px 0 12px">➕ Extra opcional: voz J.A.R.V.I.S. 2.0 vitalícia por R$ 49,90, você escolhe na compra.</div>
       <button class="btn btn-primary" data-buy>Comprar por R$ 89,90</button>
       <div class="fine">PIX ou cartão · o link para baixar aparece logo depois do pagamento</div>
     </div>
@@ -1273,7 +1277,7 @@ footer{font-size:14.5px}
       <details><summary>Em quantos computadores posso usar?</summary><p>Uma licença vale em 2 computadores.</p></details>
       <details><summary>As atualizações são pagas?</summary><p>Não. Todas as atualizações são grátis, para sempre. O próprio Kobi avisa quando sai uma versão nova.</p></details>
       <details><summary>Preciso de internet?</summary><p>Para chamar o Kobi pela voz, não. Para a IA, o clima, as notícias e a música, sim.</p></details>
-      <details><summary>A voz do J.A.R.V.I.S. vem junto?</summary><p>É um extra opcional, a partir de R$ 49,90, sem prazo para usar. O Kobi já vem com outras vozes grátis.</p></details>
+      <details><summary>A voz do J.A.R.V.I.S. vem junto?</summary><p>É um extra opcional e vitalício: a voz J.A.R.V.I.S. 2.0 sai por R$ 49,90 (preço de lançamento até 25/12), paga uma vez só, sem limite de falas. Você marca ela na hora de comprar o Kobi. O Kobi já vem com outras vozes grátis.</p></details>
     </div>
   </div></section>
 
