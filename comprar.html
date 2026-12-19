@@ -235,7 +235,7 @@ fbq('track', 'PageView');
 
 <script>
 (function () {
-  var KOBI = 89.90, J2 = 49.90, J2_OFERTA = '889943b'; // J2_OFERTA = id da oferta 'Kobi + voz J.A.R.V.I.S. 2.0' na Cakto (vazio = extra escondido)
+  var KOBI = 89.90, J2 = 49.90, J2_OFERTA = '889943b', J2_ANT_OFERTA = 'onuomah'; // J2_OFERTA = id da oferta 'Kobi + voz J.A.R.V.I.S. 2.0' na Cakto (vazio = extra escondido)
   var on = false, ANT = 0, ant = false, SO = '';
   var $ = function (id) { return document.getElementById(id); };
   function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
@@ -246,8 +246,8 @@ fbq('track', 'PageView');
     $('tot').textContent = brl(total());
     $('valLbl').textContent = 'Kobi' + (on ? ' + voz J.A.R.V.I.S. 2.0' : '') + (ant && ANT ? ' + Antecipadas' : '');
   }
-  function toggle() { on = !on; if (on) ant = false; render(); } // uma oferta por vez na Cakto
-  function toggle2() { ant = !ant; if (ant) on = false; render(); }
+  function toggle() { on = !on; render(); } // os dois juntos = oferta J2_ANT_OFERTA na Cakto
+  function toggle2() { ant = !ant; render(); }
   $('bump2Head').addEventListener('click', toggle2);
   $('bump2Head').addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle2(); } });
   // sistema do computador: já vem marcado pelo que o navegador diz, e a pessoa pode trocar
@@ -335,7 +335,7 @@ fbq('track', 'PageView');
         var fbc = String(O.fbc || '').split('.'); if (!q.get('fbclid') && fbc.length >= 4) q.set('fbclid', fbc.slice(3).join('.'));
       }
     } catch (e) {}
-    setTimeout(function () { location.href = 'https://pay.cakto.com.br/' + (on && J2_OFERTA ? J2_OFERTA : ant && ANT ? 'cfehuzd' : 'kojjksr_1325563') + '?' + q.toString(); }, 300);
+    setTimeout(function () { location.href = 'https://pay.cakto.com.br/' + (on && J2_OFERTA ? (ant && ANT ? J2_ANT_OFERTA : J2_OFERTA) : ant && ANT ? 'cfehuzd' : 'kojjksr_1325563') + '?' + q.toString(); }, 300);
   });
   window.addEventListener('pageshow', function () { var b = $('go'); b.disabled = false; b.textContent = 'Ir para o pagamento →'; });
   render();
