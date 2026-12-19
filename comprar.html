@@ -265,7 +265,8 @@ fbq('track', 'PageView');
   });
   $('bumpHead').addEventListener('click', toggle);
   $('bumpHead').addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
-  if (J2_OFERTA || /[?&]j2demo/.test(location.search)) { $('bump').hidden = false; $('extraSec').hidden = false; }
+  var J2_ATE = Date.parse('2026-12-25T23:59:00-03:00'); // depois disso a oferta da Cakto muda de preço (159,80) e aqui vira J2 = 69,90
+  function j2Pode() { return (J2_OFERTA && Date.now() < J2_ATE && (!CUPOM || CUPOM.toUpperCase() === 'NATAL30')) || /[?&]j2demo/.test(location.search); }
   var au = new Audio(), si = 0, SAMPLES = ['audio/jarvis2-amostra.mp3'];
   au.addEventListener('ended', function () { $('listen').classList.remove('playing'); $('listen').lastChild.textContent = 'Ouvir de novo'; });
   $('listen').addEventListener('click', function () {
@@ -282,6 +283,7 @@ fbq('track', 'PageView');
     if (!j.cupom && FASE.preco && FASE.cupom && CUPOM.toUpperCase() === FASE.cupom) { j.kobi = parseFloat(FASE.preco.replace(',', '.')); j.cupom = { code: FASE.cupom, pct: (1 - j.kobi / j.cheio) * 100 }; if (FASE.urgente) urgente(); } // o cupom fixo da Cakto também vale no checkout com o extra (cfehuzd): 122,80 - 64,90
     function urgente() { var s1 = document.getElementById('s1'); if (!s1 || document.getElementById('urgBox')) return; var st = document.createElement('style'); st.textContent = '#urgBox{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,#ff2d55,#ff7a00);color:#fff;font:800 15px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 8px 28px rgba(255,45,85,.45);animation:urgB2 1.4s ease-in-out infinite}#urgBox b{font-variant-numeric:tabular-nums}@keyframes urgB2{50%{box-shadow:0 8px 40px rgba(255,122,0,.9)}}'; document.head.appendChild(st); var b = document.createElement('div'); b.id = 'urgBox'; s1.parentNode.insertBefore(b, s1); var FIMU = Date.parse(FASE.ate); function pd(n){ return (n < 10 ? '0' : '') + n; } function up(){ var s = Math.max(0, Math.floor((FIMU - Date.now()) / 1000)); if (!s) { location.reload(); return; } b.innerHTML = '🦌⚡ SUPER OFERTA RENA TURBINADA<br>🚨 R$ 25 só até MEIA-NOITE de hoje · faltam <b>' + pd(Math.floor(s / 3600)) + ':' + pd(Math.floor(s % 3600 / 60)) + ':' + pd(s % 60) + '</b>'; } up(); setInterval(up, 1000); }
     KOBI = j.kobi;
+    if (j2Pode()) { $('bump').hidden = false; $('extraSec').hidden = false; }
     if (j.antecipado > 0) { ANT = j.antecipado; $('pAnt').textContent = '+ ' + brl(ANT); $('bump2').hidden = false; $('extraSec').hidden = false; } // só aparece quando o servidor vende
     $('pKobi').innerHTML = j.cupom ? '<s style="color:var(--mist);font-weight:600">' + brl(j.cheio) + '</s> ' + brl(j.kobi) : brl(j.kobi);
     if (j.cupom) { var c = document.createElement('div'); c.className = 'cupom-ok'; c.textContent = '🎉 Cupom ' + j.cupom.code + ' aplicado: ' + Math.round(j.cupom.pct) + '% de desconto no Kobi'; $('pKobi').closest('.card').appendChild(c); }
@@ -318,7 +320,7 @@ fbq('track', 'PageView');
     // ── checkout da Cakto (desde 16/12): o servidor recebe a venda pelo webhook /cakto e libera o Kobi no e-mail ──
     // voz J.A.R.V.I.S. 2.0 vitalícia: oferta própria na Cakto; o webhook /cakto libera a voz no e-mail (VOZ_CAKTO oferta:j2)
     var q = new URLSearchParams();
-    if (CUPOM) q.set('coupon', CUPOM.toLowerCase());
+    if (CUPOM && !(on && J2_OFERTA)) q.set('coupon', CUPOM.toLowerCase()); // a oferta com a voz já tem o preço de Natal embutido
     q.set('name', nome); q.set('email', email); if (cel.replace(/\D/g, '')) q.set('phone', cel.replace(/\D/g, ''));
     ['src', 'sck', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { var v = qs.get(k); if (v) q.set(k, v); });
     // origem guardada na 1ª visita (o anúncio cai no index, não aqui): manda pra Cakto saber que veio do Facebook/Instagram
