@@ -1,17 +1,16 @@
 {
-  "version": "4.9.35",
-  "date": "2026-12-18",
-  "url": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.35/Kobi-Setup.exe",
-  "macVersion": "4.9.35",
-  "urlMacArm64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.35/Kobi-Mac-arm64.dmg",
-  "urlMacX64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.35/Kobi-Mac-x64.dmg",
+  "version": "4.9.36",
+  "date": "2026-12-22",
+  "url": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.36/Kobi-Setup.exe",
+  "macVersion": "4.9.36",
+  "urlMacArm64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.36/Kobi-Mac-arm64.dmg",
+  "urlMacX64": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.36/Kobi-Mac-x64.dmg",
   "page": "https://hiagorzandonadi.github.io/kobi/",
-  "linuxVersion": "4.9.35",
-  "urlLinux": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.35/Kobi-Linux.AppImage",
+  "linuxVersion": "4.9.36",
+  "urlLinux": "https://github.com/hiagorzandonadi/kobi/releases/download/v4.9.36/Kobi-Linux.AppImage",
   "notes": [
-    "Voz nova: J.A.R.V.I.S. 2.0, vitalícia. Roda no seu PC, sem internet e sem gastar falas. Lançamento por R$ 49,90 até 25/12 (depois R$ 69,90). Quem já tem um pacote de falas do J.A.R.V.I.S. ganha de graça. Fica em Voz, ao lado da voz do J.A.R.V.I.S., com prévia para ouvir antes.",
-    "Entender a voz sem internet: o Parakeet agora é um download à parte (Cérebro → Parakeet → Baixar agora), assim o instalador do Kobi continua leve.",
-    "Proteção com rosto (opcional): o Kobi pode bloquear a tela ao ligar o PC e liberar quando reconhece seu rosto, com senha de reserva. Vem desligada; você liga se quiser.",
-    "Melhorias no Modo J.A.R.V.I.S. e correções gerais."
+    "Novo: Modo Espião (aba própria, embaixo de Música). Quando você sai da frente do PC, o Kobi esconde a barra de tarefas e os ícones (no Windows); quando você volta, aparece o Face ID, ele reconhece seu rosto e devolve tudo. Vem desligado; você liga se quiser.",
+    "Corrigido: a voz J.A.R.V.I.S. 2.0 (e as outras vozes do PC) não saía em alguns computadores. O Kobi agora confere o motor de voz e conserta sozinho se ele ficou pela metade.",
+    "Correções gerais."
   ]
 }
