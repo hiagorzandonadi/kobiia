@@ -207,10 +207,10 @@ fbq('track', 'PageView');
       <span class="chk"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <div><b>Adicionar a voz J.A.R.V.I.S. 2.0</b><span class="tag">vitalícia</span>
         <p>Paga uma vez, é sua pra sempre. Falas ilimitadas, roda no seu PC.</p></div>
-      <span class="price"><s style="color:var(--mist);font-weight:600">R$ 69,90</s> + R$ 49,90</span>
+      <span class="price">+ R$ 69,90</span>
     </div>
     <div class="bbody">
-    <div class="fine" style="font-size:13.5px">Já chega liberada no seu Kobi, com o e-mail da compra. Preço de lançamento até 25/12.</div>
+    <div class="fine" style="font-size:13.5px">Já chega liberada no seu Kobi, com o e-mail da compra.</div>
     <button class="listen" id="listen" type="button"><span>▶</span>Ouvir a voz</button>
     </div>
   </div>
@@ -235,7 +235,7 @@ fbq('track', 'PageView');
 
 <script>
 (function () {
-  var KOBI = 89.90, J2 = 49.90, J2_OFERTA = '889943b', J2_ANT_OFERTA = 'onuomah'; // J2_OFERTA = id da oferta 'Kobi + voz J.A.R.V.I.S. 2.0' na Cakto (vazio = extra escondido)
+  var KOBI = 89.90, J2 = 69.90, J2_OFERTA = '889943b', J2_ANT_OFERTA = 'onuomah'; // J2_OFERTA = id da oferta 'Kobi + voz J.A.R.V.I.S. 2.0' na Cakto (vazio = extra escondido)
   var on = false, ANT = 0, ant = false, SO = '';
   var $ = function (id) { return document.getElementById(id); };
   function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
@@ -265,7 +265,7 @@ fbq('track', 'PageView');
   });
   $('bumpHead').addEventListener('click', toggle);
   $('bumpHead').addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
-  var J2_ATE = Date.parse('2026-12-25T23:59:00-03:00'); // depois disso a oferta da Cakto muda de preço (159,80) e aqui vira J2 = 69,90
+  var J2_ATE = Date.parse('2099-12-31T23:59:00-03:00'); // depois disso a oferta da Cakto muda de preço (159,80) e aqui vira J2 = 69,90
   function j2Pode() { return (J2_OFERTA && Date.now() < J2_ATE && (!CUPOM || CUPOM.toUpperCase() === 'NATAL30')) || /[?&]j2demo/.test(location.search); }
   var au = new Audio(), si = 0, SAMPLES = ['audio/jarvis2-amostra.mp3'];
   au.addEventListener('ended', function () { $('listen').classList.remove('playing'); $('listen').lastChild.textContent = 'Ouvir de novo'; });
