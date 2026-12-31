@@ -944,19 +944,19 @@ footer{font-size:14.5px}
 <div id="promo12" hidden><div class="in">
  <div class="bf">🎆 PROMOÇÃO DE <em>ANO NOVO</em><small id="bfSub"></small></div>
  <div class="off"><span class="pct" id="bfPct">-30%</span><div class="preco">Kobi vitalício <br>de <s>R$ 89,90</s> por <b id="bfPreco">R$ 62,90</b></div></div>
- <div class="ate"><span class="quando" id="bfQuando">⏰ Até 01/01</span><span class="cd" id="promo12cd"></span></div>
+ <div class="ate"><span class="quando" id="bfQuando">⏰ Até 04/01</span><span class="cd" id="promo12cd"></span></div>
  <a href="comprar.html" id="promo12go" class="go">🥂 Garantir no Ano Novo</a>
 </div><div class="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <script>
 (function(){
-  var FASES = [{ate:'2026-12-18T00:00:00-03:00',mostra:'2026-12-17T12:00:00-03:00',cupom:'RENATURBO',pct:72,preco:'25,00',sub:'🦌⚡ SUPER OFERTA RENA TURBINADA · SÓ HOJE ATÉ 00:00',tag:'NATAL',go:'🦌 Garantir por R$ 25',titulo:'🎄 NATAL · SUPER OFERTA <em>RENA TURBINADA</em> 🦌',urgente:1},{ate:'2026-12-25T23:59:00-03:00',mostra:'2026-12-25T23:59:00-03:00',cupom:'NATAL30',pct:30,preco:'62,90',sub:'SÓ ATÉ O NATAL',tag:'NATAL'},{ate:'2027-01-01T23:59:00-03:00',mostra:'2027-01-01T23:59:00-03:00',cupom:'ANONOVO27',pct:30,preco:'62,90',voz:'59,90',sub:'SÓ ATÉ 01/01',tag:'ANO NOVO',go:'🥂 Garantir no Ano Novo',titulo:'🎆 PROMOÇÃO DE <em>ANO NOVO</em>'}];
+  var FASES = [{ate:'2026-12-18T00:00:00-03:00',mostra:'2026-12-17T12:00:00-03:00',cupom:'RENATURBO',pct:72,preco:'25,00',sub:'🦌⚡ SUPER OFERTA RENA TURBINADA · SÓ HOJE ATÉ 00:00',tag:'NATAL',go:'🦌 Garantir por R$ 25',titulo:'🎄 NATAL · SUPER OFERTA <em>RENA TURBINADA</em> 🦌',urgente:1},{ate:'2026-12-25T23:59:00-03:00',mostra:'2026-12-25T23:59:00-03:00',cupom:'NATAL30',pct:30,preco:'62,90',sub:'SÓ ATÉ O NATAL',tag:'NATAL'},{ate:'2027-01-04T23:59:00-03:00',mostra:'2027-01-04T23:59:00-03:00',cupom:'ANONOVO27',combo:{de:'159,80',por:'82,90',ant:'68,90',oferta:'vb9i8xj',ofertaAnt:'rjppgtc',soKobiAnt:'dzg4i8s'},pct:30,preco:'62,90',voz:'59,90',sub:'SÓ ATÉ 04/01',tag:'ANO NOVO',go:'🥂 Garantir no Ano Novo',titulo:'🎆 PROMOÇÃO DE <em>ANO NOVO</em>'}];
   var CQ = (new URLSearchParams(location.search).get('cupom') || '').trim().toUpperCase();
   if (/^SEGUIU(35)?$/.test(CQ)) FASES = [{ate:'2026-11-27T15:00:00-03:00',mostra:'2026-11-27T15:00:00-03:00',cupom:CQ,pct:44,preco:'50,00',sub:'PREÇO DE SEGUIDOR 🖤',tag:'SEGUIDOR',go:'🖤 Garantir meu preço de seguidor'}];
   var el = document.getElementById('promo12');
   var F = FASES.filter(function(f){ return Date.now() < Date.parse(f.ate); })[0];
   if (!el || !F) { if (el) el.remove(); return; }
   var FIM = Date.parse(F.ate), M = new Date(Date.parse(F.mostra)), AN = F.tag === 'ANO NOVO';
-  window.KOBI_PRECO = F.preco; if (AN) window.KOBI_FESTA = 1; // chapéu de festa no Kobi (KOBI.svg)
+  var CB = F.combo; if (CB) document.documentElement.classList.add('combo'); window.KOBI_PRECO = CB ? CB.por : F.preco; if (AN) window.KOBI_FESTA = 1; // chapéu de festa no Kobi (KOBI.svg)
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   var hoje = new Date(); var dia = new Date(M.getFullYear(), M.getMonth(), M.getDate()), h0 = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
   var dd = Math.round((dia - h0) / 864e5), quando = dd === 0 ? 'hoje' : dd === 1 ? 'amanhã' : 'dia';
@@ -965,6 +965,7 @@ footer{font-size:14.5px}
   document.getElementById('bfPreco').textContent = 'R$ ' + F.preco;
   document.getElementById('bfSub').textContent = F.sub;
   if (F.titulo) el.querySelector('.bf').innerHTML = F.titulo;
+  if (CB) { el.className = 'fina'; el.innerHTML = '<a id="promo12go2" href="comprar.html"><span class="fg f1"><svg viewBox="0 0 40 40" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M26.0 20.0L37.0 20.0" stroke="#fff3c4"/><path d="M25.2 23.0L31.3 26.5" stroke="#ffd75e"/><path d="M23.0 25.2L28.5 34.7" stroke="#fff3c4"/><path d="M20.0 26.0L20.0 33.0" stroke="#ffd75e"/><path d="M17.0 25.2L11.5 34.7" stroke="#fff3c4"/><path d="M14.8 23.0L8.7 26.5" stroke="#ffd75e"/><path d="M14.0 20.0L3.0 20.0" stroke="#fff3c4"/><path d="M14.8 17.0L8.7 13.5" stroke="#ffd75e"/><path d="M17.0 14.8L11.5 5.3" stroke="#fff3c4"/><path d="M20.0 14.0L20.0 7.0" stroke="#ffd75e"/><path d="M23.0 14.8L28.5 5.3" stroke="#fff3c4"/><path d="M25.2 17.0L31.3 13.5" stroke="#ffd75e"/></svg></span><span class="fg f2"><svg viewBox="0 0 40 40" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M26.0 20.0L37.0 20.0" stroke="#fff"/><path d="M25.2 23.0L31.3 26.5" stroke="#8fb4ff"/><path d="M23.0 25.2L28.5 34.7" stroke="#fff"/><path d="M20.0 26.0L20.0 33.0" stroke="#8fb4ff"/><path d="M17.0 25.2L11.5 34.7" stroke="#fff"/><path d="M14.8 23.0L8.7 26.5" stroke="#8fb4ff"/><path d="M14.0 20.0L3.0 20.0" stroke="#fff"/><path d="M14.8 17.0L8.7 13.5" stroke="#8fb4ff"/><path d="M17.0 14.8L11.5 5.3" stroke="#fff"/><path d="M20.0 14.0L20.0 7.0" stroke="#8fb4ff"/><path d="M23.0 14.8L28.5 5.3" stroke="#fff"/><path d="M25.2 17.0L31.3 13.5" stroke="#8fb4ff"/></svg></span><b><i>Promoção de </i>Ano Novo</b><s>R$ ' + CB.de + '</s><strong>R$ ' + CB.por + '</strong><span class="fim" aria-label="Tempo que falta"><span id="promo12cd"></span></span><span class="fg f3"><svg viewBox="0 0 40 40" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M26.0 20.0L37.0 20.0" stroke="#fff3c4"/><path d="M25.2 23.0L31.3 26.5" stroke="#ffd75e"/><path d="M23.0 25.2L28.5 34.7" stroke="#fff3c4"/><path d="M20.0 26.0L20.0 33.0" stroke="#ffd75e"/><path d="M17.0 25.2L11.5 34.7" stroke="#fff3c4"/><path d="M14.8 23.0L8.7 26.5" stroke="#ffd75e"/><path d="M14.0 20.0L3.0 20.0" stroke="#fff3c4"/><path d="M14.8 17.0L8.7 13.5" stroke="#ffd75e"/><path d="M17.0 14.8L11.5 5.3" stroke="#fff3c4"/><path d="M20.0 14.0L20.0 7.0" stroke="#ffd75e"/><path d="M23.0 14.8L28.5 5.3" stroke="#fff3c4"/><path d="M25.2 17.0L31.3 13.5" stroke="#ffd75e"/></svg></span><span class="fg f4"><svg viewBox="0 0 40 40" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M26.0 20.0L37.0 20.0" stroke="#fff"/><path d="M25.2 23.0L31.3 26.5" stroke="#9BF35A"/><path d="M23.0 25.2L28.5 34.7" stroke="#fff"/><path d="M20.0 26.0L20.0 33.0" stroke="#9BF35A"/><path d="M17.0 25.2L11.5 34.7" stroke="#fff"/><path d="M14.8 23.0L8.7 26.5" stroke="#9BF35A"/><path d="M14.0 20.0L3.0 20.0" stroke="#fff"/><path d="M14.8 17.0L8.7 13.5" stroke="#9BF35A"/><path d="M17.0 14.8L11.5 5.3" stroke="#fff"/><path d="M20.0 14.0L20.0 7.0" stroke="#9BF35A"/><path d="M23.0 14.8L28.5 5.3" stroke="#fff"/><path d="M25.2 17.0L31.3 13.5" stroke="#9BF35A"/></svg></span></a>'; document.getElementById('promo12go2').href = 'comprar.html' + location.search; }
   if (F.urgente) { (function(){ var st = document.createElement('style'); st.textContent = "#bfQuando.urg{background:#ff2d55;color:#fff;padding:3px 10px;border-radius:999px;font-weight:800;display:inline-block;animation:urgP 1s ease-in-out infinite}@keyframes urgP{50%{transform:scale(1.08);box-shadow:0 0 16px #ff2d55}}#urgPill{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:linear-gradient(90deg,#ff2d55,#ff7a00);color:#fff;font:800 15px/1.2 system-ui,sans-serif;padding:12px 20px;border-radius:999px;box-shadow:0 8px 30px rgba(255,45,85,.55);text-decoration:none;white-space:nowrap;animation:urgB 1.4s ease-in-out infinite}#urgPill b{font-variant-numeric:tabular-nums}@keyframes urgB{50%{box-shadow:0 8px 42px rgba(255,122,0,.95);transform:translateX(-50%) scale(1.04)}}@media(max-width:560px){#urgPill{font-size:13px;padding:10px 14px;bottom:12px}}"; document.head.appendChild(st); var q = document.getElementById('bfQuando'); q.textContent = '🚨 SÓ ATÉ MEIA-NOITE DE HOJE'; q.classList.add('urg'); var p = document.createElement('a'); p.id = 'urgPill'; p.href = 'comprar.html' + location.search; document.body.appendChild(p); function pd(n){ return (n < 10 ? '0' : '') + n; } function up(){ var s = Math.max(0, Math.floor((FIM - Date.now()) / 1000)); p.innerHTML = '🚨 R$ 25 só até meia-noite · faltam <b>' + pd(Math.floor(s / 3600)) + ':' + pd(Math.floor(s % 3600 / 60)) + ':' + pd(s % 60) + '</b> →'; } up(); setInterval(up, 1000); })(); }
   el.hidden = false;
   if (F.go) { var g0 = document.getElementById('promo12go'); if (g0) g0.textContent = F.go; }
@@ -973,13 +974,14 @@ footer{font-size:14.5px}
     var s = Math.max(0, Math.floor((FIM - Date.now()) / 1000));
     if (!s) { location.reload(); return; }
     var d = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
-    document.getElementById('promo12cd').innerHTML = (d ? '<span>' + d + 'd</span>' : '') + '<span>' + pad(hh) + 'h</span><span>' + pad(m) + 'm</span><span>' + pad(ss) + 's</span>';
+    document.getElementById('promo12cd').innerHTML = (d ? '<span>' + d + 'd</span>' : '') + '<span>' + pad(hh) + 'h</span><span>' + pad(m) + 'm</span><span>' + pad(ss) + 's</span>'; if (CB) document.getElementById('promo12cd').innerHTML = (d ? '<u>' + d + '<small>d</small></u>' : '') + '<u>' + hh + '<small>h</small></u><u>' + (m < 10 ? '0' : '') + m + '<small>m</small></u><u>' + (ss < 10 ? '0' : '') + ss + '<small>s</small></u>';
   }
   tick(); setInterval(tick, 1000);
   function botoes(){
     [].forEach.call(document.querySelectorAll('[data-buy]'), function(b){
-      if (b.classList.contains('bf-btn')) return;
+      if (b.classList.contains('bf-btn') || b.classList.contains('cp')) return;
       b.classList.add('bf-btn'); b.setAttribute('data-bf', '-' + F.pct + '% ' + (F.tag || 'NATAL'));
+      if (CB) { if (/89,90/.test(b.innerHTML)) b.innerHTML = 'Comprar o Kobi <span class="promo-old">R$ ' + CB.de + '</span> <span class="promo-new">R$ ' + CB.por + '</span>'; return; }
       b.innerHTML = b.innerHTML.replace(/R\$ ?89,90/, '<span class="promo-old">R$ 89,90</span><span class="promo-new">R$ ' + F.preco + '</span>');
     });
   }
@@ -1017,15 +1019,269 @@ footer{font-size:14.5px}
     }
     n.innerHTML = h; document.body.appendChild(n);
   }
-  function pronto(){ botoes(); precos(); anoNovo(); confete(); }
+  function pronto(){ botoes(); precos(); } // 30/12: sem confetes e sem fogos (pedido do dono)
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pronto); else pronto();
 })();
 </script>
-<style id="nupd-css">.nav nav a.nupd::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#9BF35A;margin-left:6px;vertical-align:middle;box-shadow:0 0 8px #9BF35A}.nav nav a{white-space:nowrap}.nupd-m{display:none}@media (max-width:1100px){.nav nav{gap:15px!important;font-size:14px!important}.nav nav a[href$="#demo"]:not(.nvid){display:none}}@media (max-width:960px){.nav nav{gap:12px!important}.nav nav a[href$="#instalar"]{display:none}}@media (max-width:820px){.nupd-m{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-left:auto;padding:7px 12px;border-radius:99px;background:#9bf35a1f;color:#9BF35A;font-weight:700;font-size:13.5px;text-decoration:none;flex:none}.nupd-m+.nvid-m,.nupd-m+.btn,.nupd-m+a.btn{margin-left:8px!important}}@media (max-width:900px){.nav nav{gap:10px!important}.nav nav a[href$="#jarvis"]{display:none}}@media (max-width:600px){.nupd-m{width:34px;height:34px;padding:0;justify-content:center;font-size:0}.nupd-m::before{content:"✨";font-size:15px}.nupd-m+.nvid-m{width:34px;height:34px;padding:0!important;justify-content:center;font-size:0!important}.nupd-m+.nvid-m::before{content:"▶";font-size:13px;margin-left:2px}}@media (max-width:400px){.nav .wrap{gap:8px!important}.nupd-m{width:32px;height:32px}.nupd-m+.btn,.nupd-m+a.btn{margin-left:0!important}.nav .wrap:has(.nvid-m) .brand{font-size:0!important;gap:0!important}.nupd-m+.nvid-m+.btn{margin-left:0!important}}@media (max-width:340px){.nav .wrap:has(.nupd-m) .brand{font-size:0!important;gap:0!important}}</style><style id="nupd-b">.nav nav a.nupd{position:relative;display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 8px;border-radius:99px;color:#0D0E1A!important;font-weight:800;font-size:13.5px;line-height:1.5;background:linear-gradient(90deg,#9BF35A,#5AD8FF,#9BF35A);background-size:200% 100%;animation:nupdB 4s linear infinite;box-shadow:0 0 10px rgba(155,243,90,.3)}.nav nav a.nupd::before{content:"✨"}.nav nav a.nupd::after{content:"NOVO"!important;position:absolute;top:-8px;right:-10px;width:auto!important;height:auto!important;margin:0!important;padding:1px 5px;border-radius:6px;background:#FF7AC8!important;color:#fff;font:800 8.5px/1.4 system-ui;letter-spacing:.04em;box-shadow:none!important}.nav .btn{white-space:nowrap;flex:none}.nav nav{align-items:center;margin-left:auto!important;margin-right:auto!important;padding-inline:24px}.nav nav a.nvid,.nvid-m{display:none!important}.nav [data-buy].bf-btn{padding:13px 26px 9px}@keyframes nupdB{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.nav nav a.nupd{animation:none}}</style><style id="vopen-verde">#vopen{background:#9BF35A!important;color:#0D0E1A!important;border-color:#9BF35A!important;box-shadow:0 0 22px rgba(155,243,90,.35)}#vopen:hover{filter:brightness(1.08)}</style><header class="nav"><link rel="icon" type="image/png" href="kobi-icon.png"><link rel="apple-touch-icon" href="kobi-icon.png"><meta property="og:image" content="https://hiagorzandonadi.github.io/kobi/kobi-icon.png"><div class="wrap">
+<style id="demo3012">
+/* 30/12: barra de cima, funções, novidades, oferta e página mais curta no celular */
+html.combo .sem-combo{display:none!important}html:not(.combo) .com-combo{display:none!important}
+html{scroll-padding-top:84px}
+/* faixa da promoção: uma linha só */
+#promo12.fina{background:none;border:0;box-shadow:none;overflow:visible;padding:8px 12px 4px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#promo12.fina::before,#promo12.fina::after{display:none!important}
+#promo12.fina a{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:14px;width:fit-content;max-width:100%;height:50px;margin:0 auto;padding:0 74px;border-radius:14px;background:linear-gradient(90deg,#2b1c66,#17205c 50%,#0f3a57);border:1.5px solid #e2b84a;color:#fff;text-decoration:none;white-space:nowrap;line-height:1;font-size:16px}#promo12.fina b{font-weight:800;color:#ffe08a}#promo12.fina i{font-style:normal}
+#promo12.fina s{color:#b9c0e6}#promo12.fina strong{font:800 20px/1 var(--font-display);letter-spacing:-.01em;margin-left:-4px;background:#9BF35A;color:#10140a;border-radius:8px;padding:6px 9px}
+#promo12.fina .fim,#promo12.fina #promo12cd{display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;margin:0}#promo12.fina #promo12cd u{display:flex;align-items:baseline;gap:2px;text-decoration:none;background:rgba(255,255,255,.14);border-radius:7px;padding:6px 7px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;min-width:0}#promo12.fina #promo12cd u small{font-size:11.5px;font-weight:600;color:#cfd5f5}
+#promo12.fina .fg{position:absolute;width:40px;height:40px;pointer-events:none}#promo12.fina .fg svg{width:100%;height:100%;display:block;animation:fgAb 2.8s ease-out infinite}.fg.f1{left:4px;top:-4px}.fg.f2{left:36px;top:16px;scale:.68}.fg.f3{right:4px;top:12px}.fg.f4{right:38px;top:-8px;scale:.68}.fg.f2 svg{animation-delay:.9s!important}.fg.f3 svg{animation-delay:1.5s!important}.fg.f4 svg{animation-delay:.4s!important}
+@keyframes fgAb{0%{transform:scale(.15);opacity:0}25%{opacity:1}55%{transform:scale(1);opacity:1}100%{transform:scale(1.12);opacity:.12}}@media (prefers-reduced-motion:reduce){#promo12.fina .fg svg{animation:none}}
+@media (max-width:620px){#promo12.fina{padding:8px 8px 2px}#promo12.fina a{gap:6px;height:46px;padding:0 6px;font-size:13.5px;width:100%}#promo12.fina b i{display:none}#promo12.fina s{font-size:11.5px}#promo12.fina strong{font-size:15px;padding:5px 6px;margin-left:-2px}#promo12.fina .fim,#promo12.fina #promo12cd{display:flex!important;gap:3px}#promo12.fina #promo12cd u{padding:5px 4px;gap:1px;font-size:12.5px}#promo12.fina #promo12cd u small{font-size:10px}#promo12.fina .fg{opacity:.4;z-index:0}#promo12.fina a>:not(.fg){position:relative;z-index:1}.fg.f2,.fg.f4{display:none}}
+@media (max-width:389px){#promo12.fina a{gap:5px;font-size:12.5px}#promo12.fina s{font-size:10.5px}#promo12.fina strong{font-size:14px;padding:5px}#promo12.fina #promo12cd{gap:2px}#promo12.fina #promo12cd u{font-size:12px;padding:5px 3px}}
+[data-buy].bf-btn .promo-old{opacity:.75!important;text-decoration:line-through;margin:0 3px 0 8px!important}
+/* barra de cima */
+.tb{position:sticky;top:0;z-index:30;padding:10px 16px 0;pointer-events:none}
+.tb-in{pointer-events:auto;max-width:860px;margin:0 auto;height:58px;padding:0 8px 0 18px;display:flex;align-items:center;gap:8px;background:rgba(10,11,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.tb .brand{font-size:20px;margin-right:auto;color:#fff}
+.tb nav{display:flex;gap:2px}.tb nav a,.tb nav button{font:600 14.5px "Plus Jakarta Sans",system-ui,sans-serif;color:#c3c8e0;text-decoration:none;padding:11px 13px;border-radius:12px;background:none;border:0;cursor:pointer}.tb nav a:hover,.tb nav button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.tb .cp{height:42px;padding:0 20px;border:0;border-radius:13px;background:#fff;color:#0d0f18;font:700 14.5px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;margin-left:8px}.tb .cp:hover{background:#e6e9ff}
+.tb .mn{display:none;width:44px;height:44px;border:0;background:none;color:#fff;border-radius:12px;cursor:pointer;place-items:center}
+.tb nav a{white-space:nowrap}.tb nav a.nov{color:#9BF35A}.tb nav a.nov::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9BF35A;margin-left:7px;vertical-align:1px}.tb nav a.nov:hover{color:#b8ff80;background:rgba(155,243,90,.12)}.tb .nov-m{display:none;color:#9BF35A;background:rgba(155,243,90,.14);border-radius:11px;padding:10px 11px;font:700 13.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none}
+@media (max-width:900px){.tb{padding:8px 10px 0}.tb-in{height:54px;padding:0 6px 0 14px;border-radius:17px;position:relative}.tb .mn{display:grid}.tb .nov-m{display:block}.tb .cp{height:40px;padding:0 16px;margin-left:0}
+.tb nav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:#0b0c14;border-radius:17px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.6)}.tb.ab nav{display:flex}.tb nav a,.tb nav button{font-size:16px;padding:13px 14px;text-align:left}}
+/* botões de comprar: sem dourado e sem selo */
+[data-buy].bf-btn{background:#9BF35A!important;color:#10140a!important;box-shadow:none!important}[data-buy].bf-btn::after{display:none!important}[data-buy].bf-btn .promo-old{color:#10140a!important;opacity:.62;font-weight:600;margin-right:2px}[data-buy].bf-btn .promo-new{color:#10140a}
+.amount .an-de{color:var(--mist)}
+/* o que ele faz */
+.fx{padding-block:76px}.fx h2,.nvd h2{font-size:clamp(32px,5vw,52px);line-height:1.04;margin:0 0 30px;max-width:16em}
+.fx-g{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:36px;align-items:start}
+.fx-l{display:flex;flex-direction:column}
+.fx-l button{position:relative;display:block;width:100%;text-align:left;padding:13px 0;border:0;border-bottom:1px solid rgba(255,255,255,.09);background:none;color:#8d94b8;cursor:pointer;font-family:"Plus Jakarta Sans",system-ui,sans-serif;transition:color .2s}
+.fx-l b{display:none}.fx-l span{font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.01em}.fx-l button:hover{color:#d5daf2}.fx-l [aria-pressed=true]{color:#fff}.fx-l [aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:#9BF35A;transform-origin:left;animation:kdBa var(--d,9s) linear both}.fx-l button:focus-visible{outline:2px solid #7CC7FF;outline-offset:2px}
+.fx-s{display:flex;flex-direction:column;min-width:0}
+.fx-t{padding-top:18px}.fx-t h3{font-size:22px;margin:0 0 5px;color:#fff}.fx-t p{font-size:16.5px;line-height:1.5;color:#c3c8e0;margin:0;max-width:34em;min-height:3em}
+.fx-m{margin:26px 0 0;color:var(--mist);font-size:15.5px;line-height:1.6;max-width:62em}.fx-m b{color:var(--ink)}
+@media (max-width:820px){.fx{padding-block:48px}.fx h2,.nvd h2{margin-bottom:18px}.fx-g{grid-template-columns:minmax(0,1fr);gap:14px}
+.fx-l{flex-direction:row;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.fx-l::-webkit-scrollbar{display:none}.fx-l button{overflow:hidden;width:auto;flex:none;min-height:44px;padding:0 16px;border:0;border-radius:13px;background:rgba(255,255,255,.07);color:#c3c8e0}.fx-l b{display:inline;font-size:14.5px}.fx-l span{display:none}.fx-l [aria-pressed=true]{background:#fff;color:#0d0f18}.fx-l [aria-pressed=true]::after{bottom:0;height:3px;background:#4f9a1c}
+.fx-t{padding-top:14px}.fx-t h3{display:none}.fx-t p{font-size:15.5px}.fx-m{margin-top:16px;font-size:14.5px}}
+/* novidades */
+.nvd{padding-block:76px;background:#0c0e19}.nvd h2{margin-bottom:10px}.nvd .sb{color:var(--mist);font-size:17px;margin:0 0 28px;max-width:44em}
+.nv-e{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:40px}
+.nv-e figure{margin:0}.nv-m{height:142px;border-radius:18px;background:#33407c;position:relative;overflow:hidden}.nv-e figure:nth-child(2) .nv-m{background:#5a3f78}.nv-e figure:nth-child(3) .nv-m{background:#2b5f6d}.nv-e figure:nth-child(4) .nv-m{background:#6a4650}.nv-e figure:nth-child(5) .nv-m{background:#3b4a56}
+.nv-n{position:absolute;top:0;left:50%;transform:translateX(-50%);width:86%;height:98px;background:#000;border-radius:0 0 15px 15px;padding:12px;display:grid;gap:7px}
+.nv-n i{display:block;border-radius:5px;background:#23262f}.nv-n .v{background:#9BF35A}.nv-n .c{background:linear-gradient(140deg,#ff7a5c,#5b2a86)}
+.nv-e figcaption{margin-top:10px;font-weight:700;font-size:15.5px}.nv-e figcaption small{display:block;font-weight:500;font-size:13.5px;color:var(--mist);line-height:1.4;margin-top:2px}
+.nv-l{columns:3;column-gap:36px}.nv-l div{break-inside:avoid;padding:0 0 22px}.nv-l b{display:block;font-size:17px;margin-bottom:3px}.nv-l p{font-size:15px;line-height:1.5;color:var(--mist);margin:0}
+.nvd .tds{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:14px;background:rgba(255,255,255,.09);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer}.nvd .mm{display:none}
+@media (max-width:900px){.nv-l{columns:2}}
+@media (max-width:820px){.nvd{padding-block:48px}.nvd .sb{font-size:16px;margin-bottom:18px}.nv-e{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 26px;padding:0 16px;scroll-padding:16px;gap:12px;scrollbar-width:none}.nv-e::-webkit-scrollbar{display:none}.nv-e figure{flex:0 0 218px;scroll-snap-align:start}
+.nv-l{columns:1}.nv-l div{padding-bottom:16px}.nv-l:not(.td) div:nth-child(n+6){display:none}.nvd .mm{display:inline-flex;margin-right:8px}}
+/* oferta */
+.ofk{max-width:900px;margin:0 auto;border-radius:30px;background:#e9ecff;color:#14172b;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;text-align:left}
+.ofk>div{padding:40px}.ofk h2{font-size:clamp(30px,4.4vw,44px);line-height:1.04;margin:0 0 20px;color:#14172b}.ofk ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:16.5px;line-height:1.4}.ofk li{display:flex;gap:11px}.ofk li::before{content:"";flex:none;width:18px;height:10px;border:solid #3c46b8;border-width:0 0 3px 3px;transform:rotate(-45deg) scale(.7);margin-top:4px}
+.ofk .pr{background:#3c46b8;color:#fff;display:flex;flex-direction:column;justify-content:center}.ofk .pr small{font-size:16px}.ofk .pr s{opacity:.8}.ofk .pr strong{font:800 clamp(52px,7vw,72px)/1 var(--font-display,inherit);letter-spacing:-.03em;margin:6px 0 8px;white-space:nowrap}.ofk .pr p{margin:0 0 20px;font-size:15.5px}
+.ofk .btn{width:100%;min-height:54px;font-size:17px}.ofk .nt{font-size:13.5px;line-height:1.5;margin:14px 0 0!important;color:rgba(255,255,255,.86)}
+.jv-inc{border-radius:18px;background:#e9ecff;color:#14172b;padding:20px;font-size:16px;line-height:1.5}.jv-inc b{display:block;font-size:19px;margin-bottom:4px}
+@media (max-width:760px){.ofk{grid-template-columns:1fr;border-radius:24px}.ofk>div{padding:26px 20px}.ofk ul{font-size:15.5px;gap:9px}}
+/* celular: página bem mais curta */
+@media (max-width:720px){
+.hero{padding-block:26px 16px!important}.hero h1{font-size:42px!important;margin-top:8px!important}.hero .lead{font-size:16.5px!important;margin-top:12px!important}.hero .ctas{margin-top:18px!important;gap:8px!important}.hero .nx-badges{display:none!important}
+section.nx-tight,.jvx{padding-block:40px!important}
+#integracoes .nx-int{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#integracoes .nx-ic{padding:10px!important;align-items:center!important;gap:9px!important;min-height:0!important}#integracoes .nx-ic div span{display:none!important}#integracoes .nx-ic .lg{width:34px!important;height:34px!important;flex:none}#integracoes .nx-ic b{font-size:14px!important;line-height:1.25!important}#integracoes .nx-int-g{margin-top:16px!important}#integracoes .nx-int-g h3{font-size:15px!important;margin-bottom:8px!important}
+section:has(>.wrap>#moods),.guarantees{display:none!important}
+.jvx-feats{display:none!important}.jvx-grid{gap:18px!important}
+.stats{grid-template-columns:1fr 1fr!important;gap:8px!important}.stat{padding:14px!important}.stat b{font-size:26px!important}.stat span{font-size:13.5px!important;line-height:1.4!important}
+#instalar .steps{gap:10px!important}#instalar .steps li{padding-block:8px!important;margin:0!important}#instalar .steps li:nth-child(n+4){display:none!important}#instalar .req:nth-child(n+3){display:none!important}
+.final{padding-block:36px!important}
+#integracoes .nx-ic .lg.duo{width:auto!important}
+#depoimentos .dp-phones{position:relative;display:flex!important;overflow-x:auto!important;flex-wrap:nowrap!important;width:auto!important;max-width:100vw!important;min-width:0!important;scroll-snap-type:x mandatory;gap:12px!important;margin:0 -16px!important;padding:0 16px 6px;scroll-padding:16px;scrollbar-width:none;align-items:flex-start}#depoimentos .dp-phones::-webkit-scrollbar{display:none}#depoimentos .dp-phone{flex:0 0 268px!important;width:268px;margin:0!important;scroll-snap-align:start}#depoimentos .dp-phone img{height:330px!important;object-fit:cover;object-position:top}
+#promo12.fina a{width:100%;height:36px;padding:0 10px;gap:9px;font-size:13px}#promo12.fina .fim{display:none}#promo12.fina strong{font-size:17px;margin-left:-3px}}
+/* promoção no começo da página */
+@media(max-width:720px){.nx-badges{display:none!important}}
+.ofk .vl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:6px 0 8px}.ofk .pr .vl strong{margin:0}.ofk .vl span{padding:6px 12px;border-radius:9px;background:#9BF35A;color:#101a06;font-weight:800;font-size:13.5px;line-height:1.2;white-space:nowrap}
+.ofk .nt{display:block}
+.ofk .vl{flex-wrap:nowrap;gap:12px}.ofk .vl span{white-space:normal;width:min-content;font-size:13px;padding:7px 11px}
+
+/* apresentação: entalho preto e fundo iguais aos da tela principal */
+#vnotch.notch.st-jarvis{background:#000;box-shadow:0 18px 50px rgba(0,0,0,.5);--sky:#9BF35A}
+#vnotch.st-jarvis .live.vol .vbar i{background:#9BF35A}
+#vnotch.st-jarvis .vorb{background:radial-gradient(circle at 35% 30%,#f4ffe9,#9BF35A 45%,#2c5a12 80%);box-shadow:0 0 10px #9bf35a88}
+#vnotch.st-jarvis .vorb::after{border-color:#9bf35a88;border-top-color:transparent}
+.vmodal{background:#07080f}
+.vdesk{background:radial-gradient(70% 60% at 78% 12%,rgba(133,111,214,.5),transparent 70%),radial-gradient(60% 70% at 12% 90%,rgba(33,120,140,.45),transparent 70%),linear-gradient(165deg,#22305f,#3a2b62 60%,#5a3a5f);border-color:rgba(255,255,255,.12);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.vdesk::before{display:none}
+.vhero .vsub{color:#dfe3f7;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.vprog i b{background:#9BF35A}
+.vpart i:nth-child(3n){background:#9BF35A;box-shadow:0 0 8px #9BF35A}
+/* demonstração do entalho (30/12): roda sozinha, ninguém clica nele; embaixo escolhe o modelo e a função */
+#desk,#scn{display:none!important}
+.kd{max-width:1000px;margin:36px auto 0;text-align:left}
+.kd-t{container-type:inline-size;position:relative;height:480px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:radial-gradient(70% 60% at 78% 12%,rgba(133,111,214,.5),transparent 70%),radial-gradient(60% 70% at 12% 90%,rgba(33,120,140,.45),transparent 70%),linear-gradient(165deg,#22305f,#3a2b62 60%,#5a3a5f);box-shadow:0 30px 80px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none}
+.kd-t *{box-sizing:border-box}
+.kd-n{position:absolute;top:0;left:50%;width:210px;height:38px;transform:translateX(-50%);background:#000;color:#fff;overflow:hidden;border-radius:0 0 18px 18px;box-shadow:0 12px 34px rgba(0,0,0,.5);pointer-events:none;z-index:3;transition:width .55s cubic-bezier(.25,1.15,.4,1),height .55s cubic-bezier(.25,1.1,.4,1),border-radius .4s;font-family:"SF Pro Text",-apple-system,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.35;letter-spacing:0}
+.kd-n.g{border-radius:0 0 26px 26px}
+.kd-p{position:absolute;top:0;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .28s}
+.kd-p.on{opacity:1;transition-delay:.12s}
+.kd-n b{font-weight:700;color:#fff}.kd-n small{font-size:12.5px;color:rgba(255,255,255,.62);font-weight:500}
+.kd-n :is(b,small,span){min-width:0}.kd-el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.kd-n svg{display:block}
+/* pílula e voz */
+.kd-pi{height:38px;display:flex;align-items:center;gap:9px;padding:0 14px;font-weight:600;font-size:13px}
+.kd-pi .kd-el{flex:1}.kd-pi>i{width:7px;height:7px;border-radius:50%;background:#9BF35A;flex:none}
+.kd-ou{min-height:52px;display:flex;align-items:center;gap:11px;padding:9px 18px 10px 14px;font-weight:600;font-size:14.5px}
+.kd-ou>span:nth-child(3){flex:1;line-height:1.3}.kd-ou>i{width:8px;height:8px;border-radius:50%;background:#FF453A;flex:none}
+.kd-on{display:flex;gap:3px;align-items:center;height:18px;flex:none}.kd-on u{width:3px;height:100%;border-radius:2px;background:#9BF35A;transform:scaleY(.25);animation:kdOn .7s ease-in-out infinite alternate}.kd-on u:nth-child(2){animation-delay:-.2s}.kd-on u:nth-child(3){animation-delay:-.45s}.kd-on u:nth-child(4){animation-delay:-.6s}
+@keyframes kdOn{to{transform:scaleY(1)}}
+/* cartões */
+.kd-c{padding:16px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.kd-h{display:flex;align-items:center;gap:10px}.kd-h>i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none}.kd-h>b{font-size:15.5px;flex:1}.kd-h svg{width:16px;height:16px}
+.kd-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}
+.kd-bt{display:flex;gap:8px;flex-wrap:wrap}.kd-bt span{height:34px;padding:0 15px;border-radius:11px;background:rgba(255,255,255,.11);font-size:13.5px;font-weight:600;display:flex;align-items:center;transition:transform .18s,filter .18s}.kd-bt .p{background:#fff;color:#101014}.kd-bt .ap{transform:scale(.92);filter:brightness(.8)}
+.kd-z{display:grid;grid-template-columns:250px 1fr;gap:12px}.kd-zl{display:flex;flex-direction:column;gap:4px}
+.kd-zi{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:13px;transition:background .3s}.kd-zi.on{background:#07331a}.kd-zi>span:nth-child(2){flex:1}.kd-zi b{font-size:14px}.kd-zi>i{width:8px;height:8px;border-radius:50%;background:#FFAE42;flex:none}
+.kd-zd{background:#0f1013;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;min-height:206px}.kd-zd p{margin:0;font-size:14.5px;color:#fff;line-height:1.4}.kd-zd .q{align-self:flex-start;background:#1d1f24;border-radius:12px;padding:7px 12px;font-size:13.5px;color:rgba(255,255,255,.85)}.kd-zd .f{color:#FFAE42;font-weight:700;font-size:13px}.kd-zd .kd-bt{margin-top:auto}
+/* mensagem */
+.kd-m{align-self:flex-end;max-width:94%;background:#0B5C4B;border-radius:16px 4px 16px 16px;padding:9px 14px;font-size:14.5px;line-height:1.42}
+/* mapa */
+.kd-mp{position:relative;height:300px;overflow:hidden;background:#15181d}.kd-mp>svg{position:absolute;inset:-6%;width:112%;height:112%;animation:kdZo 5s cubic-bezier(.3,.6,.3,1) both}@keyframes kdZo{from{transform:scale(1.02)}to{transform:scale(1.28)}}
+.kd-rd{position:absolute;left:50%;top:42%}.kd-rd u{position:absolute;left:-110px;top:-110px;width:220px;height:220px;border-radius:50%;border:2px solid rgba(255,122,107,.8);opacity:0;animation:kdRd 2.1s ease-out infinite}.kd-rd u:nth-child(2){animation-delay:.7s}@keyframes kdRd{from{transform:scale(.05);opacity:1}to{transform:scale(1.3);opacity:0}}
+.kd-pn{position:absolute;width:28px;height:28px;margin:-34px 0 0 -14px;border-radius:50% 50% 0 50%;background:#FF5A4D;border:2px solid #fff;transform:rotate(45deg);box-shadow:3px 3px 10px rgba(0,0,0,.5);display:grid;place-items:center;animation:kdPn .5s cubic-bezier(.3,1.5,.5,1) both}.kd-pn::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}@keyframes kdPn{from{opacity:0;transform:translateY(-34px) rotate(45deg)}}
+.kd-mb{position:absolute;left:0;right:0;bottom:0;padding:46px 22px 16px;background:linear-gradient(transparent,rgba(6,9,13,.94) 58%)}.kd-mb b{display:block;font-size:19px}
+.kd-l{display:flex;flex-direction:column;gap:9px}.kd-i{display:flex;align-items:center;gap:12px;min-height:46px;animation:kdSo .4s ease-out both}.kd-i>em{width:16px;font-style:normal;font-weight:800;font-size:16px;color:rgba(255,255,255,.65);text-align:center}.kd-i>span{flex:1}.kd-i b{font-size:15px}.kd-ft{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none}.kd-i .st{color:#FFD25A;font-weight:700}.kd-i .ab{color:#7FE08A;font-weight:700}.kd-i>strong{font-size:13.5px;color:rgba(255,255,255,.5)}.kd-i>strong.ok{color:#7FE08A}
+@keyframes kdSo{from{opacity:0;transform:translateY(9px)}}
+.kd-qm{display:flex;flex-wrap:wrap;gap:6px 14px}.kd-qm span{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700}.kd-qm i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-style:normal}
+/* lembrete e música */
+.kd-re{display:flex;align-items:center;gap:15px;padding:15px 22px 17px 18px}.kd-re>span{flex:1}.kd-re>span b{font-size:16px}.kd-re>strong{text-align:right;font-size:21px;line-height:1.1}.kd-re>strong small{display:block;margin-top:2px}.kd-re .ph{transform-origin:24px 24px;animation:kdGi 1.3s cubic-bezier(.3,.9,.3,1) both}@keyframes kdGi{from{transform:rotate(-520deg)}}
+.kd-mu{display:flex;align-items:center;gap:15px;padding:14px 22px 16px 16px}.kd-mu>span{flex:1}.kd-mu b{font-size:16.5px}.kd-ca{width:62px;height:62px;border-radius:15px;flex:none;display:grid;place-items:center}.kd-ca svg{width:26px;height:26px}
+.kd-pr{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:9px}.kd-pr u{display:block;height:100%;width:100%;background:#9BF35A;transform-origin:left;animation:kdPr 9s linear both}@keyframes kdPr{from{transform:scaleX(.04)}to{transform:scaleX(.5)}}
+/* início: modelo novo */
+.kd-nv{padding:11px 18px 16px}.kd-st{display:flex;align-items:center;gap:12px;font-size:12px;color:rgba(255,255,255,.75);margin-bottom:12px}.kd-st b{font-size:12.5px}.kd-st span:last-child{margin-left:auto;display:flex;gap:11px}.kd-st svg{width:14px;height:14px}
+.kd-g{display:grid;grid-template-columns:1.25fr 1.1fr .95fr 1.05fr}.kd-g>div{padding:0 16px;border-left:1px solid #1d1f2c;min-width:0}.kd-g>div:first-child{border:0;padding-left:0}.kd-g>div:last-child{padding-right:0}
+.kd-g h6,.kd-an h6{margin:0 0 8px;font:600 12px/1.2 inherit;font-family:inherit;color:rgba(255,255,255,.6)}
+.kd-g1{display:flex;gap:12px;align-items:center}.kd-g1>span:last-child{flex:1}.kd-ct{display:flex;gap:13px;margin-top:9px}.kd-ct svg{width:15px;height:15px}
+.kd-ta{display:flex;align-items:center;gap:8px;font-size:13px;height:25px}.kd-ta>i{width:13px;height:13px;border-radius:50%;border:2px solid #9BF35A;flex:none}.kd-ta.nw{color:#9BF35A;font-weight:700;animation:kdSo .5s .5s both}
+.kd-ky{display:grid;grid-template-columns:repeat(7,1fr);gap:1px 0;text-align:center;font-size:10.5px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}.kd-ky i{font-style:normal;height:17px;line-height:17px}.kd-ky .h{background:#9BF35A;color:#0b1206;border-radius:6px;font-weight:800}
+.kd-w{display:flex;align-items:center;gap:8px;height:31px;font-size:13px}.kd-w .kd-av{width:24px;height:24px;font-size:11px}
+.kd-b{position:absolute;left:50%;transform:translate(-50%,-14px);display:flex;gap:8px;opacity:0;transition:opacity .3s,transform .4s;pointer-events:none;z-index:2}.kd-b.on{opacity:1;transform:translate(-50%,0);transition-delay:.3s}.kd-b>span{display:flex;gap:2px;padding:4px;border-radius:99px;background:#1c1f2b;box-shadow:0 8px 20px rgba(0,0,0,.35)}.kd-b i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff}.kd-b i.on{background:#9BF35A;color:#0b1206}.kd-b svg{width:15px;height:15px}
+/* início: modelo antigo */
+.kd-an{display:grid;grid-template-columns:158px 1fr;gap:16px;padding:16px 18px 18px 14px}.kd-me{display:flex;align-items:center;gap:10px;margin-bottom:10px}.kd-me small{display:block}.kd-me small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#9BF35A;margin-right:5px;vertical-align:1px}
+.kd-nn{display:flex;align-items:center;gap:9px;height:29px;padding:0 10px;border-radius:9px;font-size:13px;font-weight:600;color:rgba(255,255,255,.72)}.kd-nn svg{width:15px;height:15px;flex:none}.kd-nn.on{background:rgba(155,243,90,.13);color:#9BF35A}
+.kd-ma>b{font-size:18px;display:block}.kd-ma>small{display:block;margin-bottom:11px}.kd-2{display:grid;grid-template-columns:1.15fr 1fr;gap:10px}.kd-bx{background:#0e0f12;border:1px solid #1b1d23;border-radius:15px;padding:12px}.kd-in{margin-top:10px;height:38px;border-radius:99px;background:#121317;border:1px solid #1f2128;display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 15px;font-size:13px;color:rgba(255,255,255,.5)}.kd-in i{width:28px;height:28px;border-radius:50%;background:#9BF35A;color:#0b1206;display:grid;place-items:center}.kd-in svg{width:14px;height:14px}
+.kd-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.kd-4 .kd-bx{padding:9px 11px}.kd-4 b{display:block;font-size:17px}
+/* o que a pessoa falou, na base da tela */
+.kd-f{position:absolute;left:16px;right:16px;bottom:18px;text-align:center;z-index:1;opacity:0;transition:opacity .3s;color:#fff;font:600 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;text-shadow:0 1px 10px rgba(0,0,0,.6)}.kd-f.on{opacity:1}
+/* botões embaixo */
+.kd-e{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.kd-mo{display:flex;padding:4px;border-radius:14px;background:rgba(255,255,255,.07);flex:none}.kd-mo button{min-height:44px;padding:0 17px;border:0;border-radius:11px;background:none;color:var(--mist,#aab);font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}.kd-mo button[aria-pressed=true]{background:#fff;color:#101014}
+.kd-fn{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.kd-fn button{position:relative;overflow:hidden;min-height:44px;padding:0 16px;border-radius:13px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}.kd-fn button[aria-pressed=true]{border-color:#9BF35A;color:#9BF35A}.kd-fn button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:#9BF35A;transform:scaleX(0);transform-origin:left}.kd-fn button[aria-pressed=true]::after{animation:kdBa var(--d,9s) linear both}@keyframes kdBa{to{transform:scaleX(1)}}
+.kd-e button:focus-visible{outline:2px solid #7CC7FF;outline-offset:2px}
+@media (max-width:720px){
+.kd{margin-top:26px}.kd-t{height:452px;border-radius:20px}.kd-c{padding:14px 14px 16px}
+.kd-e{flex-direction:column;align-items:stretch;gap:12px;margin-top:12px}.kd-mo button{flex:1}
+.kd-fn{display:grid;grid-template-columns:repeat(3,1fr)}.kd-fn button{padding:0 6px;font-size:13.5px}
+}
+@container (max-width:660px){
+.kd-z{grid-template-columns:1fr;gap:10px}.kd-zl{flex-direction:row;gap:8px}.kd-zi{flex:1;flex-direction:column;gap:5px;padding:8px 4px;text-align:center;position:relative}.kd-zi>span:nth-child(2){width:100%}.kd-zi b{font-size:12.5px}.kd-zi small{display:none}.kd-zi>i{position:absolute;top:7px;right:24%}.kd-zd{min-height:228px}
+.kd-h small{font-size:12px}
+.kd-g{grid-template-columns:1fr 1fr;gap:14px 0}.kd-g>div:nth-child(1){grid-column:1/3;padding:0}.kd-g>div:nth-child(2){border:0;padding-left:0}.kd-g>div:nth-child(3){padding-right:0}.kd-g>div:nth-child(4){display:none}
+.kd-an{grid-template-columns:42px 1fr;gap:12px;padding:14px 14px 16px 10px}.kd-me{margin-bottom:8px}.kd-me>span:last-child,.kd-nn span{display:none}.kd-nn{justify-content:center;padding:0;height:33px}.kd-2{grid-template-columns:1fr}.kd-2 .cv{display:none}.kd-4 .kd-bx{padding:8px}.kd-4 small{font-size:10.5px}
+.kd-mp{height:290px}}
+@media (prefers-reduced-motion:reduce){.kd-n{transition:width .4s ease,height .4s ease!important}.kd-p,.kd-f,.kd-b{transition:opacity .3s!important}.kd-rd{display:none}}
+/* cenas de "Você fala, ele faz" (31/12) */
+.fx-s .kd-t{height:470px;border-radius:22px}
+.kd-wi{position:absolute;left:12%;right:12%;top:120px;bottom:64px;border-radius:14px;background:rgba(255,255,255,.1);padding:14px 16px;opacity:.75}.kd-wi i{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);margin-right:6px}.kd-wi u{display:block;height:11px;border-radius:6px;background:rgba(255,255,255,.14);margin-top:17px;width:84%}.kd-wi u:nth-of-type(2){width:62%}.kd-wi u:nth-of-type(3){width:74%}.kd-wi u:nth-of-type(4){width:40%}
+.kd-lk{position:absolute;inset:0;background:#0a0c14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;opacity:0;transition:opacity .5s;pointer-events:none;z-index:1;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}.kd-lk.on{opacity:1}.kd-lk b{font-size:74px;font-weight:600;line-height:1;margin-top:60px}.kd-lk span{color:rgba(255,255,255,.65);font-size:15px}
+.kd-fa{height:168px;display:grid;place-items:center}.kd-fa svg{width:92px;height:92px}.kd-fa .gi{transform-origin:46px 46px;animation:kdRo 1.3s linear infinite}.kd-fa .li{animation:kdLi 1.1s ease-in-out infinite alternate}@keyframes kdRo{to{transform:rotate(360deg)}}@keyframes kdLi{from{transform:translateY(-20px)}to{transform:translateY(20px)}}.kd-fa .vi{stroke-dasharray:60;animation:kdVi .5s ease-out both}@keyframes kdVi{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.kd-ro{display:flex;align-items:center;gap:15px;padding:17px 22px 19px 18px}.kd-ro>i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}.kd-ro>i svg{width:24px;height:24px}.kd-ro>span{flex:1}.kd-ro b{display:block;font-size:20px;line-height:1.25}.kd-ro small{display:block}
+.kd-ag{display:flex;align-items:center;gap:12px;height:34px;font-size:14.5px;animation:kdSo .4s ease-out both}.kd-ag time{width:44px;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}.kd-ag i{width:8px;height:8px;border-radius:50%;flex:none}
+.kd-nu{padding:18px 24px 20px}.kd-nu>b{display:block;font-size:44px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.kd-nu>div{display:flex;gap:26px;margin-top:10px}.kd-nu>div b{font-size:16px}.kd-nu small,.kd-nu>div b{display:block}
+.kd-ba{height:5px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.kd-ba u{display:block;height:100%;width:0;background:#9BF35A;transition:width .3s linear}
+.kd-sc{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;padding:18px 22px 20px}.kd-sc>div:first-child{display:grid;justify-items:center;gap:7px}.kd-sc h5{margin:0 0 8px;font:700 17px/1.2 inherit;font-family:inherit}.kd-rr{position:relative;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(155,243,90,.3);background:rgba(155,243,90,.06);overflow:hidden}.kd-rr::before{content:"";position:absolute;inset:0;background:conic-gradient(rgba(155,243,90,.55),transparent 70deg);animation:kdRo 1.6s linear infinite}.kd-rr>span{position:relative}.kd-pc{font-size:20px;color:#9BF35A!important;font-variant-numeric:tabular-nums}
+.kd-ps{display:flex;align-items:center;gap:8px;height:25px;font-size:13.5px;color:rgba(255,255,255,.4);transition:color .3s}.kd-ps em{margin-left:auto;font-style:normal;font-weight:800;color:#9BF35A;opacity:0}.kd-ps.no{color:#fff}.kd-ps.ok{color:rgba(255,255,255,.82)}.kd-ps.ok em{opacity:1}
+.kd-re2{display:flex;align-items:center;gap:15px}.kd-an2{position:relative;width:66px;height:66px;flex:none;display:grid;place-items:center}.kd-an2 svg{position:absolute;inset:0;width:66px;height:66px}.kd-an2 circle{fill:none;stroke-width:6}.kd-an2 b{font-size:19px}.kd-is{display:flex;align-items:center;gap:12px;background:#121317;border-radius:14px;padding:10px 12px;font-size:14px}.kd-is>span:nth-child(1){flex:1}.kd-is small{display:block}.kd-is .kd-bt{flex:none}
+.kd-cd{display:flex;align-items:center;gap:10px;font-size:14px;height:28px;animation:kdSo .35s ease-out both}.kd-cd em{margin-left:auto;font-style:normal;color:#7FE08A;font-weight:700;font-size:13px}.kd-cd i{width:7px;height:7px;border-radius:50%;background:#D97757;flex:none}
+@container (max-width:460px){.kd-sc{grid-template-columns:92px 1fr;gap:13px;padding:14px 14px 16px}.kd-rr{width:88px;height:88px}.kd-ps{font-size:12.5px;gap:6px}.kd-sc h5{font-size:15.5px}.kd-ro b{font-size:17.5px}.kd-nu>b{font-size:38px}.kd-lk b{font-size:60px}}
+@media (max-width:720px){.fx-s .kd-t{height:430px;border-radius:20px}}
+/* WhatsApp lendo e separando (31/12) */
+.kd-rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kd-rl>div{position:relative;overflow:hidden;display:flex;align-items:center;gap:11px;padding:8px 11px;border-radius:15px;background:#101218;opacity:.38;animation:kdLe .3s ease-out var(--d) forwards}.kd-rl>div::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(155,243,90,.38),transparent);transform:translateX(-100%);animation:kdVa .7s ease-in-out var(--d) both}
+.kd-rl p,.kd-r3 p{flex:1;min-width:0;margin:0}.kd-rl b{font-size:14px}.kd-rl em{color:#9BF35A;opacity:0;animation:kdTi .32s cubic-bezier(.2,1.5,.4,1) calc(var(--d) + .5s) forwards}.kd-rl em svg{stroke-width:3}
+@keyframes kdLe{to{opacity:1;background:#1a1d27}}@keyframes kdVa{to{transform:translateX(100%)}}@keyframes kdTi{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.kd-rf{display:flex;align-items:center;gap:11px;color:rgba(255,255,255,.7);font-weight:600;font-size:13.5px;opacity:0;animation:kdSo .4s ease-out 3.3s forwards}
+.kd-h .nm{font-variant-numeric:tabular-nums}
+.kd-r3{display:grid;grid-template-columns:1.15fr 1.1fr 1fr;gap:20px}.kd-r3 section{min-width:0;padding:0;margin:0}.kd-r3 section+section{border-left:1px solid #1d1f2c;padding-left:20px}.kd-r3 h6{display:flex;justify-content:space-between;margin:0 0 8px;font-weight:700;font-size:15px;line-height:1.2;font-family:inherit;letter-spacing:0;color:#fff}.kd-r3 .z0 h6{color:#9BF35A}.kd-r3 .z2 h6{color:rgba(255,255,255,.55)}.kd-r3 section>div{display:flex;align-items:flex-start;gap:12px;padding:7px 0}.kd-r3 .z2 p{opacity:.65}.kd-r3 p{animation:kdSo .4s ease-out var(--d) both}.kd-r3 p b{font-size:14.5px}.kd-r3 p small{display:block;line-height:1.35}
+/* baixar vídeo, celular e modo J.A.R.V.I.S. */
+.kd-x{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fff;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-size:14px}
+.kd-x.dr{inset:auto;z-index:5;transform:translate(-50%,-50%)}.kd-ch{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:#fff;color:#14172b;font-weight:700;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.4)}.kd-ms{position:absolute;right:-8px;bottom:-14px}.kd-x.dr .kd-vd{width:104px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.kd-jn{position:absolute;left:50%;bottom:58px;width:min(330px,86%);transform:translateX(-50%);border-radius:16px;background:#171a26;box-shadow:0 18px 44px rgba(0,0,0,.45);padding:12px 14px 14px;animation:kdSo .4s ease-out both;transition:opacity .4s}.kd-jn.sai{opacity:0}.kd-jn header{display:flex;align-items:center;gap:9px;font-weight:700;margin-bottom:10px}.kd-jn>.kd-vd{height:132px}
+.kd-vd{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:3/2;width:100%}.kd-jn>.kd-vd{aspect-ratio:auto}.kd-vd svg{display:block;width:100%;height:100%}.kd-vd i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff}.kd-vd i svg{width:16px;height:16px}
+.kd-jn.za p{margin:0;width:max-content;max-width:90%;background:#262a38;border-radius:4px 14px 14px 14px;padding:8px 13px}.kd-jn.za .so{height:112px;margin-top:9px;display:flex;justify-content:flex-end}.kd-jn.za .so .kd-vd{width:150px;height:104px;border:3px solid #0B5C4B;animation:kdTi .35s cubic-bezier(.2,1.4,.4,1) both}.kd-jn.za .so small{align-self:flex-end;order:-1;margin-right:7px;color:#6fd3ff}
+.kd-op{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kd-op>div{padding:10px 14px;border-radius:14px;background:#15171f;transition:transform .18s,filter .18s}.kd-op b,.kd-op small{display:block}.kd-op .p{background:#9BF35A}.kd-op .p b,.kd-op .p small{color:#101a06}.kd-op .ap{transform:scale(.95);filter:brightness(.85)}
+.kd-lv{display:flex;align-items:center;gap:14px}.kd-lv .kd-vd{width:78px;flex:none}.kd-lv .kd-vd i{transform:scale(.7)}.kd-lv>span:last-child{flex:1}.kd-lv b{font-size:16px}.kd-lv small{display:block;font-variant-numeric:tabular-nums}
+.kd-x.tu{opacity:0;transition:opacity .5s}.kd-x.tu.on{opacity:1}
+.kd-jv{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 38%,#0a2036,#04070d 75%);display:flex;flex-direction:column;align-items:center;padding-top:44px}.kd-jv canvas{width:240px;height:240px;flex:none}.kd-jv p{margin:2px 14px 6px;font-size:16.5px;font-weight:600;text-align:center;min-height:24px}.kd-jv p span{color:rgba(255,255,255,.65)}.kd-jv .ag{width:min(300px,84%)}.kd-jv time{color:#7fe0ff}
+.kd-fo{position:absolute;left:50%;top:128px;width:218px;height:380px;margin-left:-109px;border-radius:32px 32px 0 0;background:#0b0d14;border:5px solid #2b2f3d;border-bottom:0;padding:16px 13px;box-shadow:0 20px 50px rgba(0,0,0,.5)}.kd-fo header{display:flex;align-items:center;gap:8px}.kd-fo header small{margin-left:auto;color:#9BF35A;font-size:12px}.kd-fo section{height:118px;padding:12px 0 0;margin:0;display:flex;flex-direction:column;gap:7px;align-items:flex-start}.kd-fo p{margin:0;padding:8px 12px;border-radius:4px 14px 14px 14px;background:#1b1f2d;font-size:13.5px;animation:kdSo .3s ease-out both}.kd-fo p.eu{align-self:flex-end;background:#9BF35A;color:#101a06;font-weight:600;border-radius:14px 4px 14px 14px}.kd-fo footer{display:flex;align-items:center;height:40px;border-radius:99px;background:#1b1f2d;padding:0 5px 0 14px}.kd-fo footer span{flex:1;font-size:13.5px;white-space:nowrap;overflow:hidden}.kd-fo footer i{width:30px;height:30px;border-radius:50%;background:#9BF35A;color:#101a06;display:grid;place-items:center;transition:transform .18s}.kd-fo footer i.ap{transform:scale(.82)}
+@container (max-width:660px){.kd-rl{grid-template-columns:1fr 1fr;gap:6px}.kd-rl>div{padding:7px 9px;gap:9px}.kd-rl>div:last-child{display:none}.kd-rl b{font-size:13px}.kd-rl>div{padding-right:6px}.kd-rl em{position:absolute;left:29px;bottom:5px;width:16px;height:16px;border-radius:50%;background:#9BF35A;color:#101a06;display:grid;place-items:center}.kd-rl em svg{width:11px;height:11px}
+.kd-r3{grid-template-columns:1fr;gap:9px}.kd-r3 section+section{border-left:0;padding:9px 0 0;border-top:1px solid #1d1f2c;display:flex;align-items:center;gap:8px}.kd-r3 section+section h6{flex:1;margin:0}.kd-r3 section+section h6 span{display:none}.kd-r3 section+section p{display:none}.kd-r3 section+section>div{padding:0}.kd-r3 section>div{padding:5px 0}}
+@media (prefers-reduced-motion:reduce){.kd-rl>div{opacity:1;background:#1a1d27}.kd-rl em,.kd-rf{opacity:1}}
+.kd-ta.ok{opacity:.55}.kd-ta.ok span{text-decoration:line-through}.kd-ta.ok>i{background:#9BF35A}.kd-ky .s:not(.h){background:rgba(155,243,90,.22);color:#fff;border-radius:6px}.kd-g1.pz .kd-pr u{animation-play-state:paused}.kd-tg .kd-ta{height:34px;font-size:15px}
+.pc .kd-n,.pc .kd-b.on{pointer-events:auto}.pc .kd-n{cursor:pointer}.pc .kd-b i,.pc .kd-n svg{cursor:pointer}
+.pc .kd-ct svg,.pc .kd-b i,.pc .kd-bt span,.pc .kd-nn,.pc .kd-w,.pc .kd-ta,.pc .kd-op>div,.pc .kd-r3 section>div{transition:filter .15s,opacity .15s,transform .15s,background .15s}
+.pc .kd-ct svg:hover,.pc .kd-b i:hover{transform:scale(1.15)}.pc .kd-bt span:hover,.pc .kd-op>div:hover{filter:brightness(1.25)}.pc .kd-bt .p:hover{filter:brightness(.88)}.pc .kd-w:hover,.pc .kd-ta:hover,.pc .kd-r3 section>div:hover,.pc .kd-nn:hover{opacity:.72}
+/* entalho de verdade no computador: música, volume, pesquisa e modo claro */
+.kd-lq,.kd-vo,.kd-tom,.kd-cm u,.kd-vp input{display:none}.kd-mt{position:relative}.kd-vp{display:flex;gap:5px;align-items:center}.kd-vp em{font-style:normal}.kd-cm{display:flex}.kd-cm span{flex:1}.kd-tt{position:relative}
+.pc .kd-ca{will-change:transform}.pc .kd-nv .kd-ca{width:78px;height:78px}
+.pc .kd-pr{height:12px;margin-top:4px;padding:4px 0;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) center/100% 4px no-repeat;border-radius:0}.pc .kd-pr u{border-radius:3px}.pc .kd-ct{margin-top:4px}.pc .kd-ct svg{width:17px;height:17px}
+.pc .kd-vo{display:flex;align-items:center;gap:7px;margin-top:7px;color:rgba(255,255,255,.7)}.pc .kd-vo svg{width:14px;height:14px;flex:none}
+.pc .kd-vl{-webkit-appearance:none;appearance:none;display:block;flex:1;width:0;min-width:0;height:5px;margin:0;padding:0;border:0;border-radius:9px;outline:none;cursor:pointer;background:linear-gradient(90deg,#9BF35A var(--p,50%),rgba(255,255,255,.18) var(--p,50%))}.pc .kd-vl::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}.pc .kd-vl::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+.pc .kd-vp{padding:2px 6px;margin:-2px -6px;border-radius:9px}.pc .kd-vp input{flex:none;opacity:0;transition:width .3s cubic-bezier(.2,.9,.25,1),opacity .2s!important}.pc .kd-vp:hover{background:#14151f}.pc .kd-vp:hover input{width:96px;opacity:1;margin:0 4px}
+.pc .kd-lq{display:block;position:absolute;z-index:2;right:-4px;top:-6px;width:28px;height:28px;border-radius:99px;color:rgba(255,255,255,.7);overflow:hidden;cursor:pointer;transition:width .38s cubic-bezier(.2,.9,.25,1),background .15s!important}.pc .kd-lq svg{position:absolute;left:7px;top:7px;width:14px;height:14px}
+.pc .kd-lq input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0 10px 0 28px;border:0;outline:0;background:none;color:#fff;font:500 12.5px system-ui,sans-serif;opacity:0;cursor:text;box-shadow:none}.pc .kd-lq input::placeholder{color:rgba(255,255,255,.6)}
+.pc .kd-lq:is(:hover,:focus-within){width:calc(100% + 8px);background:#1b1d2b;color:#fff}.pc .kd-lq:is(:hover,:focus-within) input{opacity:1}
+.pc .kd-tt .kd-lq{top:-7px;right:0}.pc .kd-tt .kd-lq:is(:hover,:focus-within){width:100%}
+.pc .kd-b .kd-lq{position:relative;right:auto;top:auto;width:30px;height:30px;color:#fff}.pc .kd-b .kd-lq svg{left:8px;top:8px}.pc .kd-b .kd-lq:is(:hover,:focus-within){width:250px}.pc .kd-b .kd-lq input{padding-left:31px}
+.pc .kd-tom{display:grid;place-items:center;cursor:pointer;font-style:normal}.pc .kd-ma{position:relative}.pc .kd-ma>.kd-tom{position:absolute;right:0;top:0;width:28px;height:28px}
+.pc .kd-cm u{display:block;width:20px;height:16px;margin:-1px 0;line-height:13px;text-align:center;text-decoration:none;font-size:17px;border-radius:6px;cursor:pointer}.pc .kd-cm u:hover{background:#24273a;color:#fff}.pc .kd-ky i:not(:empty):hover:not(.h){background:#24273a;color:#fff;border-radius:6px}
+.pc .kd-in input{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;font:inherit;padding:0;margin:0;box-shadow:none}.pc .kd-in input::placeholder{color:rgba(255,255,255,.55)}.pc .kd-st>*{cursor:pointer}.kd-cf{display:flex;flex-direction:column;gap:8px}
+.kd-n.cl{background:#1c1c20;filter:invert(1) hue-rotate(180deg);box-shadow:0 8px 26px rgba(255,255,255,.2)}.kd-n.cl :is(.kd-ca,.kd-av,.kd-ft,.kd-vd,.kd-mp>svg,.kd-me>span:first-child,.kd-pi>span:first-child,.kd-ou>span:first-child,.kd-ro>span:first-child){filter:invert(1) hue-rotate(180deg)}
+.kd-b.cl>span{background:#f1f1f4}.kd-b.cl i:not(.on),.pc .kd-b.cl .kd-lq,.pc .kd-b.cl .kd-lq input{color:#1b1d26!important}.pc .kd-b.cl .kd-lq:is(:hover,:focus-within){background:#dfe0e8}.pc .kd-b.cl .kd-lq input::placeholder{color:#565b70}
+
+
+/* novidades em imagens */
+.nt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}.nt figure{margin:0}.nt figcaption{margin-top:10px;font-weight:700;font-size:17px;line-height:1.25;color:#fff}
+.nt-c{height:150px;border-radius:20px;overflow:hidden;padding:0 9%}.nt-c>div{height:122px;background:#000;border-radius:0 0 18px 18px;padding:14px;color:#fff;font:600 13px/1.3 system-ui,sans-serif;display:flex;flex-direction:column;gap:7px;overflow:hidden}.nt-c u{text-decoration:none}
+.nt .l{display:flex;align-items:center;gap:8px}.nt .l i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}.nt .l b{height:8px;width:52%;border-radius:4px;background:#3a3f4d}.nt .l em{width:9px;height:9px;border-radius:50%;background:#FFAE42;margin-left:auto;flex:none}
+.nt .cel{width:92px;margin:0 auto;height:130px;flex:none;border:3px solid #596079;border-bottom:0;border-radius:17px 17px 0 0;padding:9px 7px;display:flex;flex-direction:column;gap:6px}.nt .cel i{width:28px;height:5px;border-radius:3px;background:#596079;margin:0 auto 3px}.nt .cel b{align-self:flex-end;background:#9BF35A;color:#0d1a08;border-radius:9px;padding:4px 7px;font-size:11px}.nt .cel .r{align-self:flex-start;background:#2a2e3a;color:#fff}
+.nt .bl{display:flex;align-items:center;gap:9px;height:27px;border-radius:9px;background:#23262f;padding:0 10px;flex:none}.nt .bl i{width:9px;height:9px;border-radius:3px;background:#6b7288}.nt .bl.on{background:#9BF35A;color:#0d1a08;transform:translateX(9px)}.nt .bl.on i{background:#0d1a08}
+.nt small{color:#b4b8c4;font-size:12.5px}.nt strong{font-size:24px;line-height:1}.nt .gr{display:flex;align-items:flex-end;gap:5px;flex:1;min-height:0}.nt .gr i{flex:1;background:#3a3f4d;border-radius:4px}.nt .gr i:last-child{background:#9BF35A}
+.nt .im{height:58px;width:76%;align-self:flex-end;border-radius:11px;background:linear-gradient(140deg,#ff7a5c,#5b2a86);flex:none}.nt .fa{align-self:flex-end;background:#2a2e3a;border-radius:10px;padding:5px 10px}
+.nt .te{flex:1;border-radius:9px;background:linear-gradient(140deg,#33407c,#7a5a90);position:relative}.nt .te i{position:absolute;right:0;top:0;bottom:0;width:36%;background:#0b0c12;border-radius:9px;padding:8px 7px;display:grid;gap:6px}.nt .te b{background:#3a3f4d;border-radius:4px}.nt .te b:first-child{background:#9BF35A}
+.nt-m{list-style:none;margin:26px 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.nt-m li{padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.09);color:#fff;font-size:15px;font-weight:600;line-height:1.3}
+/* a voz: ouvir e como ela chega */
+.vz{color:#fff;margin-top:26px}.vz-p{width:100%;display:flex;align-items:center;gap:20px;text-align:left;border:0;border-radius:24px;padding:20px 26px 20px 20px;background:#7fd6ff;color:#06222e;cursor:pointer;font:inherit}.vz-p:focus-visible{outline:3px solid #fff;outline-offset:3px}.vz-o{width:72px;height:72px;border-radius:50%;background:#06222e;color:#7fd6ff;display:grid;place-items:center;flex:none}.vz-p b{display:block;font-size:23px;line-height:1.2}.vz-p small{font-size:16px}.vz-w{margin-left:auto;display:flex;align-items:center;gap:4px;height:54px}.vz-w i{width:5px;border-radius:3px;background:#06222e}.vz-p.on .vz-w i{animation:vzw .6s ease-in-out infinite alternate}.vz-p.on .vz-w i:nth-child(2n){animation-delay:-.3s}.vz-p.on .vz-w i:nth-child(3n){animation-delay:-.45s}@keyframes vzw{to{transform:scaleY(.35)}}
+.vz h3{font-size:26px;margin:0 0 16px;color:#fff}.vz-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}.vz-l button{display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:left;border:0;border-radius:20px;padding:18px;background:#1b2a4a;color:#fff;cursor:pointer;font:inherit}.vz-l button:hover{background:#243761}.vz-l button.on{background:#fff;color:#06222e}.vz-l button:focus-visible{outline:3px solid #fff;outline-offset:3px}.vz-l .vz-o{width:44px;height:44px;background:#7fd6ff;color:#06222e}.vz-l b{display:block;font-size:19px;line-height:1.2}.vz-l small{font-size:15px;line-height:1.3;display:block;margin-top:3px;color:#cbd2ea}.vz-l .on small{color:#2b4552}
+@media(max-width:720px){.nt{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.nt-c{height:138px;border-radius:17px;padding:0 7%}.nt-c>div{height:118px;padding:11px}.nt figcaption{font-size:15.5px;margin-top:8px}.nt strong{font-size:21px}.nt-m{flex-wrap:nowrap;overflow-x:auto;margin:22px -16px 18px;padding:0 16px;scrollbar-width:none}.nt-m::-webkit-scrollbar{display:none}.nt-m li{flex:none}
+.vz-p{gap:14px;padding:16px}.vz-o{width:60px;height:60px}.vz-p b{font-size:20px}.vz-p small{font-size:14.5px;display:block;line-height:1.35}.vz-w{display:none}.vz h3{font-size:22px;margin:0 0 14px}.vz-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.vz-l button{flex-direction:row;align-items:center;gap:11px;padding:13px;border-radius:17px}.vz-l button:last-child{grid-column:1/-1}.vz-l .vz-o{width:40px;height:40px}.vz-l b{font-size:17px}.vz-l small{font-size:14px;line-height:1.25}}
+@media(prefers-reduced-motion:reduce){.vz-p.on .vz-w i{animation:none}}
+
+/* deixe com a sua cara */
+.pz .ce{text-align:center}.pz .pn{position:relative;flex:none;height:44px;margin-top:8px}.pz .pn span{position:absolute;inset:0;display:grid;place-items:center;border-radius:13px;background:#9BF35A;color:#0d1a08;font-size:16px;font-weight:700;white-space:nowrap;opacity:0;animation:pzn 7.5s infinite}.pz .pn span:nth-child(2){background:#ff9ec4;animation-delay:2.5s}.pz .pn span:nth-child(3){background:#7fd6ff;animation-delay:5s}@keyframes pzn{0%{opacity:0;transform:translateY(9px)}4%,31%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-9px)}}
+.pz .pv{display:flex;align-items:center;gap:8px;height:27px;flex:none;border-radius:9px;background:#23262f;padding:0 10px}.pz .pv i{width:9px;height:9px;border-radius:50%;background:#6b7288;flex:none}.pz .pv.on{background:#7fd6ff;color:#06222e}.pz .pv.on i{background:#06222e}.pz .pv em{margin-left:auto;display:flex;align-items:center;gap:2px;height:15px}.pz .pv em b{width:3px;height:100%;border-radius:2px;background:#06222e;animation:vzw .6s ease-in-out infinite alternate}.pz .pv em b:nth-child(2n){animation-delay:-.3s}.pz .pv em b:nth-child(3n){animation-delay:-.45s}
+.pz .pc{display:flex;justify-content:center;gap:10px;flex:none}.pz .pc i{width:24px;height:24px;border-radius:50%;background:#9BF35A}.pz .pc i:nth-child(2){background:#7fd6ff}.pz .pc i:nth-child(3){background:#ff9ec4}.pz .pc i:nth-child(4){background:#ffb454}.pz .pl{flex:1;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;min-height:0;margin-top:3px}.pz .pl b{border-radius:8px;background:#23262f}.pz .pl b:first-child{background:#9BF35A;animation:pzc 8s infinite}@keyframes pzc{0%,20%{background:#9BF35A}25%,45%{background:#7fd6ff}50%,70%{background:#ff9ec4}75%,95%{background:#ffb454}100%{background:#9BF35A}}
+.pz .pa{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex:1;min-height:0}.pz .pa i{border-radius:10px;display:grid;place-items:center;font-style:normal}.pz .pa img{display:block;width:20px;height:20px}.pz .pa strong{grid-column:span 2;border-radius:10px;background:#9BF35A;color:#0d1a08;display:grid;place-items:center;font-size:16px}
+.pz .fa{font-weight:600}.pz .fa.pzq{background:#9BF35A;color:#0d1a08}.pz .fa.pzr{align-self:flex-start}.pz .pi{flex:1;display:grid;place-items:center;min-height:0}
+.pz-h{font:700 clamp(25px,3.6vw,38px)/1.15 var(--font-display);letter-spacing:-.02em;color:#fff;margin:44px 0 0;text-align:center}.pz-h b{color:#9BF35A;font-weight:inherit}
+@media(max-width:720px){.pz .nt-c>div{padding:11px 10px}.pz .pn span{font-size:15px}.pz .fa{font-size:12px;padding:5px 8px}.pz small{font-size:11.5px}.pz-h{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){.pz .pn span,.pz .pv em b,.pz .pl b:first-child{animation:none}.pz .pn span:first-child{opacity:1}}
+
+#logoKobi{opacity:1!important}
+</style>
+<header class="tb" id="tb"><div class="tb-in">
   <a class="brand" href="#topo"><span id="logoKobi"></span>Kobi</a>
-  <nav><a href="#demo">Demonstração</a><a href="#funcoes">Funções</a><a href="#jarvis">J.A.R.V.I.S.</a><a href="#instalar">Instalar</a><a href="#depoimentos">Clientes</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a><a href="suporte/" class="nsup">Suporte</a><a href="atualizacoes.html" class="nupd">Atualizações</a><a href="#demo" class="nvid" data-vopen>▶ Vídeo</a></nav><a href="atualizacoes.html" class="nupd-m" aria-label="Atualizações">✨ Novidades</a><a href="#demo" class="nvid-m" data-vopen aria-label="Ver vídeo">▶ Vídeo</a>
-  <button class="btn btn-primary" data-buy>Comprar</button>
+  <nav id="tbn"><a href="#funcoes">Funções</a><a href="#personalize">Personalize</a><a href="atualizacoes.html" class="nov">Atualizações</a><a href="#jarvis">J.A.R.V.I.S.</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a><a href="suporte/">Suporte</a></nav>
+  <a class="nov-m" href="atualizacoes.html">Novidades</a>
+  <button class="mn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="tbn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  <button class="cp" type="button" data-buy>Comprar</button>
 </div></header>
+<script>(function(){var t=document.getElementById('tb'),m=t.querySelector('.mn');function f(v){t.classList.toggle('ab',v);m.setAttribute('aria-expanded',String(v))}m.addEventListener('click',function(){f(!t.classList.contains('ab'))});t.querySelector('nav').addEventListener('click',function(){f(false)});document.addEventListener('click',function(e){if(!t.contains(e.target))f(false)})})()</script>
 
 <main id="topo">
   <div class="wrap hero" id="demo">
@@ -1034,7 +1290,9 @@ footer{font-size:14.5px}
     <p class="lead">Diga <b>"Ei, Kobi"</b> e ele faz pra você.</p>
     <div class="ctas"><button class="btn btn-primary" data-buy>Comprar o Kobi · R$ 89,90</button><button class="btn btn-ghost vbtn-open" id="vopen" type="button" data-vopen>▶ Ver apresentação</button></div>
     <div class="nx-badges"><span>✓ Paga uma vez só</span><span>✓ IA grátis</span><span>✓ Sem mensalidade</span></div>
-    <div class="desk" id="desk">
+    <div class="kd" id="kd"><div class="kd-t" role="img" aria-label="Demonstração do Kobi funcionando no topo da tela"><div class="kd-n"></div><div class="kd-b"></div><div class="kd-f"></div></div>
+<div class="kd-e"><div class="kd-mo" role="group" aria-label="Modelo do entalho"><button type="button" data-kdm="novo" aria-pressed="true">Modelo novo</button><button type="button" data-kdm="antigo" aria-pressed="false">Modelo antigo</button></div><div class="kd-fn" role="group" aria-label="Funções"><button type="button" data-kdf="ini" aria-pressed="false">Início</button><button type="button" data-kdf="zap" aria-pressed="false">WhatsApp</button><button type="button" data-kdf="orc" aria-pressed="false">Orçamento</button><button type="button" data-kdf="msg" aria-pressed="false">Mensagem</button><button type="button" data-kdf="lem" aria-pressed="false">Lembrete</button><button type="button" data-kdf="mus" aria-pressed="false">Música</button></div></div></div>
+<div class="desk" id="desk">
       <div class="notch" id="notch" aria-label="Entalho do Kobi: passe o mouse ou toque para abrir">
         <div class="pill" id="pill"></div>
         <div class="bub" id="dbub"></div>
@@ -1117,31 +1375,10 @@ footer{font-size:14.5px}
 @keyframes kfd{0%{transform:scaleX(.08)}80%,100%{transform:none}}@keyframes kfe{from{transform:scaleY(.35)}}
 @media (max-width:980px){.kf-g{grid-template-columns:repeat(2,minmax(0,1fr))}.kf-g{grid-auto-rows:auto}.kf-c{height:282px}}
 @media (max-width:560px){.kf-g{gap:10px}.kf-c:not(.w){grid-column:span 2}.kf-c{height:auto;min-height:250px}.kf-v{padding:18px 16px 0}.kf-t{padding:14px 16px 18px}.kf-ro ol{grid-template-columns:1fr 1fr;row-gap:10px}.kf-ro li:nth-child(2)::after{display:none}.kf-cod{font-size:12.5px}}
-/* ==== FIM DO ESTILO ==== */</style><section id="funcoes" class="kf"><div class="wrap">
-  <h2>O que ele faz</h2><p class="kf-in">Você fala, o Kobi resolve. Olha algumas coisas que ele já sabe fazer.</p>
-  <div class="kf-g">
-    <article class="kf-c w kf-face"><div class="kf-v" aria-hidden="true">
-      <div class="kf-tela"><div class="kf-icones"><i style="--c:#5AD8FF"></i><i style="--c:#FFB340"></i><i style="--c:#9BF35A"></i></div><div class="kf-win" style="left:15%;top:24%;width:40%;height:55%"><i class="f" style="--w:100%"></i><i style="--w:88%"></i><i style="--w:62%"></i></div><div class="kf-win dois" style="right:8%;top:32%;width:32%;height:48%;background:#33294f"><i style="--w:70%"></i><i style="--w:92%"></i><i style="--w:84%"></i><i style="--w:48%"></i></div><div class="kf-barra"><i style="--c:#BFCDF5"></i><i style="--c:#FF7AC8"></i><i style="--c:#5AD8FF"></i><i style="--c:#9BF35A"></i></div></div>
-      <div class="kf-hora">10:58</div><div class="kf-luz"></div><div class="kf-ilha"><div class="kf-ic"></div></div>
-    </div><div class="kf-t"><h3>Face ID no seu PC</h3><p>Saiu da frente, a tela some. Voltou, ele reconhece seu rosto e devolve tudo.</p></div></article>
-
-    <article class="kf-c w"><div class="kf-v" aria-hidden="true"><div class="kf-dl">
-      <div class="kf-ln"><svg fill="#FF0000" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><div><b>Vídeo do YouTube</b><div class="kf-bar"><i class="go"></i></div></div><em>MP4</em></div>
-      <div class="kf-ln"><svg fill="#FF0069" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><div><b>Reels do Instagram</b><div class="kf-bar"><i></i></div></div><em>só o som</em></div>
-    </div></div><div class="kf-t"><h3>Baixa vídeos</h3><p>Arraste o link do YouTube ou do Instagram. Vem o vídeo ou só a música.</p></div></article>
-
-    <article class="kf-c w"><div class="kf-v" aria-hidden="true"><div class="kf-ro"><span class="kf-fala">Bom dia, Kobi</span><ol><li><b>Clima</b>do seu dia</li><li><b>Agenda</b>e tarefas</li><li><b>Notícias</b>da manhã</li><li><b>Música</b>pra começar</li></ol></div></div><div class="kf-t"><h3>Rotinas diárias</h3><p>Uma frase sua e ele faz várias coisas em sequência.</p></div></article>
-
-    <article class="kf-c"><div class="kf-v" aria-hidden="true"><div class="kf-zap"><div class="e">Avisa a Ana que eu chego às 8</div><div class="m">Oi, Ana! Chego às 8.</div></div></div><div class="kf-t"><h3>WhatsApp por voz</h3><p>Ele escreve, confirma e envia.</p></div></article>
-    <article class="kf-c"><div class="kf-v" aria-hidden="true"><div class="kf-mus"><i><svg fill="#1ED760" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></i><div><b>Sua playlist</b><span>Tocando agora</span></div><div class="kf-eq"><i style="--h:40%;--n:0"></i><i style="--h:75%;--n:1"></i><i style="--h:100%;--n:2"></i><i style="--h:55%;--n:3"></i><i style="--h:85%;--n:4"></i><i style="--h:35%;--n:5"></i><i style="--h:70%;--n:6"></i><i style="--h:95%;--n:7"></i><i style="--h:60%;--n:8"></i><i style="--h:45%;--n:9"></i><i style="--h:80%;--n:10"></i><i style="--h:50%;--n:11"></i></div></div></div><div class="kf-t"><h3>Música no topo</h3><p>Toca, pausa e troca pela voz.</p></div></article>
-    <article class="kf-c w"><div class="kf-v" aria-hidden="true"><div class="kf-cod"><b>"Kobi, cria um site pra minha loja"</b><br><u>Claude Code</u> criando index.html<br><u>Claude Code</u> ajustando para celular<br><s>Pronto. Quer ver?</s></div></div><div class="kf-t"><h3>Programa com você</h3><p>Peça por voz e acompanhe o Claude Code trabalhando.</p></div></article>
-
-    <article class="kf-c"><div class="kf-v" aria-hidden="true"><div class="kf-ag"><div><time>09:00</time>Academia</div><div class="on"><time>15:00</time>Reunião</div><div><time>19:30</time>Mercado</div></div></div><div class="kf-t"><h3>Agenda e lembretes</h3><p>Ele te avisa na hora certa.</p></div></article>
-    <article class="kf-c"><div class="kf-v" aria-hidden="true"><div class="kf-ram"><div>Antes<i></i></div><div class="d">Depois<i></i></div></div></div><div class="kf-t"><h3>Deixa o PC leve</h3><p>Limpa o lixo e libera memória.</p></div></article>
-    <article class="kf-c w"><div class="kf-v" aria-hidden="true"><div class="kf-mem" style="max-width:330px"><p>Gosta de <b>café sem açúcar</b></p><p>Trabalha ouvindo <b>lo-fi</b></p><p>Aniversário da mãe: <b>12 de maio</b></p></div></div><div class="kf-t"><h3>Lembra de você</h3><p>Guarda o que você conta, no seu PC.</p></div></article>
-    <article class="kf-c w kf-jg"><div class="kf-v" aria-hidden="true"><svg viewBox="0 0 220 150"><rect x="52" y="122" width="116" height="20" rx="5" fill="#BFCDF5"/><rect x="60" y="100" width="100" height="20" rx="5" fill="#9BF35A"/><rect x="66" y="78" width="88" height="20" rx="5" fill="#5AD8FF"/><rect x="78" y="56" width="76" height="20" rx="5" fill="#FF7AC8"/><rect x="112" y="16" width="70" height="20" rx="5" fill="#FFB340"/></svg></div><div class="kf-t"><h3>Joguinhos</h3><p>Pra quando a pausa bater.</p></div></article>
-  </div>
-  <ul class="kf-mais"><li><b>IA grátis</b> pra conversar</li><li><b>Voz</b> que funciona sem internet</li><li><b>Widgets</b> na área de trabalho</li><li><b>2 PCs</b> na mesma licença</li></ul>
+/* ==== FIM DO ESTILO ==== */</style><section id="funcoes" class="fx"><div class="wrap">
+  <h2>Você fala, ele faz</h2>
+  <div class="fx-g" id="kdf"><div class="fx-l" role="group" aria-label="Funções do Kobi"></div>
+  <div class="fx-s"><div class="kd-t" role="img" aria-label="Demonstração da função escolhida"><div class="kd-wi"><i></i><i></i><i></i><u></u><u></u><u></u><u></u></div><div class="kd-lk"><b></b><span>Tela bloqueada</span></div><div class="kd-n"></div><div class="kd-b"></div><div class="kd-f"></div></div><div class="fx-t" hidden><h3></h3><p></p></div></div></div>
 </div></section>
 
   <section id="integracoes" class="nx-tight"><div class="wrap">
@@ -1172,15 +1409,11 @@ footer{font-size:14.5px}
     </div></div>
   </div></section>
 
-  <section id="novidades" class="nx-tight"><div class="wrap">
-    <div class="nx-head"><h2>Acabou de <em>chegar</em></h2><p>Novidades da versão 4.9.29. E tem mais vindo essa semana.</p></div>
-    <div class="nx-new">
-      <div class="nx-nw" style="--c:#5AD8FF"><i>🌀</i><b>Modo J.A.R.V.I.S.</b><p>Tela cheia com um orbe 3D que reage à sua voz, bom dia com clima, notícias e cotações, e seus painéis do PC e da agenda.</p></div>
-      <div class="nx-nw" style="--c:#FFE15A"><i>🛡️</i><b>Otimização Profunda</b><p>Apaga arquivos inúteis, tira propagandas e rastreamento e deixa o Windows mais leve, com ponto de restauração antes.</p></div>
-      <div class="nx-nw" style="--c:#1ED760"><i>🔊</i><b>Volume de cada programa</b><p>"Abaixa o som do Chrome", "volume do Spotify em 40". Ele mexe só no programa que você falou.</p></div>
-      <div class="nx-nw" style="--c:#FF7AA8"><i>⌨️</i><b>Comandos de voz com atalho</b><p>Você fala uma frase e o Kobi aperta o atalho que você escolher: câmera, OBS, jogos e qualquer programa.</p></div>
-    </div>
-  </div></section>
+  <section id="personalize" class="nvd"><div class="wrap">
+  <h2>Deixe ele com a sua cara</h2><p class="sb">Você escolhe o nome, a voz e o visual.</p>
+  <div class="nt pz"><figure><div class="nt-c" style="background:#5a3f78" aria-hidden="true"><div><u class="pn"><span>Ei, Max</span><span>Ei, Luna</span><span>Ei, Nina</span></u><small class="ce">Você que escolhe</small></div></div><figcaption>O nome que você quiser</figcaption></figure><figure><div class="nt-c" style="background:#1f5f7a" aria-hidden="true"><div><u class="pv on"><i></i>J.A.R.V.I.S.<em><b></b><b></b><b></b><b></b><b></b></em></u><u class="pv"><i></i>Cadu</u><u class="pv"><i></i>Faber</u></div></div><figcaption>A voz que você escolher</figcaption></figure><figure><div class="nt-c" style="background:#7a4a3a" aria-hidden="true"><div><u class="pc"><i></i><i></i><i></i><i></i></u><u class="pl"><b></b><b></b><b></b></u></div></div><figcaption>As cores e o layout do seu jeito</figcaption></figure><figure><div class="nt-c" style="background:#33407c" aria-hidden="true"><div><u class="pa"><i style="background:#fff"><img src="logos/whatsapp.svg" alt="" width="18" height="18" loading="lazy"></i><i style="background:#fff"><img src="logos/spotify.svg" alt="" width="18" height="18" loading="lazy"></i><i style="background:#fff"><img src="logos/gmail.svg" alt="" width="18" height="18" loading="lazy"></i><i style="background:#fff"><img src="logos/youtube.svg" alt="" width="18" height="18" loading="lazy"></i><i style="background:#fff"><img src="logos/telegram.svg" alt="" width="18" height="18" loading="lazy"></i><i style="background:#fff"><img src="logos/instagram.svg" alt="" width="18" height="18" loading="lazy"></i><i style="background:#fff"><img src="logos/zapier.svg" alt="" width="18" height="18" loading="lazy"></i><i style="background:#fff"><img src="logos/todoist.svg" alt="" width="18" height="18" loading="lazy"></i><i style="background:#fff"><img src="logos/icloud.svg" alt="" width="18" height="18" loading="lazy"></i><i style="background:#fff"><img src="logos/homeassistant.svg" alt="" width="18" height="18" loading="lazy"></i><strong>+1.000</strong></u></div></div><figcaption>Conecta com mais de 1.000 aplicativos</figcaption></figure><figure><div class="nt-c" style="background:#1d5a45" aria-hidden="true"><div><b class="fa pzq">Escreve um convite</b><b class="fa pzr">Prontinho!</b><small>Sem mensalidade</small></div></div><figcaption>IA grátis inclusa</figcaption></figure><figure><div class="nt-c" style="background:#7a5420" aria-hidden="true"><div><u class="pi"><svg viewBox="0 0 64 32" width="92" height="46" fill="none" stroke="#9BF35A" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M32 16C26 7 20 4 15 4a12 12 0 0 0 0 24c5 0 11-3 17-12s12-12 17-12a12 12 0 0 1 0 24c-5 0-11-3-17-12Z"/></svg></u><small class="ce">Paga uma vez, é seu</small></div></div><figcaption>Acesso vitalício</figcaption></figure></div>
+<p class="pz-h">E mais de <b>180 funções</b> escondidas</p>
+</div></section>
 
   <section class="nx-tight"><div class="wrap">
     <div class="nx-head"><h2>Ele tem <em>personalidade</em></h2><p>13 carinhas que mudam com a conversa.</p></div>
@@ -1189,9 +1422,9 @@ footer{font-size:14.5px}
 
   <section id="jarvis" class="jvx"><div class="wrap">
     <div class="jvx-head">
-      <span class="nx-pill">extra opcional · vitalício</span>
+      <span class="nx-pill sem-combo">extra opcional · vitalício</span><span class="nx-pill com-combo">incluída no Kobi completo</span>
       <h2>A voz do <em>J.A.R.V.I.S.</em> no seu PC.</h2>
-      <p>Uma voz elegante e um pouco sarcástica, no estilo do assistente dos filmes. Aperte o play e ouça o Kobi falando com ela.</p>
+      <p>Elegante e um pouco sarcástica, no estilo do assistente dos filmes.</p>
     </div>
     <figure class="jv-video jvx-video">
       <video controls playsinline preload="metadata" poster="video/jarvis-rotina-capa.png" width="1180" height="330">
@@ -1199,7 +1432,9 @@ footer{font-size:14.5px}
       </video>
       <figcaption>▶ Dê o play com som: o J.A.R.V.I.S. apresentando a rotina de bom dia no topo da tela.</figcaption>
     </figure>
-    <div class="jvx-grid">
+    <div class="com-combo"><div class="vz" id="vz"><h3>Toque para ouvir as vozes</h3>
+<button class="vz-p" type="button" data-f="audio/jarvis2-amostra.mp3"><span class="vz-o"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>J.A.R.V.I.S. 2.0</b><small>Sua para sempre, sem limite de falas. No Windows.</small></span><span class="vz-w" aria-hidden="true"><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:30%"></i></span></button>
+<div class="vz-l"><button type="button" data-f="audio/voz-antonio.mp3"><span class="vz-o"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>Antonio</b><small>Grave e formal, usa internet</small></span></button><button type="button" data-f="audio/voz-cadu.mp3"><span class="vz-o"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>Cadu</b><small>Jovem e simpático</small></span></button><button type="button" data-f="audio/voz-faber.mp3"><span class="vz-o"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>Faber</b><small>Claro e calmo</small></span></button><button type="button" data-f="audio/voz-jeff.mp3"><span class="vz-o"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>Jeff</b><small>Animado</small></span></button><button type="button" data-f="audio/voz-edresson.mp3"><span class="vz-o"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>Edresson</b><small>Leve e rápido</small></span></button></div></div></div><script>(function(){var r=document.getElementById('vz');if(!r)return;var a=new Audio(),at=null;a.preload='none';function f(b,v){b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.querySelector('path').setAttribute('d',v?'M7 5h4v14H7zM14 5h4v14h-4z':'M8 5v14l11-7z')}function para(){if(at)f(at,false);at=null}[].forEach.call(r.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){var era=at===b;a.pause();para();if(era)return;[].forEach.call(document.querySelectorAll('video'),function(v){v.pause()});at=b;f(b,true);a.src=b.getAttribute('data-f');a.play().catch(function(){if(at===b)para()})})});a.addEventListener('ended',para);[].forEach.call(document.querySelectorAll('video'),function(v){v.addEventListener('play',function(){a.pause();para()})})})()</script><div class="jvx-grid sem-combo">
       <div class="jvx-side">
         <div class="jv-player" id="jvPlayer">
           <div class="jv-ring"><button class="jv-play" id="jvPlay" type="button" aria-label="Ouvir a voz do J.A.R.V.I.S."><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="stop" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button></div>
@@ -1215,11 +1450,11 @@ footer{font-size:14.5px}
       <div class="jvx-info">
         <div class="jv-note"><b>Nova: voz J.A.R.V.I.S. 2.0, vitalícia.</b> Você paga uma vez e ela é sua pra sempre, sem limite de falas. Ela roda no seu próprio PC, então responde rápido e funciona até sem internet.</div>
         <h3>Leve junto com o Kobi</h3>
-        <div class="jv-packs" style="grid-template-columns:1fr">
+        <div class="jv-packs sem-combo" style="grid-template-columns:1fr">
           <div class="jv-pack"><small>Voz J.A.R.V.I.S. 2.0 · vitalícia</small><b data-voz>R$ 69,90</b><span>falas ilimitadas, pra sempre</span><em class="jv-dur">🎁 paga uma vez, é sua pra sempre</em></div>
         </div>
         <button class="btn btn-ghost" type="button" id="j2Ouvir" style="margin-top:12px">▶ Ouvir a voz 2.0</button>
-        <div class="jvx-how"><span style="font-size:22px">🛒</span><span>Na hora de comprar o Kobi, é só marcar <b>"Adicionar a voz J.A.R.V.I.S. 2.0"</b>. Ela já chega liberada no seu Kobi.</span></div>
+        <div class="jvx-how sem-combo"><span style="font-size:22px">🛒</span><span>Na hora de comprar o Kobi, é só marcar <b>"Adicionar a voz J.A.R.V.I.S. 2.0"</b>. Ela já chega liberada no seu Kobi.</span></div>
       </div>
     </div>
   </div></section>  <script>
@@ -1250,7 +1485,7 @@ footer{font-size:14.5px}
   })();
   </script>
 
-  <section class="nx-tight" id="vozes-gratis"><div class="wrap">
+  <section class="nx-tight sem-combo" id="vozes-gratis"><div class="wrap">
     <div class="nx-head"><h2>Vozes <em>grátis</em> incluídas</h2><p>Sem pagar nada a mais, o Kobi já fala com estas vozes. Toque para ouvir.</p></div>
     <div class="vg-list">
       <button type="button" class="vg" data-f="audio/voz-antonio.mp3"><span class="vg-ic">▶</span><b>Antonio</b><small>Estilo J.A.R.V.I.S. · precisa de internet</small></button>
@@ -1360,7 +1595,9 @@ footer{font-size:14.5px}
   </div></section>
 
   <section id="preco" class="nx-tight"><div class="wrap nx-price">
-    <div class="ticket">
+    <div class="ofk com-combo"><div><h2>Kobi completo</h2><ul><li>Kobi com acesso vitalício</li><li>Voz J.A.R.V.I.S. 2.0 vitalícia, sem limite de falas</li><li>IA grátis inclusa</li><li>Todas as atualizações, grátis</li><li>Vale em 2 computadores</li></ul></div>
+    <div class="pr"><small>Promoção de Ano Novo: de <s>R$ 159,80</s> por</small><div class="vl"><strong>R$ 82,90</strong><span>Acesso vitalício</span></div><p>Paga uma vez, sem mensalidade. PIX ou cartão.</p><button class="btn btn-primary" data-buy>Comprar por R$ 89,90</button><p class="nt">A voz J.A.R.V.I.S. 2.0 funciona no Windows. No Mac e no Linux, o Kobi sem ela sai por R$ 62,90.</p></div></div>
+    <div class="ticket sem-combo">
       <div class="tag">kobi · licença vitalícia</div>
       <div class="amount"><b>R$ 89,90</b></div>
       <div class="once">Paga uma vez. É seu pra sempre.</div>
@@ -1381,7 +1618,7 @@ footer{font-size:14.5px}
       <details><summary>Em quantos computadores posso usar?</summary><p>Uma licença vale em 2 computadores.</p></details>
       <details><summary>As atualizações são pagas?</summary><p>Não. Todas as atualizações são grátis, para sempre. O próprio Kobi avisa quando sai uma versão nova.</p></details>
       <details><summary>Preciso de internet?</summary><p>Para chamar o Kobi pela voz, não. Para a IA, o clima, as notícias e a música, sim.</p></details>
-      <details><summary>A voz do J.A.R.V.I.S. vem junto?</summary><p>É um extra opcional e vitalício: a voz J.A.R.V.I.S. 2.0 sai por <span data-voz>R$ 69,90</span>, paga uma vez só, sem limite de falas. Você marca ela na hora de comprar o Kobi. O Kobi já vem com outras vozes grátis.</p></details>
+      <details><summary>A voz do J.A.R.V.I.S. vem junto?</summary><p class="com-combo">Sim. O Kobi completo já traz a voz J.A.R.V.I.S. 2.0, vitalícia e sem limite de falas. Ela funciona no Windows. No Mac e no Linux, o Kobi vem com as outras vozes.</p><p class="sem-combo">É um extra opcional e vitalício: a voz J.A.R.V.I.S. 2.0 sai por <span data-voz>R$ 69,90</span>, paga uma vez só, sem limite de falas. Você marca ela na hora de comprar o Kobi. O Kobi já vem com outras vozes grátis.</p></details>
     </div>
   </div></section>
 
@@ -2224,10 +2461,9 @@ footer{font-size:14.5px}
     if (i >= VSC.length) return vFinish();
     VID.i = i; vm.classList.remove('done'); vReset();
     if (i > 0) vnotch.classList.remove('vhide');
-    vcap.textContent = VTXT[i];
     const a = VID.aud[i]; let started = false;
     const go = () => {
-      if (started || !VID.on || VID.i !== i) return; started = true;
+      if (started || !VID.on || VID.i !== i) return; started = true; vcap.textContent = VTXT[i];
       const d = Math.round((a && isFinite(a.duration) && a.duration > 0 ? a.duration * 1000 : VTXT[i].length * 62) + 600);
       VID.t0 = vclock(); VID.dur = d;
       if (a) { try { a.currentTime = 0; } catch (e) { /* */ } a.muted = VID.muted; if (!VID.paused) { const p = a.play(); if (p) p.catch(() => {}); } duck(true); a.onended = () => duck(false); }
@@ -2354,8 +2590,7 @@ footer{font-size:14.5px}
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cheap = Date.now() < new Date('2026-11-15T19:00:00-03:00').getTime();
-    const LINES = ['Compra… compra… 👀', 'Psiu! R$ ' + (window.KOBI_PRECO || '89,90') + ' uma vez só', 'Sem mensalidade, hein!', 'Tô te seguindo, percebeu? 😄', 'Me leva pra casa 🥺', 'Prometo não pedir aumento', 'Eu toco suas músicas 🎵', 'O botão verde não morde…', 'Já me imaginou no seu PC?', 'Pode me chamar de Sexta-Feira 😎', 'Compra… compra… compra…', 'Eu lembro seus compromissos. Lembra de me comprar? 😏', 'Sou fofo E útil. Raro, né?']
-      .concat(['Só mais 50 acessos nesse preço! 🔥']);
+    const LINES = ['Compra… compra… 👀', 'Psiu! R$ ' + (window.KOBI_PRECO || '89,90') + ' uma vez só', 'Sem mensalidade, hein!', 'Tô te seguindo, percebeu? 😄', 'Me leva pra casa 🥺', 'Prometo não pedir aumento', 'Eu toco suas músicas 🎵', 'O botão verde não morde…', 'Já me imaginou no seu PC?', 'Pode me chamar de Sexta-Feira 😎', 'Compra… compra… compra…', 'Eu lembro seus compromissos. Lembra de me comprar? 😏', 'Sou fofo E útil. Raro, né?'];
     let li = Math.floor(Math.random() * LINES.length), bubT = 0, forced = false;
     const say = (t, ms) => { bub.textContent = t; el.classList.add('talk'); clearTimeout(bubT); bubT = setTimeout(() => { el.classList.remove('talk'); forced = false; }, ms || 3200); };
     setInterval(() => { if (el.classList.contains('on') && !forced) { say(LINES[li++ % LINES.length]); } }, 5200);
@@ -2386,7 +2621,7 @@ footer{font-size:14.5px}
       else if (fine) {
         tx = mx + 26; ty = my + 18;
         // mouse dentro do quadro da demonstração: ele vai pro canto de fora, tira a cadeira de praia e descansa
-        const d = desk && desk.getBoundingClientRect();
+        const d = [].map.call(document.querySelectorAll('.kd-t,.fx-l,.fx-s,.ofk,.nt,.vz'), (e) => e.getBoundingClientRect()).find((r) => mx > r.left && mx < r.right && my > r.top && my < r.bottom);
         const inside = d && mx > d.left && mx < d.right && my > d.top && my < d.bottom;
         if (inside) {
           const roomRight = innerWidth - d.right > 70;
@@ -2414,3 +2649,352 @@ footer{font-size:14.5px}
 
 
 <script>/* Face ID da seção: só baixa quando ela chega perto da tela */(function(){var a=document.querySelector('.kf-face');if(!a)return;function c(){var s=document.createElement('script');s.src='face-id-demo.js?v=2412';s.async=true;document.body.appendChild(s)}if(!window.IntersectionObserver)return c();var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();c()}},{rootMargin:'600px'});o.observe(a)})();</script>
+<script>
+/* demonstração do entalho (30/12): cópia do visual do app com dados inventados */
+var KDN = 0;
+function KDMONTA(T, OP) {
+  if (!T) return; OP = OP || {};
+  var tela = T.querySelector('.kd-t'), N = T.querySelector('.kd-n'), B = T.querySelector('.kd-b'), F = T.querySelector('.kd-f');
+  var modelo = 'novo', cena = OP.ini || 'ini', fixa = false, vez = 0, naTela = false, timers = [], musica = 0, novaTarefa = false, mao = false, feitas = {}, LT = ['Enviar proposta', 'Comprar café e leite', 'Academia às 19h', 'Pagar a internet'], VSP = 70, VPC = 46, claro = false, pausado = false, MES = 0, PG = { m: -1, p: .3, t: 0 };
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var S = function (d, o) { return '<svg viewBox="0 0 24 24" width="16" height="16" ' + (o ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"') + ' aria-hidden="true">' + d + '</svg>'; };
+  var I = { zap: S('<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/>'), pin: S('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'), casa: S('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), nota: S('<circle cx="8" cy="18" r="3"/><path d="M11 18V5l8-2v4l-8 2"/>'), cal: S('<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>'), ok: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), sino: S('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>'), mic: S('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), lupa: S('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'), wifi: S('<path d="M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0"/>'), som: S('<path d="M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6"/>'), ant: S('<path d="M18 5v14L8 12zM5 5h2v14H5z"/>', 1), toca: S('<path d="M7 5h4v14H7zM14 5h4v14h-4z"/>', 1), prox: S('<path d="M6 5v14l10-7zM17 5h2v14h-2z"/>', 1), eng: S('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>') };
+  var kobi = function (t, m) { return window.KOBI ? '<span style="flex:none;width:' + t + 'px">' + KOBI.svg({ size: t, mood: m || 'idle', uid: 'kd' + (KDN++) }) + '</span>' : ''; };
+  var av = function (n, c, t) { return '<span class="kd-av" style="background:' + c + (t ? ';width:' + t + 'px;height:' + t + 'px' : '') + '">' + n.charAt(0) + '</span>'; };
+  var MUS = [['Noite Clara', 'Banda Farol', 'linear-gradient(140deg,#e8533b,#2b1830)'], ['Manhã de Sol', 'Duo Maré', 'linear-gradient(140deg,#5a7cff,#141a40)']];
+
+  var vol = function (c, v, t) { return '<input type="range" tabindex="-1" class="kd-vl ' + c + '" min="0" max="100" value="' + v + '" style="--p:' + v + '%" aria-label="' + t + '">'; };
+  var campo = function (c, t) { return '<label class="kd-lq ' + c + '">' + (c === 'kq-t' ? S('<path d="M12 5v14M5 12h14"/>') : I.lupa) + '<input tabindex="-1" maxlength="60" autocomplete="off" placeholder="' + t + '"></label>'; };
+  var SOLI = S('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>'), LUA = S('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'), PLAY = S('<path d="M8 5v14l11-7z"/>', 1);
+  var tom = function () { return '<i class="kd-tom" title="' + (claro ? 'Deixar escuro' : 'Deixar branco') + '">' + (claro ? LUA : SOLI) + '</i>'; };
+  /* a barrinha da música anda de verdade, e continua de onde estava quando a tela muda */
+  function pos() { return Math.min(1, pausado ? PG.p : PG.p + (Date.now() - PG.t) / 150000); }
+  function anda(p) {
+    if (PG.m !== musica) { PG = { m: musica, p: PG.m < 0 ? .3 : .02, t: Date.now() }; pausado = false; }
+    [].forEach.call(p.querySelectorAll('.kd-pr u'), function (u) { var a = pos(); u.style.animation = 'none'; u.style.transform = 'scaleX(' + a + ')'; if (!u.animate) return; if (u._a) u._a.cancel(); if (!pausado) u._a = u.animate([{ transform: 'scaleX(' + a + ')' }, { transform: 'scaleX(1)' }], { duration: Math.max(1, (1 - a) * 150000), fill: 'forwards' }); });
+  }
+  /* ---- mostrar uma tela no entalho: ele mede o conteúdo e estica até caber ---- */
+  function mostra(w, html, grande, barra) {
+    var max = tela.clientWidth - 14, p = document.createElement('div'); w = Math.min(w, max);
+    p.className = 'kd-p'; p.style.width = w + 'px'; p.innerHTML = html; N.appendChild(p); anda(p);
+    var h = p.offsetHeight; [].forEach.call(N.children, function (x) { if (x !== p) { x.classList.remove('on'); setTimeout(function () { x.remove(); }, 300); } });
+    N.style.width = w + 'px'; N.style.height = h + 'px'; N.classList.toggle('g', !!grande);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.add('on'); }); }); setTimeout(function () { p.classList.add('on'); }, 60);
+    B.style.top = (h + 10) + 'px'; B.classList.toggle('on', !!barra); return p;
+  }
+  function at(ms, fn) { var v = vez; timers.push(setTimeout(function () { if (v === vez) fn(); }, ms)); }
+  function legenda(t) { F.textContent = t || ''; F.classList.toggle('on', !!t); }
+  var pilula = function () { return mostra(230, '<div class="kd-pi">' + kobi(24) + '<i></i><span class="kd-el">' + MUS[musica][0] + '</span><span class="kd-on" style="height:12px"><u></u><u></u><u></u></span></div>'); };
+  /* a pessoa fala e as palavras vão aparecendo */
+  function fala(texto, depois) {
+    var w = texto.split(' '), passo = 125;
+    at(500, function () { mostra(440, '<div class="kd-ou">' + kobi(28, 'listen') + '<i></i><span>' + texto + '</span><span class="kd-on"><u></u><u></u><u></u><u></u></span></div>').querySelector('.kd-ou>span:nth-child(3)').innerHTML = w.map(function (x) { return '<u style="text-decoration:none;opacity:0;transition:opacity .2s">' + x + ' </u>'; }).join(''); });
+    w.forEach(function (_, i) { at(800 + i * passo, function () { var u = N.querySelectorAll('.kd-ou>span:nth-child(3)>u')[i]; if (u) u.style.opacity = 1; }); });
+    at(800 + w.length * passo + 700, depois);
+  }
+  function aperta(q) { var b = N.querySelector('.kd-p:last-child ' + q); if (b) b.classList.add('ap'); }
+
+  /* ---- telas ---- */
+  function agora() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function tarefas(n) { return (novaTarefa ? '<div class="kd-ta nw"><i></i><span class="kd-el">Dentista, 15h</span></div>' : '') + LT.slice(0, novaTarefa ? n - 1 : n).map(function (t) { return '<div class="kd-ta' + (feitas[t] ? ' ok' : '') + '"><i></i><span class="kd-el">' + esc(t) + '</span></div>'; }).join(''); }
+  function tocando(t) { var m = MUS[musica]; return '<div class="kd-g1"><span class="kd-ca" style="background:' + m[2] + '">' + I.nota + '</span><span class="kd-mt">' + campo('kq-m', 'Música ou cantor') + '<b class="kd-el">' + esc(m[0]) + '</b><small class="kd-el">' + esc(m[1]) + '</small>' + (t ? '' : '<span class="kd-pr"><u></u></span>') + '<span class="kd-ct">' + I.ant + (pausado && PG.m === musica ? PLAY : I.toca) + I.prox + '</span><span class="kd-vo">' + I.som + vol('v-sp', VSP, 'Volume da música') + '</span></span></div>'; }
+  /* troca a faixa como no app: a capa vira, e a nova aparece do outro lado */
+  function passa(dir, nova) {
+    musica = nova == null ? (musica + dir + MUS.length) % MUS.length : nova; pausado = false; var m = MUS[musica], g = N.lastElementChild && N.lastElementChild.querySelector('.kd-g1'); if (!g) return;
+    var c = g.querySelector('.kd-ca'), x = g.querySelector('.kd-mt'), pp = 'perspective(560px) ', meio = 230 / 720;
+    var poe = function () { c.style.background = m[2]; c.innerHTML = I.nota; x.querySelector('b').textContent = m[0]; x.querySelector('small').textContent = m[1]; var k = x.querySelectorAll('.kd-ct svg')[1]; k.outerHTML = I.toca; anda(g); };
+    if (!c.animate) return poe();
+    c.animate([{ transform: pp + 'rotateY(0deg)', easing: 'ease-in' }, { transform: pp + 'rotateY(' + 90 * dir + 'deg) scale(.94)', offset: meio, easing: 'step-end' }, { transform: pp + 'rotateY(' + -90 * dir + 'deg) scale(.94)', offset: meio + .001, easing: 'cubic-bezier(.2,1.25,.35,1)' }, { transform: pp + 'rotateY(0deg)' }], { duration: 720 });
+    [].forEach.call(x.querySelectorAll('b,small'), function (e) { e.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + -14 * dir + 'px)', offset: .32 }, { opacity: 0, transform: 'translateX(' + 14 * dir + 'px)', offset: .33 }, { opacity: 1, transform: 'none' }], { duration: 640, easing: 'ease-out' }); });
+    setTimeout(poe, 230);
+  }
+  function procura(q) {
+    var g = N.lastElementChild.querySelector('.kd-g1'); if (!g) return; q = q.charAt(0).toUpperCase() + q.slice(1);
+    var c = g.querySelector('.kd-ca'), x = g.querySelector('.kd-mt'); c.innerHTML = I.lupa; x.querySelector('b').textContent = q; x.querySelector('small').textContent = 'Procurando…';
+    if (c.animate) c.animate([{ transform: 'rotate(0)', borderRadius: '50%' }, { transform: 'rotate(720deg)', borderRadius: '50%' }], { duration: 1300, easing: 'ease-in-out' });
+    at(1300, function () { MUS[2] = [q, 'Tocando no Spotify', 'linear-gradient(140deg,#1db954,#0b2e1a)']; passa(1, 2); });
+  }
+  function calendario() {
+    var hj = new Date(), d = new Date(hj.getFullYear(), hj.getMonth() + MES, 1), y = d.getFullYear(), m = d.getMonth(), ini = d.getDay(), tot = new Date(y, m + 1, 0).getDate(), nome = d.toLocaleDateString('pt-BR', { month: 'long' }), h = '';
+    for (var i = 0; i < ini; i++) h += '<i></i>'; for (i = 1; i <= tot; i++) h += '<i' + (!MES && i === hj.getDate() ? ' class="h"' : '') + '>' + i + '</i>';
+    return '<h6 class="kd-cm"><span>' + nome.charAt(0).toUpperCase() + nome.slice(1) + '</span><u data-m="-1">‹</u><u data-m="1">›</u></h6><div class="kd-ky">' + h + '</div>';
+  }
+  var PERG = (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) ? '<input tabindex="-1" class="kq-k" maxlength="80" autocomplete="off" placeholder="Escreva ou fale com o Kobi…">' : 'Escreva ou fale com o Kobi…';
+  function inicio() {
+    if (modelo === 'novo') return mostra(900, '<div class="kd-nv"><div class="kd-st"><b>' + agora() + '</b><span style="display:flex;gap:5px;align-items:center">' + I.wifi + 'Wi-Fi</span><span class="kd-vp">' + I.som + vol('v-pc', VPC, 'Volume do PC') + '<em>' + VPC + '%</em></span><span>' + tom() + I.sino + I.eng + '</span></div><div class="kd-g"><div>' + tocando() + '</div><div><h6 class="kd-tt"><span>Tarefas</span>' + campo('kq-t', 'Nova tarefa') + '</h6><div class="kd-tl">' + tarefas(4) + '</div></div><div>' + calendario() + '</div><div><h6>WhatsApp</h6>' + [['Marina', 'Combinado!', '#7c5cff'], ['João', 'Chego já', '#0ea5e9'], ['Família', 'Foto', '#f97316']].map(function (z) { return '<div class="kd-w">' + av(z[0], z[2]) + '<span class="kd-el"><b>' + z[0] + '</b> <small>' + z[1] + '</small></span></div>'; }).join('') + '</div></div></div>', 1, 1);
+    return mostra(700, '<div class="kd-an"><div><div class="kd-me">' + kobi(38) + '<span><b>Kobi</b><small>Pronto</small></span></div>' + [['casa', 'Início'], ['zap', 'WhatsApp'], ['cal', 'Calendário'], ['ok', 'Tarefas'], ['sino', 'Lembretes'], ['nota', 'Música']].map(function (x, i) { return '<div class="kd-nn' + (i ? '' : ' on') + '">' + I[x[0]] + '<span>' + x[1] + '</span></div>'; }).join('') + '</div><div class="kd-ma">' + tom() + '<b>Olá!</b><small>Escreva, fale ou diga “Ei, Kobi”</small><div class="kd-2"><div class="kd-bx cv"><h6>Tarefas</h6>' + tarefas(3) + '</div><div class="kd-bx">' + tocando(1) + '</div></div><div class="kd-in">' + PERG + '<i>' + I.mic + '</i></div><div class="kd-4">' + [['2', 'lembretes'], [novaTarefa ? '5' : '4', 'tarefas'], ['24°', 'nublado'], ['1', 'timer']].map(function (x) { return '<div class="kd-bx"><b>' + x[0] + '</b><small>' + x[1] + '</small></div>'; }).join('') + '</div></div></div>', 1);
+  }
+  var Z = [['Mariana Costa', '#4b3fb0', 'Mandar o orçamento', 'há 5 h', 'Pediu o orçamento do site e perguntou se dá para entregar até sexta.', 'Consegue me mandar hoje ainda?'], ['Oficina do Beto', '#2f9b86', 'Dizer o horário', 'há 1 h', 'O carro ficou pronto e ele quer saber que horas você busca.', 'Fecho às 18h, vem que horas?'], ['Família', '#2e7f96', 'Confirmar o almoço', 'há 20 min', 'Marcaram o almoço de domingo na casa da Ana, ao meio-dia.', 'Você vem?']];
+  function detalhe(i) { var z = Z[i]; return '<div style="display:flex;gap:11px;align-items:center">' + av(z[0], z[1], 40) + '<span><b style="font-size:16px">' + z[0] + '</b><small style="display:block"><span style="color:#FFAE42;font-weight:700">Sem a sua resposta</span> ' + z[3] + '</small></span></div><p>' + z[4] + '</p><span class="q">' + z[5] + '</span><span class="f">' + z[2] + '</span><div class="kd-bt"><span class="p">Responder</span><span>Lembrar em 1 hora</span></div>'; }
+  /* resumo do WhatsApp como no app: passa contato por contato e cada foto voa para a coluna dela */
+  var C = [['Mariana Costa', '#4b3fb0', 12, 'Pediu o orçamento do site para hoje', 0], ['Grupo do Prédio', '#8a6d1f', 48, 'Falta de água amanhã, das 9h às 11h', 1], ['Oficina do Beto', '#2f9b86', 6, 'O carro está pronto, fecha às 18h', 0], ['Promoções Já', '#6b7280', 31, 'Ofertas e correntes', 2], ['Família', '#2e7f96', 23, 'Almoço no domingo, ao meio-dia', 0], ['Ana Souza', '#b8486f', 4, 'Mandou as fotos da viagem', 1], ['Loja da Praia', '#a3532b', 3, 'Seu pedido saiu para entrega', 1], ['Futebol de Quinta', '#3f7d3a', 57, 'Só figurinhas hoje', 2], ['Academia Vida', '#5b5f97', 2, 'Aviso automático', 2]];
+  function zapLe() {
+    return mostra(760, '<div class="kd-c"><div class="kd-h"><i style="background:#0c3d22;color:#3ddc84">' + I.zap + '</i><b>Lendo seu WhatsApp</b><small class="nm">0 mensagens</small></div><div class="kd-rl">' + C.map(function (c, i) { return '<div style="--d:' + (.25 + i * .33).toFixed(2) + 's">' + av(c[0], c[1], 32) + '<p><b class="kd-el">' + c[0] + '</b><small class="kd-el">' + c[2] + ' mensagens</small></p><em>' + I.ok + '</em></div>'; }).join('') + '</div><div class="kd-rf"><span class="kd-on" style="height:14px"><u></u><u></u><u></u></span>Separando o que importa</div></div>', 1);
+  }
+  function fotos(p) { var x = (tela.clientWidth - p.offsetWidth) / 2, y = p.getBoundingClientRect().top, l = p.getBoundingClientRect().left; return [].map.call(p.querySelectorAll('.kd-av'), function (a) { var r = a.getBoundingClientRect(); return [x + r.left - l, r.top - y]; }); }
+  function zapPronto() {
+    var a = N.querySelector('.kd-p:last-child'), de = a && a.querySelector('.kd-rl') ? fotos(a) : [], O = [];
+    var p = mostra(820, '<div class="kd-c"><div class="kd-h"><i style="background:#0c3d22;color:#3ddc84">' + I.zap + '</i><b>WhatsApp de hoje</b><small>9 conversas</small></div><div class="kd-r3">' + ['Responder', 'Vale saber', 'Pode ignorar'].map(function (t, k) { var L = C.filter(function (c) { return c[4] === k; }); return '<section class="z' + k + '"><h6>' + t + '<span>' + L.length + '</span></h6>' + L.map(function (c, j) { O.push(C.indexOf(c)); return '<div style="--d:' + (.35 + k * .12 + j * .09).toFixed(2) + 's">' + av(c[0], c[1], 38) + '<p><b class="kd-el">' + c[0] + '</b><small>' + c[3] + '</small></p></div>'; }).join('') + '</section>'; }).join('') + '</div></div>', 1);
+    var para = fotos(p); [].forEach.call(p.querySelectorAll('.kd-av'), function (e, j) { var s = de[O[j]], t = para[j]; if (s && e.animate) e.animate([{ transform: 'translate(' + (s[0] - t[0]) + 'px,' + (s[1] - t[1]) + 'px) scale(.84)' }, { transform: 'none' }], { duration: 720, delay: j * 35, easing: 'cubic-bezier(.3,1.15,.4,1)', fill: 'backwards' }); });
+  }
+  var mapa = '<svg viewBox="0 0 660 340" preserveAspectRatio="xMidYMid slice"><rect width="660" height="340" fill="#1b1f26"/><path d="M520 0q-40 90 10 170t-20 170h150V0z" fill="#123240"/><path d="M60 40h120v70H60zM300 210h110v80H300z" fill="#1c3328"/><g stroke="#2c323c" stroke-width="5" fill="none"><path d="M0 70l540 40M0 150l530 20M0 235l520 10M0 305l510 5M70 0l-20 340M150 0l-5 340M235 0l10 340M320 0l5 340M400 0l20 340M470 0l25 340"/></g><g stroke="#4a5362" stroke-width="10" fill="none"><path d="M0 190q180-50 300-10t230 0M275 0q-20 150 20 340"/></g><g fill="#8b95a5" font-family="system-ui" font-size="10"><text x="84" y="80">Praça Central</text><text x="60" y="178">Av. das Palmeiras</text><text x="318" y="255">Parque do Lago</text><text x="570" y="150">Baía</text></g></svg>';
+  var L = [['Oficina do Zé', '4,8', 'Fecha às 19h', '#3b2a1c', '🔧'], ['Auto Center Praia', '4,7', 'Fecha às 18h', '#1c2f3b', '🚗'], ['Mecânica Central', '4,6', 'Fecha às 20h', '#2b2440', '🛠️']];
+  var PED = 'Olá! Gostaria de um orçamento para a troca de óleo do meu carro. Qual o valor e quanto tempo leva? Obrigado!';
+  var cab = function (t) { return '<div class="kd-h"><i style="background:rgba(255,107,94,.18);color:#FF7A6B">' + I.pin + '</i><b>' + t + '</b></div>'; };
+  function relogio() { return '<svg viewBox="0 0 48 48" width="54" height="54" style="flex:none"><circle cx="24" cy="24" r="20" fill="#14161b" stroke="#9BF35A" stroke-width="2.5"/><path class="ph" d="M24 24V10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path class="ph" d="M24 24h9" stroke="#9BF35A" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="2.4" fill="#fff"/></svg>'; }
+
+  var CENAS = {
+    ini: { d: 5200, f: function () { pilula(); at(900, function () { inicio(); legenda(modelo === 'novo' ? 'Tudo do seu dia no topo da tela' : 'O modelo clássico, com o painel completo'); }); } },
+    zap: { d: 16000, f: function () { pilula(); fala('Ei, Kobi, resume meu WhatsApp', function () {
+      zapLe(); legenda('Ele lê todas as conversas por você'); var tot = 0; C.forEach(function (c, i) { at(650 + i * 330, function () { tot += c[2]; var m = N.querySelector('.kd-p:last-child .nm'); if (m) m.textContent = tot + ' mensagens'; }); });
+      at(4250, function () { zapPronto(); legenda('E separa quem espera a sua resposta'); });
+      at(9600, function () { mostra(480, '<div class="kd-c"><div class="kd-zd" style="background:none;padding:0;min-height:0">' + detalhe(0) + '</div></div>', 1); legenda('Só responde quando você confirma'); });
+    }); } },
+    orc: { d: 20500, f: function () { pilula(); fala('Pede orçamento de troca de óleo nas oficinas aqui perto', function () {
+      mostra(640, '<div class="kd-mp">' + mapa + '<div class="kd-rd"><u></u><u></u></div><div class="kd-mb"><b>Oficinas perto de você</b><small>Procurando no Google Maps</small></div></div>', 1); legenda('');
+      [[34, 38], [57, 46], [44, 60]].forEach(function (p, i) { at(1500 + i * 320, function () { var m = N.querySelector('.kd-mp'); if (!m) return; var e = document.createElement('span'); e.className = 'kd-pn'; e.style.left = p[0] + '%'; e.style.top = p[1] + '%'; m.appendChild(e); }); });
+      at(4300, function () { mostra(560, '<div class="kd-c">' + cab('Oficinas abertas agora') + '<div class="kd-l">' + L.map(function (x, i) { return '<div class="kd-i" style="animation-delay:' + (.2 + i * .12) + 's"><em>' + (i + 1) + '</em><span class="kd-ft" style="flex:none;background:' + x[3] + '">' + x[4] + '</span><span><b class="kd-el">' + x[0] + '</b><small><span class="st">★ ' + x[1] + '</span> <span class="ab">Aberto</span> · ' + x[2] + '</small></span></div>'; }).join('') + '</div></div>', 1); });
+      at(7500, function () { mostra(540, '<div class="kd-c"><div class="kd-qm">' + L.map(function (x) { return '<span><i style="background:' + x[3] + '">' + x[4] + '</i>' + x[0] + '</span>'; }).join('') + '</div><div class="kd-m">' + PED + '</div><div class="kd-bt"><span class="p">Enviar para 3</span><span>Não enviar</span></div></div>', 1); legenda('Só manda depois que você confirma'); });
+      at(11000, function () { aperta('.p'); });
+      at(11400, function () { mostra(430, '<div class="kd-c">' + cab('Mensagens enviadas') + '<div class="kd-l">' + L.map(function (x) { return '<div class="kd-i" style="min-height:36px"><span class="kd-ft" style="flex:none;width:32px;height:32px;font-size:16px;border-radius:50%;background:' + x[3] + '">' + x[4] + '</span><span><b class="kd-el">' + x[0] + '</b></span><strong>…</strong></div>'; }).join('') + '</div></div>', 1); legenda(''); });
+      [0, 1, 2].forEach(function (i) { at(12200 + i * 500, function () { var s = N.querySelectorAll('.kd-p:last-child strong')[i]; if (s) { s.textContent = '✓ enviada'; s.className = 'ok'; } }); });
+    }); } },
+    msg: { d: 10800, f: function () { pilula(); fala('Manda mensagem pro João dizendo que chego às 8', function () {
+      var topo = function (s) { return '<div style="display:flex;gap:12px;align-items:center">' + av('João', '#0ea5e9', 46) + '<span><small>' + s + '</small><b class="kd-el" style="font-size:16.5px">João Pedro</b></span></div>'; };
+      mostra(430, '<div class="kd-c">' + topo('WhatsApp, posso mandar?') + '<div class="kd-m">Chego às 8</div><div class="kd-bt"><span class="p">Sim, manda</span><span>Não</span></div></div>', 1); legenda('É só responder “sim”');
+      at(2800, function () { aperta('.p'); });
+      at(3200, function () { mostra(430, '<div class="kd-c">' + topo('<span style="color:#3ddc84;font-weight:700">Enviada</span>') + '<div class="kd-m">Chego às 8 <span style="color:#6fd3ff;font-size:12px">✓✓</span></div></div>', 1); legenda(''); });
+    }); } },
+    lem: { d: 12600, f: function () { novaTarefa = false; pilula(); fala('Marca dentista amanhã às 3 da tarde', function () {
+      mostra(440, '<div class="kd-re">' + relogio() + '<span><small>Lembrete adicionado</small><b class="kd-el">Dentista</b></span><strong>15:00<small>amanhã</small></strong></div>', 1); legenda('Ele marca e avisa você na hora');
+      at(3200, function () { novaTarefa = true; inicio(); });
+    }); } },
+    mus: { d: 9600, f: function () { pilula(); fala('Próxima música', function () {
+      musica = musica ? 0 : 1; var m = MUS[musica];
+      mostra(420, '<div class="kd-mu"><span class="kd-ca" style="background:' + m[2] + ';flex:none">' + I.nota + '</span><span><b class="kd-el">' + m[0] + '</b><small>' + m[1] + '</small><span class="kd-pr"><u></u></span></span><span class="kd-on" style="flex:none;height:22px"><u></u><u></u><u></u></span></div>', 1);
+      at(2900, inicio);
+    }); } }
+  };
+  /* ---- cenas de "Você fala, ele faz" ---- */
+  var ult = function (s) { return N.querySelectorAll('.kd-p:last-child ' + s); };
+  function sobe(ms, passos, cada, fn) { for (var i = 1; i <= passos; i++) (function (i) { at(ms + i * cada, function () { fn(i / passos); }); })(i); }
+  function anel(n) { var c = n >= 80 ? '#9BF35A' : '#FFD25A', l = 2 * Math.PI * 28; return '<span class="kd-an2"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.12)"/><circle cx="33" cy="33" r="28" stroke="' + c + '" stroke-linecap="round" stroke-dasharray="' + l + '" stroke-dashoffset="' + l * (1 - n / 100) + '" transform="rotate(-90 33 33)"/></svg><b style="color:' + c + '">' + n + '</b></span>'; }
+  var bloco = function (ic, cor, t, s) { return '<div class="kd-ro"><i style="background:' + cor + '">' + ic + '</i><span><small>' + s + '</small><b>' + t + '</b></span></div>'; };
+  var SOL = S('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>'), BAR = S('<path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/>');
+  function tocaCard(m, s) { return mostra(420, '<div class="kd-mu"><span class="kd-ca" style="background:' + m[2] + ';flex:none">' + I.nota + '</span><span><b class="kd-el">' + m[0] + '</b><small>' + s + '</small><span class="kd-pr"><u></u></span></span><span class="kd-on" style="flex:none;height:22px"><u></u><u></u><u></u></span></div>', 1); }
+  CENAS.trei = { d: 9200, f: function () { pilula(); fala('Toca a playlist Treino', function () { musica = 1; tocaCard(MUS[1], 'Playlist Treino'); legenda('Toca no seu Spotify'); at(3400, function () { legenda(''); inicio(); }); }); } };
+  CENAS.rot = { d: 13600, f: function () { pilula(); fala('Bom dia, Kobi', function () {
+    legenda('Sua rotina, na ordem que você montou');
+    mostra(400, bloco(SOL, '#6b4a12', '24 graus, sem chuva', 'Clima de hoje'), 1);
+    at(2500, function () { mostra(430, '<div class="kd-c"><div class="kd-h"><i style="background:#1f2f63;color:#8fb0ff">' + I.cal + '</i><b>Agenda de hoje</b><small>3 compromissos</small></div><div>' + [['09:00', 'Reunião com a equipe', '#7CC7FF'], ['15:00', 'Dentista', '#9BF35A'], ['19:30', 'Academia', '#FFAE42']].map(function (x, i) { return '<div class="kd-ag" style="animation-delay:' + (.2 + i * .25) + 's"><time>' + x[0] + '</time><i style="background:' + x[2] + '"></i><b>' + x[1] + '</b></div>'; }).join('') + '</div></div>', 1); });
+    at(6200, function () { mostra(400, bloco(I.zap, '#0c3d22', '3 pessoas esperam você', 'WhatsApp'), 1); });
+    at(8500, function () { musica = 0; tocaCard(MUS[0], 'Playlist da manhã'); });
+  }); } };
+  CENAS.num = { d: 10200, f: function () { pilula(); fala('Como estão as vendas de hoje?', function () {
+    mostra(400, '<div class="kd-c"><div class="kd-h"><i style="background:#2c2350;color:#b9a6ff">' + BAR + '</i><b>Lendo no seu site</b></div><div class="kd-ba"><u></u></div></div>', 1);
+    sobe(200, 10, 150, function (v) { var u = ult('.kd-ba u')[0]; if (u) u.style.width = v * 100 + '%'; });
+    at(2100, function () { mostra(400, '<div class="kd-nu"><small>Vendas de hoje</small><b>R$ 0</b><div><span><small>Pedidos</small><b class="pd">0</b></span><span><small>Lido agora, na</small><b>Minha loja</b></span></div></div>', 1);
+      sobe(250, 22, 55, function (v) { v = 1 - Math.pow(1 - v, 3); var b = ult('.kd-nu>b')[0], p = ult('.pd')[0]; if (b) { b.textContent = 'R$ ' + Math.round(1240 * v).toLocaleString('pt-BR'); p.textContent = Math.round(18 * v); } }); });
+  }); } };
+  var rosto = function (ok) { return mostra(178, '<div class="kd-fa"><svg viewBox="0 0 92 92" fill="none" stroke="#7EE88C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">' + (ok ? '<circle cx="46" cy="46" r="38"/><path class="vi" d="M29 47l12 12 23-25"/>' : '<circle class="gi" cx="46" cy="46" r="40" stroke-dasharray="62 63"/><circle cx="35" cy="40" r="1.5"/><circle cx="57" cy="40" r="1.5"/><path d="M34 57q12 9 24 0"/><path class="li" d="M20 46h52" stroke-width="2" opacity=".7"/>') + '</svg></div>', 1); };
+  CENAS.esp = { d: 10600, f: function () { pilula(); at(700, function () { legenda('Você saiu da frente do computador'); });
+    at(2300, function () { LK.querySelector('b').textContent = agora(); LK.classList.add('on'); legenda(''); });
+    at(4500, function () { legenda('Você voltou'); rosto(0); });
+    at(6700, function () { rosto(1); });
+    at(7900, function () { LK.classList.remove('on'); pilula(); legenda('Sua tela volta sozinha'); }); } };
+  CENAS.pc = { d: 17200, f: function () { pilula(); fala('Deixa meu PC mais rápido', function () {
+    var P = ['Olhando a memória', 'Vendo o processador', 'Programas que abrem com o PC', 'Arquivos temporários', 'Medindo o disco'];
+    mostra(500, '<div class="kd-sc"><div><div class="kd-rr">' + kobi(58, 'think') + '</div><b class="kd-pc">0%</b></div><div><h5>Verificando seu PC…</h5>' + P.map(function (x) { return '<div class="kd-ps"><span class="kd-el">' + x + '</span><em>✓</em></div>'; }).join('') + '</div></div>', 1);
+    sobe(200, 50, 86, function (v) { var b = ult('.kd-pc')[0]; if (!b) return; b.textContent = Math.round(v * 100) + '%'; [].forEach.call(ult('.kd-ps'), function (x, i) { x.className = 'kd-ps' + (v * 5 >= i + 1 ? ' ok' : v * 5 >= i ? ' no' : ''); }); });
+    at(5000, function () { mostra(480, '<div class="kd-c"><div class="kd-re2">' + anel(62) + '<span><b style="font-size:17px">Dá para deixar mais rápido</b><small style="display:block">Memória 78% · 2,4 GB de lixo</small></span></div><div class="kd-is"><span><b>Arquivos temporários</b><small>Lixo que os programas deixaram</small></span><div class="kd-bt"><span class="p">Limpar 2,4 GB</span></div></div></div>', 1); });
+    at(8000, function () { aperta('.p'); });
+    at(8500, function () { mostra(400, '<div class="kd-c"><div class="kd-h">' + kobi(34, 'success') + '<b>Fazendo a faxina…</b><small class="gb">0 GB</small></div><div class="kd-ba"><u></u></div></div>', 1); sobe(150, 24, 80, function (v) { var u = ult('.kd-ba u')[0]; if (u) { u.style.width = v * 100 + '%'; ult('.gb')[0].textContent = (2.4 * v).toFixed(1).replace('.', ',') + ' GB'; } }); });
+    at(11000, function () { mostra(440, '<div class="kd-c"><div class="kd-re2">' + anel(94) + '<span><b style="font-size:17px">Prontinho! Liberei 2,4 GB</b><small style="display:block">Seu PC ficou mais leve.</small></span></div></div>', 1); });
+  }); } };
+  CENAS.cod = { d: 13800, f: function () { pilula(); fala('Cria um site pra minha loja', function () {
+    mostra(460, '<div class="kd-c"><div class="kd-h">' + kobi(30, 'think') + '<b class="tt">Claude Code trabalhando…</b></div><div class="ln" style="height:140px"></div></div>', 1);
+    ['Planejando as páginas', 'Criando index.html', 'Criando estilo.css', 'Ajustando para celular', 'Conferindo os links'].forEach(function (x, i) { at(500 + i * 1100, function () { var l = ult('.ln')[0]; if (!l) return; var a = l.lastElementChild; if (a) a.querySelector('em').textContent = '✓'; l.insertAdjacentHTML('beforeend', '<div class="kd-cd"><i></i><span class="kd-el">' + x + '</span><em></em></div>'); }); });
+    at(6200, function () { mostra(420, '<div class="kd-ro">' + kobi(46, 'success') + '<span><small>Claude Code terminou</small><b>O site da sua loja está pronto</b></span></div>', 1); legenda('Usa o Claude Code instalado no seu PC'); });
+  }); } };
+  /* camada por cima da mesa: janela, celular, o que está sendo arrastado */
+  function extra(html, cl) { var e = document.createElement('div'); e.className = 'kd-x ' + (cl || ''); e.innerHTML = html; tela.appendChild(e); return e; }
+  function limpa() { [].forEach.call(tela.querySelectorAll('.kd-x'), function (e) { e.remove(); }); }
+  function arrasta(e, x, y, x2, y2, ms) { e.style.left = x + 'px'; e.style.top = y + 'px'; if (e.animate) e.animate([{ transform: 'translate(-50%,-50%)' }, { transform: 'translate(calc(-50% + ' + (x2 - x) + 'px),calc(-50% + ' + (y2 - y) + 'px))' }], { duration: ms, easing: 'cubic-bezier(.5,.05,.25,1)', fill: 'forwards' }); }
+  var PRAIA = '<span class="kd-vd"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><rect width="120" height="80" fill="#f4a261"/><circle cx="84" cy="34" r="13" fill="#ffe8b0"/><path d="M0 44h120v36H0z" fill="#2a7f9e"/><path d="M0 62q30-9 60 0t60 0v18H0z" fill="#e9c99a"/></svg><i>' + S('<path d="M8 5v14l11-7z"/>', 1) + '</i></span>';
+  var MAO = '<svg class="kd-cm" viewBox="0 0 24 24" width="22" height="22"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  CENAS.vid = { d: 17000, f: function () { pilula(); var w = tela.clientWidth, h = tela.clientHeight, j = extra('<div class="kd-jn"><header>Vídeo no Instagram</header>' + PRAIA + '</div>');
+    legenda('Viu um vídeo que quer guardar?');
+    at(1100, function () { var c = extra('<span class="kd-ch">' + I.pin.replace(I.pin, S('<path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1-1"/>')) + 'Link do vídeo</span>' + MAO, 'dr'); arrasta(c, w / 2, h - 150, w / 2, 26, 1300); legenda('Arraste o link até o topo da tela'); at(1350, function () { c.remove(); }); });
+    at(2450, function () { mostra(480, '<div class="kd-c"><div class="kd-h"><i style="background:#3b2450;color:#e3a8ff">' + S('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>') + '</i><b>O que você quer guardar?</b></div><div class="kd-op">' + [['Vídeo', 'Baixar com som'], ['Música', 'Só o áudio'], ['Capa', 'A imagem'], ['Link', 'Guardar']].map(function (x, i) { return '<div' + (i ? '' : ' class="p"') + '><b>' + x[0] + '</b><small>' + x[1] + '</small></div>'; }).join('') + '</div></div>', 1); legenda('Funciona com YouTube e Instagram'); });
+    at(4000, function () { aperta('.kd-op .p'); });
+    at(4500, function () { j.classList.add('sai'); mostra(420, '<div class="kd-c"><div class="kd-lv">' + PRAIA + '<span><b>Baixando o vídeo…</b><small class="pc">0%</small></span></div><div class="kd-ba"><u></u></div></div>', 1); legenda(''); sobe(100, 36, 100, function (v) { var u = ult('.kd-ba u')[0]; if (u) { u.style.width = v * 100 + '%'; ult('.pc')[0].textContent = Math.round(v * 100) + '%'; } }); });
+    at(8500, function () { mostra(400, '<div class="kd-c"><div class="kd-lv">' + PRAIA + '<span><small>Vídeo guardado na gaveta</small><b class="kd-el">Pôr do sol na praia</b></span></div></div>', 1); });
+    at(10800, function () { j.remove(); extra('<div class="kd-jn za"><header>' + av('Família', '#2e7f96', 26) + 'Família</header><p>Manda o vídeo da praia!</p><div class="so"></div></div>'); legenda('Depois é só arrastar para onde quiser'); });
+    at(12200, function () { var c = extra(PRAIA + MAO, 'dr'); arrasta(c, w / 2 - 60, 60, w / 2, h - 130, 1300); at(1350, function () { c.remove(); var s = tela.querySelector('.za .so'); if (s) s.innerHTML = PRAIA + '<small>✓✓</small>'; pilula(); }); });
+  } };
+  /* Modo J.A.R.V.I.S.: a esfera de pontos ocupa a tela e pulsa quando ele fala */
+  function orbe(cv, fala) {
+    var v = vez, x = cv.getContext('2d'), k = Math.min(2, window.devicePixelRatio || 1), t0 = performance.now(), n = 620, P = [], nv = 0; cv.width = cv.height = 260 * k;
+    for (var i = 0; i < n; i++) { var y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996; P.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+    (function q(t) {
+      if (v !== vez || !cv.isConnected) return; var s = (t - t0) / 1000, on = fala.some(function (f) { return s > f[0] && s < f[1]; }), al = on ? .5 + .5 * Math.abs(Math.sin(s * 9) * Math.sin(s * 5.3 + 1)) : .1; nv += (al - nv) * .14;
+      x.setTransform(k, 0, 0, k, 130 * k, 130 * k); x.clearRect(-130, -130, 260, 260); x.globalCompositeOperation = 'lighter';
+      var g = x.createRadialGradient(0, 0, 0, 0, 0, 118); g.addColorStop(0, 'rgba(120,225,255,' + (.3 + nv * .5) + ')'); g.addColorStop(.35, 'rgba(40,150,230,' + (.1 + nv * .16) + ')'); g.addColorStop(1, 'rgba(0,60,120,0)'); x.fillStyle = g; x.fillRect(-130, -130, 260, 260);
+      var c = Math.cos(s * .45), d = Math.sin(s * .45); P.forEach(function (p, i) { var o = 1 + nv * .2 * Math.sin(i * .7 + s * 7), X = (p[0] * c - p[2] * d) * o, Zz = p[0] * d + p[2] * c, f = (Zz + 1) / 2; x.fillStyle = 'rgba(130,225,255,' + (.14 + f * .75) + ')'; var m = .6 + f * 1.25; x.fillRect(X * 78, p[1] * 78 * o, m, m); });
+      x.lineWidth = 1.2; [96, 106].forEach(function (R, i) { x.strokeStyle = 'rgba(110,215,255,' + (.35 + nv * .4) + ')'; for (var u = 0; u < 3; u++) { x.beginPath(); var b = s * (i ? -.5 : .7) + u * 2.094; x.arc(0, 0, R + nv * 5, b, b + (i ? .7 : 1.35)); x.stroke(); } });
+      requestAnimationFrame(q);
+    })(t0);
+  }
+  CENAS.jar = { d: 14500, f: function () { pilula(); fala('Modo J.A.R.V.I.S.', function () {
+    var e = extra('<div class="kd-jv"><canvas></canvas><p></p><div class="ag"></div></div>', 'tu'), p = e.querySelector('p'); pilula(); requestAnimationFrame(function () { e.classList.add('on'); }); setTimeout(function () { e.classList.add('on'); }, 50);
+    orbe(e.querySelector('canvas'), [[.2, 3.7], [5.9, 10.3]]); p.textContent = 'Sistemas online, senhor.';
+    at(4000, function () { p.innerHTML = '<span>“O que eu tenho hoje?”</span>'; });
+    at(5800, function () { p.textContent = 'Hoje o senhor tem três compromissos.'; e.querySelector('.ag').innerHTML = [['09:00', 'Reunião com a equipe'], ['15:00', 'Dentista'], ['19:30', 'Academia']].map(function (x, i) { return '<div class="kd-ag" style="animation-delay:' + (.3 + i * .3) + 's"><time>' + x[0] + '</time><i style="background:#7fe0ff"></i><b>' + x[1] + '</b></div>'; }).join(''); });
+  }); } };
+  CENAS.cel = { d: 11500, f: function () { pilula(); var f = 'Toca Noite Clara', e = extra('<div class="kd-fo"><header>' + kobi(24) + '<b>Kobi</b><small>PC ligado</small></header><section></section><footer><span></span><i>' + S('<path d="M12 19V6M6 12l6-6 6 6"/>') + '</i></footer></div>', 'tu'), s = e.querySelector('footer span'), b = e.querySelector('section'); requestAnimationFrame(function () { e.classList.add('on'); }); setTimeout(function () { e.classList.add('on'); }, 50);
+    legenda('Peça pelo celular'); sobe(500, f.length, 95, function (v) { s.textContent = f.slice(0, Math.round(v * f.length)); });
+    at(2350, function () { e.querySelector('footer i').classList.add('ap'); });
+    at(2600, function () { s.textContent = ''; b.innerHTML = '<p class="eu">' + f + '</p>'; });
+    at(3000, function () { musica = 0; tocaCard(MUS[0], 'Pedido pelo celular'); b.innerHTML += '<p>Tocando no computador.</p>'; legenda('E acontece no computador'); });
+  } };
+  var ORDEM = OP.ordem || ['ini', 'zap', 'orc', 'msg', 'lem', 'mus'], LK = T.querySelector('.kd-lk');
+  /* voz do J.A.R.V.I.S.: só quando a pessoa clica; rodando sozinha a demonstração fica muda */
+  var meu = null;
+  function cala() { var a = meu; meu = null; if (a) { a.onplaying = a.onended = null; a.pause(); } }
+  (window.KDCALA = window.KDCALA || []).push(cala);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.vz-p,[data-vopen]')) cala(); }, true);
+  function para() { vez++; mao = false; timers.forEach(clearTimeout); timers = []; cala(); limpa(); }
+  function toca(n, som) {
+    para(); [].forEach.call(B.querySelectorAll('i'), function (i) { i.classList.toggle('on', i.dataset.k === 'casa'); }); if (som) window.KDCALA.forEach(function (f) { f(); }); cena = n; legenda(''); if (LK) { LK.classList.remove('on'); } if (OP.troca) OP.troca(n);
+    [].forEach.call(T.querySelectorAll('[data-kdf]'), function (b) { var on = b.dataset.kdf === n; b.setAttribute('aria-pressed', 'false'); if (on) { b.style.setProperty('--d', CENAS[n].d + 'ms'); void b.offsetWidth; b.setAttribute('aria-pressed', 'true'); } });
+    var foi = false, v = vez, vai = function () { if (foi || v !== vez) return; foi = true; CENAS[n].f(); at(CENAS[n].d, function () { toca(fixa ? n : ORDEM[(ORDEM.indexOf(n) + 1) % ORDEM.length]); }); };
+    if (!som) return vai();
+    pilula(); var a = meu = new Audio('audio/demo/' + n + '.mp3'); a.onplaying = vai; a.onended = function () { if (meu === a) meu = null; }; var r = a.play(); if (r && r.catch) r.catch(function () { if (meu === a) cala(); vai(); }); at(1200, vai);
+  }
+  /* no computador o entalho também responde ao clique (no celular, só os botões de baixo) */
+  var volta = 0, PC = !!window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function fica() { para(); mao = true; legenda(''); if (LK) LK.classList.remove('on'); [].forEach.call(T.querySelectorAll('[data-kdf]'), function (b) { b.setAttribute('aria-pressed', 'false'); }); }
+  function abre(k) {
+    fica(); TELAS[k](); var h = parseFloat(N.style.height) || 0;
+    B.classList.toggle('on', !(k === 'casa' && modelo === 'antigo') && h + 54 < tela.clientHeight);
+    [].forEach.call(B.querySelectorAll('i'), function (i) { i.classList.toggle('on', i.dataset.k === k); });
+  }
+  function cartao(w, html) { fica(); mostra(w, html, 1); var h = parseFloat(N.style.height) || 0; B.classList.toggle('on', h + 54 < tela.clientHeight); }
+  var linha = function (h) { return '<div class="kd-c">' + h + '</div>'; }, tit = function (ic, cor, t) { return '<div class="kd-h"><i style="background:' + cor + '">' + ic + '</i><b>' + t + '</b></div>'; };
+  var TELAS = {
+    casa: function () { inicio(); },
+    nota: function () { mostra(420, linha(tocando()), 1); },
+    cal: function () { mostra(430, linha(tit(I.cal, '#1f2f63;color:#8fb0ff', 'Agenda de hoje') + '<div>' + [['09:00', 'Reunião com a equipe', '#7CC7FF'], ['15:00', 'Dentista', '#9BF35A'], ['19:30', 'Academia', '#FFAE42']].map(function (x, i) { return '<div class="kd-ag" style="animation-delay:' + (.1 + i * .1) + 's"><time>' + x[0] + '</time><i style="background:' + x[2] + '"></i><b>' + x[1] + '</b></div>'; }).join('') + '</div>'), 1); },
+    sino: function () { mostra(440, '<div class="kd-re">' + relogio() + '<span><small>Próximo lembrete</small><b class="kd-el">Dentista</b></span><strong>15:00<small>amanhã</small></strong></div>', 1); },
+    zap: function () { zapPronto(); },
+    ok: function () { mostra(400, linha(tit(I.ok, '#1f3a14;color:#9BF35A', 'Tarefas') + '<div class="kd-tg kd-tl">' + tarefas(4) + '</div><div class="kd-in"><input tabindex="-1" class="kq-n" maxlength="60" autocomplete="off" placeholder="Nova tarefa"></div>'), 1); },
+    lupa: function () { mostra(440, linha('<div class="kd-in">' + PERG + '<i>' + I.mic + '</i></div><div class="kd-bt">' + [['zap', 'WhatsApp'], ['cal', 'Agenda'], ['ok', 'Tarefas'], ['nota', 'Música']].map(function (x) { return '<span data-k="' + x[0] + '">' + x[1] + '</span>'; }).join('') + '</div>'), 1); },
+    mic: function () { pilula(); fala('Próxima música', function () { abre('nota'); at(450, function () { passa(1); }); }); },
+    eng: function () { var o = function (k, t, on) { return '<span data-o="' + k + '"' + (on ? ' class="p"' : '') + '>' + t + '</span>'; }; mostra(440, linha(tit(I.eng, '#23263a;color:#cfd3ea', 'Configurações') + '<div class="kd-cf"><small>Cor do entalho</small><div class="kd-bt">' + o('escuro', 'Escuro', !claro) + o('claro', 'Claro', claro) + '</div><small>Modelo</small><div class="kd-bt">' + o('novo', 'Novo', modelo === 'novo') + o('antigo', 'Antigo', modelo === 'antigo') + '</div></div>'), 1); },
+    net: function () { mostra(400, bloco(I.wifi, '#1f2f63', 'Conectado', 'Internet · Wi-Fi'), 1); },
+    hora: function () { TELAS.cal(); }
+  };
+  function pessoa(n, cor, txt) { cartao(460, linha('<div class="kd-zd" style="background:none;padding:0;min-height:0"><div style="display:flex;gap:11px;align-items:center">' + av(n, cor, 40) + '<span><b class="nm" style="font-size:16px">' + n + '</b><small style="display:block">WhatsApp</small></span></div><span class="q">' + txt + '</span><div class="kd-bt" style="margin-top:4px"><span class="p">Responder</span><span>Lembrar em 1 hora</span></div></div>')); }
+  function zapMsg(n, cor, foi) { cartao(430, linha('<div style="display:flex;gap:12px;align-items:center">' + av(n, cor, 46) + '<span><small>' + (foi ? '<span style="color:#3ddc84;font-weight:700">Enviada</span>' : 'WhatsApp, posso mandar?') + '</small><b class="nm kd-el" style="font-size:16.5px;display:block">' + n + '</b></span></div><div class="kd-m">' + 'Oi! Já te respondo' + (foi ? ' <span style="color:#6fd3ff;font-size:12px">✓✓</span>' : '') + '</div>' + (foi ? '' : '<div class="kd-bt"><span class="p">Sim, manda</span><span>Não</span></div>'))); }
+  function pedir(l) { cartao(540, linha('<div class="kd-qm">' + l.map(function (x) { return '<span><i style="background:' + x[3] + '">' + x[4] + '</i>' + x[0] + '</span>'; }).join('') + '</div><div class="kd-m">' + PED + '</div><div class="kd-bt"><span class="p">Enviar para ' + l.length + '</span><span>Não enviar</span></div>')); }
+  function botao(s, p) {
+    var t = s.textContent, a = p.querySelector('.kd-av'), n = (p.querySelector('.nm') || p.querySelector('.kd-av+span b') || {}).textContent || 'Contato', c = a ? a.style.backgroundColor : '#0ea5e9';
+    if (s.dataset.k) return abre(s.dataset.k);
+    if (/^Responder/.test(t)) return zapMsg(n, c, 0);
+    if (/^Sim/.test(t)) return zapMsg(n, c, 1);
+    if (/^Lembrar/.test(t)) return cartao(440, '<div class="kd-re">' + relogio() + '<span><small>Lembrete adicionado</small><b class="kd-el">Responder ' + n + '</b></span><strong>1 h</strong></div>');
+    if (/^Enviar para/.test(t)) { var q = [].map.call(p.querySelectorAll('.kd-qm>span'), function (x) { return x.textContent; }); return cartao(430, linha(cab('Mensagens enviadas') + '<div class="kd-l">' + L.filter(function (x) { return q.some(function (y) { return y.indexOf(x[0]) > -1; }); }).map(function (x) { return '<div class="kd-i" style="min-height:36px"><span class="kd-ft" style="flex:none;width:32px;height:32px;font-size:16px;border-radius:50%;background:' + x[3] + '">' + x[4] + '</span><span><b class="kd-el">' + x[0] + '</b></span><strong class="ok">✓ enviada</strong></div>'; }).join('') + '</div>')); }
+    if (/^Limpar/.test(t)) return cartao(440, linha('<div class="kd-re2">' + anel(94) + '<span><b style="font-size:17px">Prontinho! Liberei 2,4 GB</b><small style="display:block">Seu PC ficou mais leve.</small></span></div>'));
+    abre('casa');
+  }
+  function clica(e) {
+    var x = e.target, q = function (s) { return x.closest(s); }, r, p = q('.kd-p');
+    if (q('.kd-b') && !q('.kd-lq')) { r = q('i'); if (r) abre(r.dataset.k); return; }
+    if (x.closest('input,.kd-lq')) { if (!mao) fica(); var ip = q('.kd-lq'); if (ip) ip.querySelector('input').focus(); return; }
+    if (!q('.kd-n')) { if (mao && !N.querySelector('.kd-p:last-child .kd-pi')) { fica(); pilula(); } return; }
+    if (p && p !== N.lastElementChild) return;
+    if (!p || q('.kd-pi,.kd-ou')) return abre('casa');
+    if (r = q('.kd-ct svg')) {
+      var i = [].indexOf.call(r.parentNode.children, r); if (!mao) fica();
+      if (i !== 1) return passa(i ? 1 : -1); PG = { m: musica, p: pos(), t: Date.now() }; pausado = !pausado; r.outerHTML = pausado ? PLAY : I.toca; anda(p); return;
+    }
+    if (r = q('.kd-tom')) { if (!mao) fica(); return cor(!claro); }
+    if (r = q('.kd-pr')) { if (!mao) fica(); var bx = r.getBoundingClientRect(); PG = { m: musica, p: Math.max(0, Math.min(1, (e.clientX - bx.left) / bx.width)), t: Date.now() }; return anda(p); }
+    if (r = q('.kd-cm u')) { if (!mao) fica(); MES += +r.dataset.m; r.closest('.kd-cm').parentNode.innerHTML = calendario(); return; }
+    if (r = q('[data-o]')) { var op = r.dataset.o; if (op === 'claro' || op === 'escuro') cor(op === 'claro'); else troca(op); return abre('eng'); }
+    if (r = q('.kd-vo>svg,.kd-vp>svg')) { if (!mao) fica(); var vi = r.parentNode.querySelector('input'); vi.value = +vi.value ? 0 : vi.classList.contains('v-pc') ? 46 : 70; return som(vi); }
+    if (r = q('.kd-ta')) { if (!mao) fica(); var t = r.textContent; feitas[t] = !feitas[t]; r.classList.toggle('ok', feitas[t]); return; }
+    if (r = q('.kd-ky i')) { if (!r.textContent) return; if (!mao) fica(); [].forEach.call(r.parentNode.children, function (d) { d.classList.toggle('s', d === r); }); return; }
+    if (r = q('.kd-w')) { var k = [].indexOf.call(r.parentNode.querySelectorAll('.kd-w'), r); return pessoa.apply(null, [['Marina', '#7c5cff', 'Combinado!'], ['João', '#0ea5e9', 'Chego já'], ['Família', '#f97316', 'Foto']][k]); }
+    if (r = q('.kd-r3 section>div')) { var c = C.filter(function (y) { return y[0] === r.querySelector('b').textContent; })[0]; return pessoa(c[0], c[1], c[3]); }
+    if (r = q('.kd-bt span')) return botao(r, p);
+    if (r = q('.kd-op>div')) { var v = { 'Vídeo': 'Vídeo guardado', 'Música': 'Música guardada', 'Capa': 'Capa guardada', 'Link': 'Link guardado' }[r.querySelector('b').textContent]; return cartao(400, linha('<div class="kd-lv">' + PRAIA + '<span><small>' + v + ' na gaveta</small><b class="kd-el">Pôr do sol na praia</b></span></div>')); }
+    if (r = q('.kd-i')) { var o = L.filter(function (y) { return r.textContent.indexOf(y[0]) > -1; }); if (!r.querySelector('strong')) return pedir(o); if (!mao) fica(); return; }
+    if (r = q('.kd-nn')) return abre(['casa', 'zap', 'cal', 'ok', 'sino', 'nota'][[].indexOf.call(r.parentNode.querySelectorAll('.kd-nn'), r)]);
+    if (r = q('.kd-4>.kd-bx')) { var j = [].indexOf.call(r.parentNode.children, r); return j === 2 ? cartao(400, bloco(SOL, '#6b4a12', '24 graus, sem chuva', 'Clima de hoje')) : abre(['sino', 'ok', '', 'sino'][j]); }
+    if (q('.kd-in')) return q('i') ? abre('mic') : 0;
+    if (r = q('h6')) { var w = r.textContent; return abre(w === 'Tarefas' ? 'ok' : w === 'WhatsApp' ? 'zap' : q('.kd-r3') ? 'zap' : q('.kd-tt') ? 'ok' : 'cal'); }
+    if (r = q('.kd-st span:last-child>svg')) return abre(r.nextElementSibling ? 'sino' : 'eng');
+    if (r = q('.kd-st>*')) return r.tagName === 'B' ? abre('hora') : r.classList.contains('kd-vp') || !r.nextElementSibling ? 0 : abre('net');
+    if (q('.kd-mu,.kd-g1')) return q('.kd-c') ? 0 : abre('nota');
+    if (!mao) { if (q('.kd-nv,.kd-an')) fica(); else abre('casa'); }
+  }
+  B.innerHTML = '<span><i data-k="lupa">' + I.lupa + '</i><i data-k="mic" style="color:#9BF35A">' + I.mic + '</i></span><span><i data-k="casa" class="on">' + I.casa + '</i><i data-k="nota">' + I.nota + '</i><i data-k="cal">' + I.cal + '</i><i data-k="sino">' + I.sino + '</i><i data-k="zap">' + I.zap + '</i></span>';
+  function cor(v) { claro = v; N.classList.toggle('cl', v); B.classList.toggle('cl', v); [].forEach.call(N.querySelectorAll('.kd-tom'), function (e) { e.outerHTML = tom(); }); }
+  function troca(m) { modelo = m; [].forEach.call(T.querySelectorAll('[data-kdm]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.kdm === m)); }); }
+  function som(i) { var v = +i.value; i.style.setProperty('--p', v + '%'); if (i.classList.contains('v-pc')) { VPC = v; i.parentNode.querySelector('em').textContent = v + '%'; } else VSP = v; }
+  function nova(t) { LT.unshift(t); LT = LT.slice(0, 4); delete feitas[t]; [].forEach.call(N.querySelectorAll('.kd-tl'), function (l) { l.innerHTML = tarefas(4); var a = l.firstElementChild; if (a.animate) a.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' }); }); }
+  function pede(t) {
+    var k = /whats|mensag|convers/i.test(t) ? 'zap' : /agenda|calend|compromis|dia/i.test(t) ? 'cal' : /tarefa|fazer/i.test(t) ? 'ok' : /m[uú]sica|toca|spotify/i.test(t) ? 'nota' : /lembr/i.test(t) ? 'sino' : /claro|branco/i.test(t) ? 'claro' : /escuro|preto/i.test(t) ? 'escuro' : '';
+    if (k === 'claro' || k === 'escuro') { cor(k === 'claro'); return abre('casa'); } if (k) return abre(k);
+    cartao(440, '<div class="kd-ro">' + kobi(46, 'happy') + '<span><small>' + esc(t) + '</small><b>No seu PC eu respondo isso na hora</b></span></div>');
+  }
+  if (PC) {
+    T.classList.add('pc'); tela.addEventListener('click', clica);
+    B.querySelector('[data-k=lupa]').outerHTML = campo('kq-b', 'Pergunte ao Kobi');
+    var solta = function (ms) { clearTimeout(volta); volta = setTimeout(function () { var a = document.activeElement; if (a && a.tagName === 'INPUT' && tela.contains(a) && a.type !== 'range') return solta(4000); if (mao && naTela) toca(cena); }, ms); };
+    tela.addEventListener('mouseenter', function () { clearTimeout(volta); });
+    tela.addEventListener('mouseleave', function () { clearTimeout(volta); if (mao) solta(8000); });
+    /* mouse em cima do painel: ele para de trocar sozinho e espera a pessoa */
+    tela.addEventListener('mousemove', function (e) { if (!mao && e.target.closest('.kd-n,.kd-b.on') && N.querySelector('.kd-p:last-child :is(.kd-nv,.kd-an)')) fica(); });
+    tela.addEventListener('input', function (e) { if (e.target.type === 'range') { if (!mao) fica(); som(e.target); } });
+    tela.addEventListener('wheel', function (e) { var w = e.target.closest('.kd-vo,.kd-vp'), i = w && w.querySelector('input'); if (!i) return; e.preventDefault(); if (!mao) fica(); i.value = +i.value + (e.deltaY < 0 ? 4 : -4); som(i); }, { passive: false });
+    tela.addEventListener('keydown', function (e) {
+      var i = e.target, c = i.className || '', p = i.parentNode && i.parentNode.className || '', t; if (i.tagName !== 'INPUT' || i.type === 'range') return; e.stopPropagation(); if (e.key === 'Escape') return i.blur(); if (e.key !== 'Enter') return; e.preventDefault(); t = i.value.trim(); if (!t) return; i.value = '';
+      if (/kq-m/.test(p)) { i.blur(); procura(t); } else if (/kq-t/.test(p) || /kq-n/.test(c)) nova(t); else { i.blur(); pede(t); }
+    });
+  }
+  T.addEventListener('click', function (e) {
+    var f = e.target.closest('[data-kdf]'), m = e.target.closest('[data-kdm]');
+    if (f) { fixa = !!OP.fixa; return toca(f.dataset.kdf, !OP.fixa); }
+    if (m) { modelo = m.dataset.kdm; [].forEach.call(T.querySelectorAll('[data-kdm]'), function (b) { b.setAttribute('aria-pressed', String(b === m)); }); toca('ini'); }
+  });
+  function ve(v) { if (v === naTela) return; naTela = v; if (v) toca(cena); else para(); }
+  var visivel = false;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { visivel = x[x.length - 1].isIntersecting; ve(visivel && !document.hidden); }, { threshold: .25 }).observe(tela); else ve(true);
+  document.addEventListener('visibilitychange', function () { ve(visivel && !document.hidden); });
+  var lw = innerWidth; addEventListener('resize', function () { if (innerWidth !== lw) { lw = innerWidth; if (naTela) toca(cena); } });
+  pilula(); return { toca: toca, modelo: function (m) { modelo = m; } };
+}
+(function () {
+  function ini() {
+    window.KDEMO = KDMONTA(document.getElementById('kd'));
+    var G = document.getElementById('kdf'); if (!G) return; var L = G.querySelector('.fx-l'), h = G.querySelector('.fx-t h3'), p = G.querySelector('.fx-t p');
+    var F = {
+      zap: ['WhatsApp', 'Resume meu WhatsApp', 'Ele lê suas conversas, resume e mostra quem espera resposta. Para responder, só envia quando você confirma.'],
+      vid: ['Baixar vídeo', 'Guarda esse vídeo pra mim', 'Arraste o link do YouTube ou do Instagram para o topo da tela. Ele baixa com som, e depois você solta no WhatsApp ou em uma pasta.'],
+      jar: ['Modo J.A.R.V.I.S.', 'Modo J.A.R.V.I.S.', 'A tela vira a central do seu assistente: você conversa em voz alta e ele responde e mostra tudo na hora.'],
+      pc: ['PC leve', 'Deixa meu PC mais rápido', 'Ele verifica o que está pesando, limpa arquivos inúteis e libera memória.'],
+      cel: ['Pelo celular', 'Toca Noite Clara, do celular', 'Leia o QR Code e use o Kobi pelo celular, no mesmo Wi-Fi: peça uma música, veja suas tarefas e o seu dia.'],
+      rot: ['Rotinas', 'Bom dia, Kobi', 'Uma frase e ele faz tudo em sequência. Você monta em blocos e escolhe a ordem.'],
+      num: ['Seus números', 'Como estão as vendas de hoje?', 'Marque um número em um site seu e pergunte quando quiser. Quem faz o login é você.'],
+      esp: ['Modo Espião', 'Saiu da frente? Ele esconde tudo', 'A câmera reconhece seu rosto: a tela some quando você sai e volta quando você volta.'],
+      cod: ['Programar', 'Cria um site pra minha loja', 'Peça por voz e acompanhe o Claude Code trabalhando no topo da tela.']
+    }, O = Object.keys(F);
+    L.innerHTML = O.map(function (k) { return '<button type="button" data-kdf="' + k + '" aria-pressed="false"><b>' + F[k][0] + '</b><span>“' + F[k][1] + '”</span></button>'; }).join('');
+    window.KDEMO2 = KDMONTA(G, { ini: 'zap', ordem: O, fixa: true, troca: function (k) { h.textContent = F[k][0]; p.textContent = F[k][2]; var b = L.querySelector('[data-kdf=' + k + ']'); if (L.scrollWidth > L.clientWidth + 4) L.scrollTo({ left: b.offsetLeft - L.offsetLeft - L.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); } });
+    h.textContent = F.zap[0]; p.textContent = F.zap[2];
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ini); else ini();
+})();
+</script>
