@@ -291,31 +291,81 @@ fbq('track', 'PageView');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pronto); else pronto();
 })();
 </script>
-<style id="nupd-b">.nav nav a.nupd{position:relative;display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 8px;border-radius:99px;color:#0D0E1A!important;font-weight:800;font-size:13.5px;line-height:1.5;background:linear-gradient(90deg,#9BF35A,#5AD8FF,#9BF35A);background-size:200% 100%;animation:nupdB 4s linear infinite;box-shadow:0 0 10px rgba(155,243,90,.3)}.nav nav a.nupd::before{content:"✨"}.nav nav a.nupd::after{content:"NOVO"!important;position:absolute;top:-8px;right:-10px;width:auto!important;height:auto!important;margin:0!important;padding:1px 5px;border-radius:6px;background:#FF7AC8!important;color:#fff;font:800 8.5px/1.4 system-ui;letter-spacing:.04em;box-shadow:none!important}.nav .btn{white-space:nowrap;flex:none}.nav nav{align-items:center;margin-left:auto!important;margin-right:auto!important;padding-inline:24px}.nav nav a.nvid,.nvid-m{display:none!important}.nav [data-buy].bf-btn{padding:13px 26px 9px}@keyframes nupdB{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.nav nav a.nupd{animation:none}}</style><header class="nav"><div class="wrap">
-  <a class="brand" href="./"><span class="logoK"><svg width="34" height="27" viewBox="-2 -1.5 44 40" aria-hidden="true"><rect x="4" y="6" width="32" height="25" rx="8" fill="#FFFFFF"/><g transform="translate(1.73 -0.39)"><rect x="12.9" y="14.2" width="4.2" height="7.6" rx="2.1" fill="#0B0C10"/><rect x="22.9" y="14.2" width="4.2" height="7.6" rx="2.1" fill="#0B0C10"/></g></svg></span>Kobi</a>
-  <nav><a href="./#demo">Demonstração</a><a href="./#funcoes">Funções</a><a href="./#jarvis">J.A.R.V.I.S.</a><a href="./#instalar">Instalar</a><a href="./#depoimentos">Clientes</a><a href="./#preco">Preço</a><a href="./#duvidas">Dúvidas</a><a href="suporte/">Suporte</a><a href="atualizacoes.html" class="nupd on" aria-current="page">Atualizações</a></nav>
-  <a class="btn btn-primary" href="comprar.html" id="buyTop" data-buy>Comprar</a>
-</div></header>
+<style id="nupd-b">.nav nav a.nupd{position:relative;display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 8px;border-radius:99px;color:#0D0E1A!important;font-weight:800;font-size:13.5px;line-height:1.5;background:linear-gradient(90deg,#9BF35A,#5AD8FF,#9BF35A);background-size:200% 100%;animation:nupdB 4s linear infinite;box-shadow:0 0 10px rgba(155,243,90,.3)}.nav nav a.nupd::before{content:"✨"}.nav nav a.nupd::after{content:"NOVO"!important;position:absolute;top:-8px;right:-10px;width:auto!important;height:auto!important;margin:0!important;padding:1px 5px;border-radius:6px;background:#FF7AC8!important;color:#fff;font:800 8.5px/1.4 system-ui;letter-spacing:.04em;box-shadow:none!important}.nav .btn{white-space:nowrap;flex:none}.nav nav{align-items:center;margin-left:auto!important;margin-right:auto!important;padding-inline:24px}.nav nav a.nvid,.nvid-m{display:none!important}.nav [data-buy].bf-btn{padding:13px 26px 9px}@keyframes nupdB{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.nav nav a.nupd{animation:none}}</style><style>
+/* barra de cima */
+.tb{position:sticky;top:0;z-index:30;padding:10px 16px 0;pointer-events:none}
+.tb-in{pointer-events:auto;max-width:860px;margin:0 auto;height:58px;padding:0 8px 0 18px;display:flex;align-items:center;gap:8px;background:rgba(10,11,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.tb .brand{font-size:20px;margin-right:auto;color:#fff}
+.tb nav{display:flex;gap:2px}.tb nav a,.tb nav button{font:600 14.5px "Plus Jakarta Sans",system-ui,sans-serif;color:#c3c8e0;text-decoration:none;padding:11px 13px;border-radius:12px;background:none;border:0;cursor:pointer}.tb nav a:hover,.tb nav button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.tb .cp{height:42px;padding:0 20px;border:0;border-radius:13px;background:#fff;color:#0d0f18;font:700 14.5px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;margin-left:8px}.tb .cp:hover{background:#e6e9ff}
+.tb .mn{display:none;width:44px;height:44px;border:0;background:none;color:#fff;border-radius:12px;cursor:pointer;place-items:center}
+.tb nav a{white-space:nowrap}.tb nav a.nov{color:#9BF35A}.tb nav a.nov::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9BF35A;margin-left:7px;vertical-align:1px}.tb nav a.nov:hover{color:#b8ff80;background:rgba(155,243,90,.12)}.tb .nov-m{display:none;color:#9BF35A;background:rgba(155,243,90,.14);border-radius:11px;padding:10px 11px;font:700 13.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none}
+@media (max-width:900px){.tb{padding:8px 10px 0}.tb-in{height:54px;padding:0 6px 0 14px;border-radius:17px;position:relative}.tb .mn{display:grid}.tb .nov-m{display:block}.tb .cp{height:40px;padding:0 16px;margin-left:0}
+.tb nav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:#0b0c14;border-radius:17px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.6)}.tb.ab nav{display:flex}.tb nav a,.tb nav button{font-size:16px;padding:13px 14px;text-align:left}}
+.tb a.cp{display:inline-flex;align-items:center;text-decoration:none}</style>
+<header class="tb" id="tb"><div class="tb-in"><a class="brand" href="./"><span class="logoK"><svg width="34" height="27" viewBox="-2 -1.5 44 40" aria-hidden="true"><rect x="4" y="6" width="32" height="25" rx="8" fill="#FFFFFF"/><g transform="translate(1.73 -0.39)"><rect x="12.9" y="14.2" width="4.2" height="7.6" rx="2.1" fill="#0B0C10"/><rect x="22.9" y="14.2" width="4.2" height="7.6" rx="2.1" fill="#0B0C10"/></g></svg></span>Kobi</a><nav id="tbn"><a href="./#funcoes">Funções</a><a href="./#personalize">Personalize</a><a href="atualizacoes.html" class="nov">Atualizações</a><a href="./#jarvis">J.A.R.V.I.S.</a><a href="./#preco">Preço</a><a href="./#duvidas">Dúvidas</a><a href="suporte/">Suporte</a></nav><a class="nov-m" href="atualizacoes.html">Novidades</a>
+  <button class="mn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="tbn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><a class="cp" href="comprar.html" id="buyTop" data-buy>Comprar</a></div></header>
+<script>(function(){var t=document.getElementById('tb'),m=t.querySelector('.mn');function f(v){t.classList.toggle('ab',v);m.setAttribute('aria-expanded',String(v))}m.addEventListener('click',function(){f(!t.classList.contains('ab'))});t.querySelector('nav').addEventListener('click',function(){f(false)});document.addEventListener('click',function(e){if(!t.contains(e.target))f(false)})})()</script>
 
 <main>
   <section class="wrap hero">
     <div class="eyebrow">novidades do Kobi</div>
     <h1>Tudo que chegou <em>no Kobi</em></h1>
     <p class="lead">O Kobi não para de ganhar coisa nova. Veja o que entrou em cada versão, do mais novo para o mais antigo.</p>
-    <div class="badges"><span class="pill live"><i></i>Versão atual: 4.9.36</span><span class="pill">🔄 Atualiza sozinho</span><span class="pill">🎁 Atualizações grátis</span></div>
-    <div class="stats"><div><b data-n="6">6</b><span>versões em 8 dias</span></div><div><b data-n="40">40+</b><span>novidades</span></div><div><b>R$ 0</b><span>para atualizar</span></div></div>
+    <div class="badges"><span class="pill live"><i></i>Versão atual: 4.9.49</span><span class="pill">🔄 Atualiza sozinho</span><span class="pill">🎁 Atualizações grátis</span></div>
+    <div class="stats"><div><b data-n="8">8</b><span>versões em dezembro</span></div><div><b data-n="65">65+</b><span>novidades</span></div><div><b>R$ 0</b><span>para atualizar</span></div></div>
     <div class="collage" aria-hidden="true"><img src="atualizacoes/ia-claude.jpg" alt=""><img src="atualizacoes/wa-voz.jpg" alt=""><img src="atualizacoes/jogos.jpg" alt=""></div>
   </section>
 
   <div class="vers" id="vers"><div class="wrap">
-    <a href="#v4936" class="on">4.9.36</a><a href="#v4933">4.9.33</a><a href="#v4932">4.9.32</a><a href="#v4931">4.9.31</a><a href="#v4930">4.9.30</a><a href="#v4929">4.9.29</a><a href="#v4928">4.9.28</a><a href="#v4925">4.9.25</a><a href="#v4924">4.9.24</a><a href="#v4923">4.9.23</a><a href="#v4910">4.9.10</a><a href="#v490">4.9.0</a><a href="#antes">Mais</a>
+    <a href="#v4949" class="on">4.9.49</a><a href="#v4937">4.9.37</a><a href="#v4936">4.9.36</a><a href="#v4933">4.9.33</a><a href="#v4932">4.9.32</a><a href="#v4931">4.9.31</a><a href="#v4930">4.9.30</a><a href="#v4929">4.9.29</a><a href="#v4928">4.9.28</a><a href="#v4925">4.9.25</a><a href="#v4924">4.9.24</a><a href="#v4923">4.9.23</a><a href="#v4910">4.9.10</a><a href="#v490">4.9.0</a><a href="#antes">Mais</a>
   </div></div>
 
   <div class="wrap">
 
+  <!-- 4.9.49 -->
+  <section class="ver" id="v4949">
+    <div class="ver-h"><span class="num">Versão 4.9.49</span><span class="date">31 dez 2026</span><span class="new">mais nova</span></div>
+    <div class="grid">
+      <article class="up rv big"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Loja</span></div><h3>Funcionalidades extras</h3><p>Uma loja dentro do Kobi com <b>Editor de vídeo</b>, <b>Financeiro</b>, <b>Proposta em PDF</b> e mais um computador. Você paga uma vez, no Pix, com o QR code na própria tela, e libera sozinho. São opcionais.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Extra · Windows</span></div><h3>Editor de vídeo</h3><p>Peça para tirar os silêncios, pôr legenda, deixar em pé ou transformar um vídeo longo em vários curtos. Também corta na mão e cria vídeos motion.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Extra</span></div><h3>Financeiro no entalho</h3><p>Diga "gastei 45 no mercado" e um cartão animado mostra o que entrou e como está o seu mês. Tem contas, cartões, parcelas e metas.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Extra</span></div><h3>Proposta em PDF</h3><p>Fale os itens, os valores e o cliente. O orçamento sai pronto, com a sua marca e a sua cor.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Lugares</span></div><h3>Lugares no mapa</h3><p>Peça um restaurante, uma oficina ou uma loja e veja no mapa animado, sem custo.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>WhatsApp</span></div><h3>Pedir orçamento</h3><p>O Kobi prepara a mensagem para o lugar que você escolheu e só envia depois do seu "sim". No Windows.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>WhatsApp</span></div><h3>Resumo da conversa aberta</h3><p>Com uma conversa ou um grupo aberto no entalho, diga "resume isso aí".</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>J.A.R.V.I.S.</span></div><h3>Rotina refeita</h3><p>Telas novas, música de fundo e tudo no ritmo da fala.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Hábitos</span></div><h3>Editar e apagar hábitos</h3><p>Mudou de ideia? Agora dá para arrumar ou tirar um hábito.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Correções</span></div><h3>Mais certeiro</h3><p>Fechar programas pelo nome, cidade do clima, desligar o PC depois do "sim", Smart Life e avisos do Spotify e do Gmail.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Atualização</span></div><h3>Atualizar ficou mais seguro</h3><p>Se não instalar na primeira vez, a segunda tentativa abre o instalador na tela.</p></div></article>
+    </div>
+  </section>
+
+  <!-- 4.9.37 -->  <section class="ver" id="v4937">
+    <div class="ver-h"><span class="num">Versão 4.9.37</span><span class="date">29 dez 2026</span></div>
+    <div class="grid">
+      <article class="up rv big"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Entalho</span></div><h3>Entalho novo, com quatro layouts</h3><p>Escolha entre <b>Colunas</b>, <b>Foco</b>, <b>Conversa</b> e <b>Meu dia</b>, ou continue no <b>Clássico</b>. Tem barrinha de atalhos, formato mini, tom claro, cor de destaque e velocidade das animações. Fica na aba Entalho.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>WhatsApp</span></div><h3>WhatsApp resumido</h3><p>Diga "resume meu WhatsApp" e veja o mais importante e quem está sem resposta.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Celular</span></div><h3>Kobi no celular</h3><p>Converse com ele pelo telefone, com o seu computador ligado.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Rotinas</span></div><h3>Rotinas em blocos</h3><p>Arraste para mudar a ordem, teste antes de salvar e escolha o que ele mostra ou fala.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Sites</span></div><h3>Números dos seus sites</h3><p>Pergunte como estão as vendas e receba um aviso quando o número mudar.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Chat</span></div><h3>Chat grande</h3><p>Cole um print com Ctrl+V e peça para ele analisar.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Windows</span></div><h3>Barra lateral</h3><p>Encoste o mouse na direita da tela e veja a semana, as tarefas e os lembretes. No Windows.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Notas</span></div><h3>Notas com ajuda do Kobi</h3><p>Escreva ou desenhe. Ele organiza, completa e transforma em tarefa ou lembrete.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Tarefas</span></div><h3>Tarefas separadas</h3><p>Atrasadas, Hoje e Depois, com um botão para passar a atrasada para hoje.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Agenda</span></div><h3>Agenda nova</h3><p>Seus compromissos em um calendário dentro do entalho.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Modo Espião</span></div><h3>Modo Espião refeito</h3><p>Arraste relógio, tarefas e música para onde quiser na tela de bloqueio.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>J.A.R.V.I.S.</span></div><h3>Apresentação do J.A.R.V.I.S.</h3><p>E-mails, agenda, tarefas, WhatsApp e a música que você escolher.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Windows</span></div><h3>Som de cada programa</h3><p>Clique com o botão direito no volume e ajuste um por um. No Windows.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Música</span></div><h3>Música melhor</h3><p>Player grande, e dá para adiantar arrastando o tempo.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Windows</span></div><h3>Arquivos do WhatsApp</h3><p>Cole um print na conversa e arraste o que você recebe. No Windows.</p></div></article>
+      <article class="up rv"><div class="tx"><div class="tags"><span class="n">Novo</span><span>Visual</span></div><h3>Do seu jeito</h3><p>Som das mensagens, tom claro, cor de destaque e velocidade das animações.</p></div></article>
+    </div>
+  </section>
+
   <!-- 4.9.36 -->
   <section class="ver" id="v4936">
-    <div class="ver-h"><span class="num">Versão 4.9.36</span><span class="date">22 dez 2026</span><span class="new">mais nova</span></div>
+    <div class="ver-h"><span class="num">Versão 4.9.36</span><span class="date">22 dez 2026</span></div>
     <div class="grid">
       <article class="up big rv">
         <button class="shot" type="button" aria-label="Ver imagem maior"><img src="atualizacoes/modo-espiao.gif" alt="Animação: a barra de tarefas e os ícones somem quando a pessoa sai; ao voltar, o Face ID aparece no topo, reconhece o rosto e tudo volta" width="720" height="405"></button>
