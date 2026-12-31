@@ -177,15 +177,17 @@ fbq('track', 'PageView');
   <div class="card">
     <div class="opt">
       <span class="chk fixed"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <div><b>Kobi · acesso vitalício</b><p>Windows, Mac e Linux · pagamento único</p></div>
+      <div><b id="kTit">Kobi · acesso vitalício</b><p id="kSub">Windows, Mac e Linux · pagamento único</p></div>
       <span class="price" id="pKobi">R$ 89,90</span>
     </div>
     <ul class="incl">
+      <li id="kVoz" hidden>Voz J.A.R.V.I.S. 2.0, sem limite de falas</li>
       <li>Todas as funções, para sempre</li>
       <li>Inteligência artificial gratuita</li>
       <li>Todas as atualizações</li>
       <li>Várias vozes grátis</li>
     </ul>
+    <p id="kSem" hidden style="font-size:13.5px;color:var(--mist);margin:0 0 10px">A voz J.A.R.V.I.S. 2.0 só funciona no Windows, por isso ela não entra neste pedido.</p>
     <button class="more" id="more" type="button" aria-expanded="false">Ver mais funcionalidades <span>▾</span></button>
     <div class="feats" id="feats" hidden>
       <span>🎥 Gravador de tela</span><span>📥 Baixe arquivos e vídeos só arrastando e soltando no entalhe</span>
@@ -218,8 +220,8 @@ fbq('track', 'PageView');
   <div class="card bump" id="bump2" hidden>
     <div class="opt" id="bump2Head" role="checkbox" aria-checked="false" tabindex="0">
       <span class="chk"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <div><b>🚀 Funcionalidades antecipadas</b><span class="tag">extra opcional</span>
-        <p>Receba as funções novas antes de todo mundo, assim que cada uma fica pronta para teste.</p></div>
+      <div><b>🚀 Acesso antecipado</b><span class="tag">extra opcional</span>
+        <p>Receba as atualizações novas antes de todo mundo.</p></div>
       <span class="price" id="pAnt">+ R$ 32,90</span>
     </div>
   </div>
@@ -239,12 +241,27 @@ fbq('track', 'PageView');
   var on = false, ANT = 0, ant = false, SO = '';
   var $ = function (id) { return document.getElementById(id); };
   function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
-  function total() { return KOBI + (on ? J2 : 0) + (ant && ANT ? ANT : 0); }
+  function combo() { return !!(NA_FASE && FASE.combo && J2_OFERTA && SO === 'win'); } // Kobi completo: Kobi + voz 2.0 num produto só (a voz 2.0 só roda no Windows)
+  function num(s) { return parseFloat(s.replace(',', '.')); }
+  function total() { if (combo()) return num(FASE.combo.por) + (ant && ANT ? ANT : 0); return KOBI + (on ? J2 : 0) + (ant && ANT ? ANT : 0); }
   function render() {
     $('bump').classList.toggle('on', on); $('bumpHead').setAttribute('aria-checked', on);
     $('bump2').classList.toggle('on', ant); $('bump2Head').setAttribute('aria-checked', ant);
     $('tot').textContent = brl(total());
-    $('valLbl').textContent = 'Kobi' + (on ? ' + voz J.A.R.V.I.S. 2.0' : '') + (ant && ANT ? ' + Antecipadas' : '');
+    $('valLbl').textContent = (combo() ? 'Kobi completo' : 'Kobi') + (on && !combo() ? ' + voz J.A.R.V.I.S. 2.0' : '') + (ant && ANT ? ' + acesso antecipado' : '');
+  }
+  // Windows na promoção: mostra o Kobi completo e some com a voz separada. Mac e Linux: só o Kobi.
+  var KOBI_LI = null;
+  function ajusta() {
+    if (!(NA_FASE && FASE.combo)) return;
+    var c = combo(), t = $('kTit'); on = c; $('bump').hidden = true;
+    t.textContent = c ? 'Kobi completo · acesso vitalício' : 'Kobi · acesso vitalício';
+    $('kSub').textContent = c ? 'Kobi + voz J.A.R.V.I.S. 2.0 · pagamento único' : 'Windows, Mac e Linux · pagamento único';
+    $('kVoz').hidden = !c; $('kSem').hidden = c;
+    if (KOBI_LI === null) KOBI_LI = $('pKobi').innerHTML;
+    $('pKobi').innerHTML = c ? '<s style="color:var(--mist);font-weight:600">R$ ' + FASE.combo.de + '</s> R$ ' + FASE.combo.por : KOBI_LI;
+    var ok = document.querySelector('.cupom-ok'); if (ok) ok.hidden = c;
+    $('extraSec').hidden = $('bump2').hidden; render();
   }
   function toggle() { on = !on; render(); } // os dois juntos = oferta J2_ANT_OFERTA na Cakto
   function toggle2() { ant = !ant; render(); }
@@ -277,13 +294,13 @@ fbq('track', 'PageView');
   });
   // ── compra de verdade: o servidor confere preço/cupom e cria o pagamento no Mercado Pago ──
   var API = 'https://kobi-licencas.hiagorzandonadi.workers.dev', IDS = ['basico', 'plus', 'pro'];
-  var qs = new URLSearchParams(location.search), FASE = ([{ate:'2026-12-18T00:00:00-03:00',mostra:'2026-12-17T12:00:00-03:00',cupom:'RENATURBO',pct:72,preco:'25,00',sub:'🦌⚡ SUPER OFERTA RENA TURBINADA · SÓ HOJE ATÉ 00:00',tag:'NATAL',go:'🦌 Garantir por R$ 25',titulo:'🎄 NATAL · SUPER OFERTA <em>RENA TURBINADA</em> 🦌',urgente:1},{ate:'2026-12-25T23:59:00-03:00',mostra:'2026-12-25T23:59:00-03:00',cupom:'NATAL30',pct:30,preco:'62,90',sub:'SÓ ATÉ O NATAL'},{ate:'2027-01-01T23:59:00-03:00',mostra:'2027-01-01T23:59:00-03:00',cupom:'ANONOVO27',pct:30,preco:'62,90',voz:'59,90',sub:'SÓ ATÉ 01/01',tag:'ANO NOVO',go:'🥂 Garantir no Ano Novo',titulo:'🎆 PROMOÇÃO DE <em>ANO NOVO</em>'}].filter(function(f){return Date.now() < Date.parse(f.ate)})[0] || {}), CUPOM = (qs.get('cupom') || '').trim() || FASE.cupom || ''; // promo por fases
+  var qs = new URLSearchParams(location.search), FASE = ([{ate:'2026-12-18T00:00:00-03:00',mostra:'2026-12-17T12:00:00-03:00',cupom:'RENATURBO',pct:72,preco:'25,00',sub:'🦌⚡ SUPER OFERTA RENA TURBINADA · SÓ HOJE ATÉ 00:00',tag:'NATAL',go:'🦌 Garantir por R$ 25',titulo:'🎄 NATAL · SUPER OFERTA <em>RENA TURBINADA</em> 🦌',urgente:1},{ate:'2026-12-25T23:59:00-03:00',mostra:'2026-12-25T23:59:00-03:00',cupom:'NATAL30',pct:30,preco:'62,90',sub:'SÓ ATÉ O NATAL'},{ate:'2027-01-04T23:59:00-03:00',mostra:'2027-01-04T23:59:00-03:00',cupom:'ANONOVO27',combo:{de:'159,80',por:'82,90',ant:'68,90',oferta:'vb9i8xj',ofertaAnt:'rjppgtc',soKobiAnt:'dzg4i8s'},pct:30,preco:'62,90',voz:'59,90',sub:'SÓ ATÉ 04/01',tag:'ANO NOVO',go:'🥂 Garantir no Ano Novo',titulo:'🎆 PROMOÇÃO DE <em>ANO NOVO</em>'}].filter(function(f){return Date.now() < Date.parse(f.ate)})[0] || {}), CUPOM = (qs.get('cupom') || '').trim() || FASE.cupom || ''; // promo por fases
   if (FASE.cupom && /^(NATAL30|RENATURBO|BLACK30)$/i.test(CUPOM)) CUPOM = FASE.cupom; // links de promoções que já acabaram caem na de agora
   var NA_FASE = !!FASE.cupom && CUPOM.toUpperCase() === FASE.cupom;
   if (NA_FASE && FASE.voz) { J2 = parseFloat(FASE.voz.replace(',', '.')); $('pVoz').innerHTML = '<s style="color:var(--mist);font-weight:600">R$ 69,90</s><br>+ R$ ' + FASE.voz; }
   if (NA_FASE && FASE.tag === 'ANO NOVO') { (function () {
     var b = document.createElement('div'); b.style.cssText = 'margin:0 0 16px;padding:13px 16px;border-radius:14px;background:radial-gradient(320px 120px at 10% 0%,#27327d,transparent 70%),radial-gradient(320px 120px at 92% 100%,#5b3a0c,transparent 70%),#080b1c;border:1px solid #ffd36b;color:#ffe6a3;font:800 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;text-align:center';
-    b.innerHTML = '🎆 Preço de Ano Novo: Kobi por R$ ' + FASE.preco + '<br><span style="color:#fff;font-weight:600;font-size:13px">Só até 01/01 às 23:59</span>';
+    b.innerHTML = (FASE.combo ? 'Promoção de Ano Novo: Kobi completo de <s style="opacity:.7">R$ ' + FASE.combo.de + '</s> por R$ ' + FASE.combo.por : '🎆 Preço de Ano Novo: Kobi por R$ ' + FASE.preco) + '<br><span style="color:#fff;font-weight:600;font-size:13px">Só até 04/01 às 23:59</span>';
     var s = $('s1'); s.parentNode.insertBefore(b, s);
   })(); }
   fetch(API + '/kobi/precos' + (CUPOM ? '?cupom=' + encodeURIComponent(CUPOM) : ''), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
@@ -292,10 +309,10 @@ fbq('track', 'PageView');
     function urgente() { var s1 = document.getElementById('s1'); if (!s1 || document.getElementById('urgBox')) return; var st = document.createElement('style'); st.textContent = '#urgBox{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,#ff2d55,#ff7a00);color:#fff;font:800 15px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 8px 28px rgba(255,45,85,.45);animation:urgB2 1.4s ease-in-out infinite}#urgBox b{font-variant-numeric:tabular-nums}@keyframes urgB2{50%{box-shadow:0 8px 40px rgba(255,122,0,.9)}}'; document.head.appendChild(st); var b = document.createElement('div'); b.id = 'urgBox'; s1.parentNode.insertBefore(b, s1); var FIMU = Date.parse(FASE.ate); function pd(n){ return (n < 10 ? '0' : '') + n; } function up(){ var s = Math.max(0, Math.floor((FIMU - Date.now()) / 1000)); if (!s) { location.reload(); return; } b.innerHTML = '🦌⚡ SUPER OFERTA RENA TURBINADA<br>🚨 R$ 25 só até MEIA-NOITE de hoje · faltam <b>' + pd(Math.floor(s / 3600)) + ':' + pd(Math.floor(s % 3600 / 60)) + ':' + pd(s % 60) + '</b>'; } up(); setInterval(up, 1000); }
     KOBI = j.kobi;
     if (j2Pode()) { $('bump').hidden = false; $('extraSec').hidden = false; }
-    if (j.antecipado > 0) { ANT = j.antecipado; $('pAnt').textContent = '+ ' + brl(ANT); $('bump2').hidden = false; $('extraSec').hidden = false; } // só aparece quando o servidor vende
+    if (j.antecipado > 0) { ANT = NA_FASE && FASE.combo && FASE.combo.ant ? num(FASE.combo.ant) : j.antecipado; $('pAnt').textContent = '+ ' + brl(ANT); $('bump2').hidden = false; $('extraSec').hidden = false; } // só aparece quando o servidor vende
     $('pKobi').innerHTML = j.cupom ? '<s style="color:var(--mist);font-weight:600">' + brl(j.cheio) + '</s> ' + brl(j.kobi) : brl(j.kobi);
     if (j.cupom) { var c = document.createElement('div'); c.className = 'cupom-ok'; c.textContent = '🎉 Cupom ' + j.cupom.code + ' aplicado: ' + Math.round(j.cupom.pct) + '% de desconto no Kobi'; $('pKobi').closest('.card').appendChild(c); }
-    render();
+    KOBI_LI = $('pKobi').innerHTML; render(); if (!$('s2').hidden) ajusta();
   }).catch(function () {});
   // ── dois passos: 1) dados  2) o que você recebe + extra opcional + pagamento ──
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -312,7 +329,7 @@ fbq('track', 'PageView');
     if (!SO) return erro1('Escolha o seu computador: Windows, Mac ou Linux.');
     $('err1').textContent = '';
     $('who').innerHTML = 'Para <b>' + esc(nome) + '</b> · ' + esc(email) + ($('fCel').value.trim() ? ' · ' + esc($('fCel').value.trim()) : '');
-    passo(2);
+    passo(2); ajusta();
   });
   [].forEach.call(document.querySelectorAll('#s1 input'), function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('next').click(); } }); });
   $('back').addEventListener('click', function () { passo(1); });
@@ -328,7 +345,9 @@ fbq('track', 'PageView');
     // ── checkout da Cakto (desde 16/12): o servidor recebe a venda pelo webhook /cakto e libera o Kobi no e-mail ──
     // voz J.A.R.V.I.S. 2.0 vitalícia: oferta própria na Cakto; o webhook /cakto libera a voz no e-mail (VOZ_CAKTO oferta:j2)
     var q = new URLSearchParams();
-    if (CUPOM && !(on && J2_OFERTA)) q.set('coupon', CUPOM.toLowerCase());
+    var PRONTA = NA_FASE && FASE.combo ? (combo() ? (ant && ANT ? FASE.combo.ofertaAnt : FASE.combo.oferta) : ant && ANT ? FASE.combo.soKobiAnt : '') : '';
+    if (PRONTA) {}
+    else if (CUPOM && !(on && J2_OFERTA)) q.set('coupon', CUPOM.toLowerCase());
     else if (on && NA_FASE && FASE.voz && !(ant && ANT)) q.set('coupon', 'vozanonovo'); // Kobi + voz: 159,80 com 23,16% = 122,79 (cupom na Cakto até 02/01 00:00)
     q.set('name', nome); q.set('email', email); if (cel.replace(/\D/g, '')) q.set('phone', cel.replace(/\D/g, ''));
     ['src', 'sck', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { var v = qs.get(k); if (v) q.set(k, v); });
@@ -344,7 +363,7 @@ fbq('track', 'PageView');
         var fbc = String(O.fbc || '').split('.'); if (!q.get('fbclid') && fbc.length >= 4) q.set('fbclid', fbc.slice(3).join('.'));
       }
     } catch (e) {}
-    setTimeout(function () { location.href = 'https://pay.cakto.com.br/' + (on && J2_OFERTA ? (ant && ANT ? J2_ANT_OFERTA : J2_OFERTA) : ant && ANT ? 'cfehuzd' : 'kojjksr_1325563') + '?' + q.toString(); }, 300);
+    setTimeout(function () { location.href = 'https://pay.cakto.com.br/' + (PRONTA ? PRONTA : on && J2_OFERTA ? (ant && ANT ? J2_ANT_OFERTA : J2_OFERTA) : ant && ANT ? 'cfehuzd' : 'kojjksr_1325563') + '?' + q.toString(); }, 300);
   });
   window.addEventListener('pageshow', function () { var b = $('go'); b.disabled = false; b.textContent = 'Ir para o pagamento →'; });
   render();
